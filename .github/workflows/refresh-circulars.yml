@@ -1,0 +1,53 @@
+name: Refresh government and private circulars
+
+on:
+  schedule:
+    # Daily at 06:15 Bangladesh time (00:15 UTC).
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/update_feeds.py'
+      - '.github/workflows/refresh-circulars.yml'
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: refresh-circulars
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Refresh circular feed
+        run: python3 scripts/update_feeds.py
+      - name: Commit refreshed feed
+        run: |
+          if git diff --quiet -- data/jobs.json; then
+            echo "No circular feed changes."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/jobs.json
+            git commit -m "chore: refresh job circular feeds"
+            git push
+          fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Upload updated website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - name: Deploy refreshed website
+        id: deployment
+        uses: actions/deploy-pages@v4

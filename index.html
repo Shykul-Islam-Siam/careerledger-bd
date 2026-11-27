@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1728">
+  <meta name="description" content="CareerLedger BD — your personal Bangladesh job circular and application tracker.">
+  <title>CareerLedger BD — Job & Career Tracker</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-brand">
+      <div class="brand-mark">CL</div>
+      <div><strong>CareerLedger <span>BD</span></strong><small>Your next opportunity, organised.</small></div>
+    </div>
+    <div class="auth-layout">
+      <section class="auth-intro">
+        <div class="eyebrow">YOUR CAREER COMMAND CENTRE</div>
+        <h1>Every application.<br><em>One clear picture.</em></h1>
+        <p>Keep government and private circulars separate, track every application, know your exam schedule and understand your progress.</p>
+        <div class="auth-points">
+          <div><span>✓</span> Government & private job feeds</div>
+          <div><span>✓</span> Application, exam and seat tracking</div>
+          <div><span>✓</span> Encrypted local profile and CV vault</div>
+        </div>
+        <div class="auth-note"><span class="note-dot"></span> Your personal records are encrypted and kept in this browser.</div>
+      </section>
+      <section class="auth-card">
+        <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Log in</button><button class="auth-tab" data-auth-tab="register">Create account</button></div>
+        <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
+        <form id="login-form" class="auth-form">
+          <h2>Welcome back</h2><p class="muted">Enter the email and password for this browser profile.</p>
+          <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" minlength="8" required></label>
+          <button class="btn btn-primary btn-full" type="submit">Log in <span>→</span></button>
+        </form>
+        <form id="register-form" class="auth-form hidden">
+          <h2>Create your workspace</h2><p class="muted">This creates an encrypted profile on this device.</p>
+          <label>Your name<input type="text" name="name" placeholder="Your full name" maxlength="70" required></label>
+          <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <label>Password<input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
+          <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" placeholder="Enter password again" minlength="8" required></label>
+          <button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button>
+        </form>
+        <div class="auth-foot">No external account service is used. Keep your password safe and export backups regularly.</div>
+      </section>
+    </div>
+    <div class="auth-bottom">CareerLedger BD <span>•</span> GitHub Pages edition</div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand"><div class="brand-mark">CL</div><div><strong>CareerLedger <span>BD</span></strong><small>JOB & CAREER TRACKER</small></div></div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
+        <div class="nav-section-label">JOB CIRCULARS</div>
+        <button class="nav-link" data-page="government"><span class="nav-icon">▤</span><span>Government jobs</span><span class="nav-count" id="gov-count">—</span></button>
+        <button class="nav-link" data-page="private"><span class="nav-icon">▣</span><span>Private jobs</span><span class="nav-count" id="private-count">—</span></button>
+        <div class="nav-section-label">MY CAREER</div>
+        <button class="nav-link" data-page="applications"><span class="nav-icon">✓</span><span>My applications</span></button>
+        <button class="nav-link" data-page="exams"><span class="nav-icon">▦</span><span>Exams & seat plan</span></button>
+        <button class="nav-link" data-page="cv"><span class="nav-icon">▧</span><span>CV & GitHub</span></button>
+        <button class="nav-link" data-page="analytics"><span class="nav-icon">◔</span><span>Career analytics</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="security-mini"><span class="shield-icon">◇</span><div><strong>Private workspace</strong><small>Encrypted on this device</small></div></div>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span>Settings & backup</span></button>
+        <div class="profile-mini"><div class="avatar" id="user-avatar">U</div><div class="profile-text"><strong id="user-name">User</strong><small id="user-email">user@email.com</small></div><button id="logout-btn" class="icon-btn" title="Log out" aria-label="Log out">↗</button></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <div class="mobile-brand"><button id="menu-toggle" class="icon-btn" aria-label="Open menu">☰</button><strong>CareerLedger <span>BD</span></strong></div>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="page-title">Overview</strong></div>
+        <div class="top-actions"><div class="today-label" id="today-label"></div><button class="btn btn-quiet btn-sm" id="quick-add-btn">＋ Add application</button><button class="notification-btn" id="notification-btn" title="Enable browser reminders" aria-label="Enable browser reminders">♧<i></i></button></div>
+      </header>
+      <div class="page-container">
+        <div id="app-alert" class="alert hidden"></div>
+        <section class="page active" id="page-overview">
+          <div class="page-heading"><div><div class="eyebrow">YOUR CAREER AT A GLANCE</div><h1>Good day, <span id="greeting-name">there</span>.</h1><p>Here is what is happening with your job search.</p></div><div class="heading-actions"><button class="btn btn-outline" data-page-link="government">Explore circulars <span>↗</span></button></div></div>
+          <div class="stats-grid" id="overview-stats"></div>
+          <div class="overview-grid">
+            <div class="panel deadline-panel"><div class="panel-head"><div><h2>Upcoming deadlines</h2><p>Applications closing soon</p></div><button class="text-btn" data-page-link="applications">View tracker →</button></div><div id="deadline-list" class="deadline-list"></div></div>
+            <div class="panel reminders-panel"><div class="panel-head"><div><h2>Reminders</h2><p>Three-day deadline alerts</p></div><span class="panel-icon">♧</span></div><div id="reminder-summary"></div><button class="btn btn-outline btn-full" id="enable-reminders-btn">Enable browser notifications</button><p class="tiny muted">Notifications are checked when you open this website. Email sending is not available in GitHub Pages-only mode.</p></div>
+          </div>
+          <div class="panel recent-panel"><div class="panel-head"><div><h2>Recently posted government jobs</h2><p>Latest circulars from the public feed</p></div><button class="text-btn" data-page-link="government">See all →</button></div><div id="recent-gov-jobs" class="job-row-list"></div></div>
+          <div class="panel recent-panel"><div class="panel-head"><div><h2>Recently posted private jobs</h2><p>Private companies, banks, NGOs and other employers</p></div><button class="text-btn" data-page-link="private">See all →</button></div><div id="recent-private-jobs" class="job-row-list"></div></div>
+        </section>
+
+        <section class="page" id="page-government">
+          <div class="page-heading"><div><div class="eyebrow">PUBLIC SECTOR OPPORTUNITIES</div><h1>Government jobs</h1><p>Browse recent government circulars and save the posts you want to apply for.</p></div><div class="heading-actions"><span class="feed-status" id="feed-updated">Feed status: loading…</span></div></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="gov-search" type="search" placeholder="Search organisation or post…"></div><select id="gov-sort" aria-label="Sort government jobs"><option value="newest">Newest first</option><option value="deadline">Deadline first</option><option value="oldest">Oldest first</option></select><select id="gov-status" aria-label="Filter government jobs"><option value="all">All circulars</option><option value="open">Deadline not passed</option><option value="saved">Saved by me</option></select></div>
+          <div class="feed-disclaimer"><span>ⓘ</span><span>Shared circular feed sourced from BD Govt Jobs. Always verify eligibility, deadline and application instructions against the official circular before applying.</span><a href="https://bdgovtjobs.com/category/govt-jobs/" target="_blank" rel="noopener">Source page ↗</a></div>
+          <div id="gov-jobs-grid" class="jobs-grid"></div>
+        </section>
+
+        <section class="page" id="page-private">
+          <div class="page-heading"><div><div class="eyebrow">PRIVATE SECTOR OPPORTUNITIES</div><h1>Private jobs</h1><p>A separate space for company, bank, NGO, pharmaceutical and other private-sector roles.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-private-job">＋ Add private job</button></div></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="private-search" type="search" placeholder="Search company or position…"></div><select id="private-sort" aria-label="Sort private jobs"><option value="newest">Newest first</option><option value="deadline">Deadline first</option><option value="oldest">Oldest first</option></select><select id="private-category" aria-label="Filter private category"><option value="all">All private categories</option><option value="Company">Company</option><option value="Bank">Bank</option><option value="NGO">NGO</option><option value="Pharmaceutical">Pharmaceutical</option><option value="IT &amp; Software">IT &amp; Software</option><option value="Education">Education</option><option value="Healthcare">Healthcare</option><option value="Internship">Internship</option><option value="Telecom">Telecom</option><option value="Manufacturing">Manufacturing</option><option value="Other">Other</option></select></div>
+          <div class="feed-disclaimer"><span>ⓘ</span><span>Public circulars are shared; privately added opportunities are saved only in your encrypted personal workspace.</span><a href="https://bdgovtjobs.com/category/private-job/" target="_blank" rel="noopener">Source page ↗</a></div>
+          <div id="private-jobs-grid" class="jobs-grid"></div>
+        </section>
+
+        <section class="page" id="page-applications">
+          <div class="page-heading"><div><div class="eyebrow">YOUR APPLICATION PIPELINE</div><h1>My applications</h1><p>Track circulars you’re considering, mark them Pending or Applied, and follow each outcome.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-application">＋ Add application</button></div></div>
+          <div class="stats-strip" id="application-summary"></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="application-search" type="search" placeholder="Search organisation or post…"></div><select id="application-filter"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Applied">Applied</option><option value="Draft">Planning</option><option value="Admit card">Admit card</option><option value="Exam completed">Exam completed</option><option value="Interview">Interview</option><option value="Selected">Selected</option><option value="Failed">Failed</option><option value="Withdrawn">Withdrawn</option></select></div>
+          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Organisation / post</th><th>Sector</th><th>Status</th><th>Deadline</th><th></th></tr></thead><tbody id="applications-table"></tbody></table></div><div id="applications-empty" class="empty-state hidden"><div class="empty-icon">▤</div><h3>No applications yet</h3><p>Save a circular or add an application manually to start tracking.</p><button class="btn btn-primary" id="empty-add-application">Add your first application</button></div></div>
+        </section>
+
+        <section class="page" id="page-exams">
+          <div class="page-heading"><div><div class="eyebrow">BE READY FOR TEST DAY</div><h1>Exams & seat plan</h1><p>Store exam date, time, centre, room, seat number and admit-card details.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-exam">＋ Add exam</button></div></div>
+          <div class="exam-highlight" id="next-exam-highlight"></div>
+          <div id="exams-list" class="exam-list"></div>
+        </section>
+
+        <section class="page" id="page-cv">
+          <div class="page-heading"><div><div class="eyebrow">KEEP YOUR PROFILE CURRENT</div><h1>CV & GitHub</h1><p>Store CV versions and review your recent public GitHub work for potential CV updates.</p></div></div>
+          <div class="cv-grid">
+            <div class="panel"><div class="panel-head"><div><h2>CV vault</h2><p>Encrypted file storage in this browser</p></div><span class="panel-icon">▧</span></div><form id="cv-form" class="stack-form"><label>CV version name<input name="label" placeholder="e.g. RTL Design CV — Nov 2026" required></label><label>Select CV file<input type="file" name="file" accept=".pdf,.doc,.docx" required></label><button class="btn btn-primary" type="submit">Upload CV version</button></form><div id="cv-list" class="cv-list"></div></div>
+            <div class="panel"><div class="panel-head"><div><h2>GitHub activity review</h2><p>Use public repository information for CV suggestions</p></div><span class="github-icon">⌘</span></div><form id="github-form" class="github-form"><label>GitHub username<input name="username" placeholder="e.g. Shykul-Islam-Siam" value="Shykul-Islam-Siam"></label><button class="btn btn-dark" type="submit">Review recent work ↗</button></form><div id="github-results" class="github-results"><div class="soft-empty">Enter your GitHub username to review recent public repositories.</div></div><div class="suggestion-note">Suggestions are drafts only. Confirm the work and metrics yourself before adding anything to your CV.</div></div>
+          </div>
+        </section>
+
+        <section class="page" id="page-analytics">
+          <div class="page-heading"><div><div class="eyebrow">MEASURE YOUR PROGRESS</div><h1>Career analytics</h1><p>Understand how many jobs you applied for and how each process ended.</p></div><div class="heading-actions"><button class="btn btn-outline" id="export-stats">Export summary ↓</button></div></div>
+          <div class="stats-grid" id="analytics-stats"></div>
+          <div class="analytics-grid"><div class="panel"><div class="panel-head"><div><h2>Application outcomes</h2><p>Current status of your tracked applications</p></div></div><div id="outcome-bars" class="outcome-bars"></div></div><div class="panel"><div class="panel-head"><div><h2>Sector breakdown</h2><p>Where you have applied</p></div></div><div id="sector-breakdown" class="sector-breakdown"></div></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Application history</h2><p>Your outcomes over time</p></div></div><div id="application-history" class="history-list"></div></div>
+        </section>
+
+        <section class="page" id="page-settings">
+          <div class="page-heading"><div><div class="eyebrow">CONTROL YOUR DATA</div><h1>Settings & backup</h1><p>Manage your local profile, reminders and personal data backups.</p></div></div>
+          <div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>Data backup</h2><p>Move your data to another browser using a password-protected backup.</p></div><span class="panel-icon">⇧</span></div><div class="backup-actions"><button id="export-backup" class="btn btn-primary">Export encrypted backup ↓</button><label class="btn btn-outline file-label">Import backup ↑<input id="import-backup" type="file" accept=".json,application/json" hidden></label></div><div class="alert alert-info">Your CV files, applications, exams and settings are included. Keep your login password: the backup cannot be opened without it.</div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Reminder preferences</h2><p>Browser reminders for deadlines and exams.</p></div><span class="panel-icon">♧</span></div><label class="toggle-row"><span><strong>Three-day deadline reminder</strong><small>Alert when an application deadline is three days away.</small></span><input type="checkbox" id="deadline-reminder-toggle" checked></label><label class="toggle-row"><span><strong>Exam reminders</strong><small>Show upcoming exam details when you open the app.</small></span><input type="checkbox" id="exam-reminder-toggle" checked></label><button class="btn btn-outline" id="test-notification">Test browser notification</button><div class="alert alert-info">These reminders run in this browser when you open CareerLedger. GitHub Pages cannot send scheduled email reminders.</div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Profile</h2><p>Your local account details</p></div><span class="panel-icon">◎</span></div><form id="profile-form" class="stack-form"><label>Display name<input name="name" id="profile-name" required maxlength="70"></label><label>Email address<input name="email" id="profile-email" type="email" disabled></label><button class="btn btn-primary" type="submit">Save profile</button></form></div>
+          <div class="panel danger-panel"><div class="panel-head"><div><h2>Delete local workspace</h2><p>Permanently remove this account and its encrypted data from this browser.</p></div></div><button id="delete-account" class="btn btn-danger">Delete local account</button></div></div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>CareerLedger BD</span><span>Government and private opportunities in one place.</span><a href="https://bdgovtjobs.com/" target="_blank" rel="noopener">Circular feed source ↗</a></footer>
+    </main>
+  </div>
+
+  <div id="modal-root"></div>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
