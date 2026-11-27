@@ -309,7 +309,7 @@ function renderApplications() {
   $('#application-summary').innerHTML = [
     ['Total',all.length],['Pending',all.filter(a=>a.status==='Pending').length],['Applied',all.filter(a=>a.status==='Applied').length],['Selected',all.filter(a=>a.status==='Selected').length],['Failed',failed],['Success rate',all.length ? `${Math.round(all.filter(a=>a.status==='Selected').length/all.length*100)}%` : '—']
   ].map(([label,value])=>`<div class="strip-item"><strong>${value}</strong><small>${label}</small></div>`).join('');
-  $('#applications-table').innerHTML = apps.map(app=>`<tr><td><strong>${escapeHTML(app.title)}</strong><small>${escapeHTML(app.company)}</small></td><td>${escapeHTML(app.sector)}</td><td>${statusPill(app.status)}</td><td>${escapeHTML(fmtDate(app.deadline))}</td><td><button class="table-action" data-edit-app="${escapeHTML(app.id)}">Edit</button></td></tr>`).join('');
+  $('#applications-table').innerHTML = apps.map(app=>{const circularUrl=app.sourceUrl||findJob(app.jobId)?.sourceUrl;return `<tr><td>${circularUrl?`<a class="application-circular-link" href="${escapeHTML(circularUrl)}" target="_blank" rel="noopener"><strong>${escapeHTML(app.title)}</strong></a>`:`<strong>${escapeHTML(app.title)}</strong>`}<small>${escapeHTML(app.company)}</small></td><td>${escapeHTML(app.sector)}</td><td>${statusPill(app.status)}</td><td>${escapeHTML(fmtDate(app.deadline))}</td><td><button class="table-action" data-edit-app="${escapeHTML(app.id)}">Edit</button></td></tr>`}).join('');
   $('#applications-empty').classList.toggle('hidden', apps.length > 0);
   $('.table-wrap').classList.toggle('hidden', apps.length === 0);
 }
