@@ -1,10 +1,23 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-11-29T07:17:47Z",
+  "lastUpdated": "2026-11-30T08:07:19Z",
   "feedMode": "github-actions-auto-refresh",
-  "jobCount": 1277,
+  "jobCount": 1278,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-41891",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৪৯০ পদে ডাক বিভাগ কেন্দ্রীয় সার্কেল (PMGCC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-11-30",
+      "deadline": "2026-12-30",
+      "positions": "490 posts",
+      "sourceUrl": "https://bdgovtjobs.com/pmgcc-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-17871",
       "sector": "Government",
