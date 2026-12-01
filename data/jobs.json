@@ -1,10 +1,23 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-11-30T08:07:19Z",
+  "lastUpdated": "2026-12-01T15:59:14Z",
   "feedMode": "github-actions-auto-refresh",
-  "jobCount": 1278,
+  "jobCount": 1279,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-41894",
+      "sector": "Government",
+      "category": "Government",
+      "title": "২১ পদে কর পরিদর্শন পরিদপ্তর (DGI) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-11-30",
+      "deadline": "2026-12-21",
+      "positions": "21 posts",
+      "sourceUrl": "https://bdgovtjobs.com/dgi-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-41891",
       "sector": "Government",
@@ -15,6 +28,19 @@
       "deadline": "2026-12-30",
       "positions": "490 posts",
       "sourceUrl": "https://bdgovtjobs.com/pmgcc-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-41668",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১১ পদে কর অঞ্চল-৯ ঢাকা নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
+      "company": "",
+      "publishedAt": "2026-11-30",
+      "deadline": "2026-12-20",
+      "positions": "11 posts",
+      "sourceUrl": "https://bdgovtjobs.com/tax9-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
@@ -1135,19 +1161,6 @@
       "sourceUrl": "https://bdgovtjobs.com/beacon-pharmaceuticals-limited-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-govt-jobs-41668",
-      "sector": "Government",
-      "category": "Government",
-      "title": "৩৮ পদে কর অঞ্চল-৯ ঢাকা নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
-      "company": "",
-      "publishedAt": "2026-10-25",
-      "deadline": "2026-11-14",
-      "positions": "38 posts",
-      "sourceUrl": "https://bdgovtjobs.com/tax9-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
     },
     {
       "id": "feed-private-job-5474",
