@@ -1,10 +1,62 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-02T21:36:40Z",
+  "lastUpdated": "2026-12-04T01:02:49Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1279,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-31812",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৬৩ পদে কর অঞ্চল-২৩, ঢাকা নিয়োগ বিজ্ঞপ্তি ২০২৬ TAX23 Job Circular 2026",
+      "company": "",
+      "publishedAt": "2026-12-03",
+      "deadline": "2026-12-23",
+      "positions": "63 posts",
+      "sourceUrl": "https://bdgovtjobs.com/tax23-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-2310",
+      "sector": "Government",
+      "category": "Government",
+      "title": "চলমান সকল সরকারি চাকরি খবর ২০২৬ – Ongoing All Govt Job Circular 2026",
+      "company": "",
+      "publishedAt": "2026-12-03",
+      "deadline": "2026-12-23",
+      "positions": "63 posts",
+      "sourceUrl": "https://bdgovtjobs.com/ongoing-to-govt-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-private-job-18068",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "৮০ পদে এসকেএস ফাউন্ডেশন নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-03",
+      "deadline": "2026-12-20",
+      "positions": "80 posts",
+      "sourceUrl": "https://bdgovtjobs.com/sks-foundation-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
+    {
+      "id": "feed-private-job-3288",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "এসকেএফ ফার্মা লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
+      "company": "",
+      "publishedAt": "2026-12-03",
+      "deadline": "2026-12-09",
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/eskayef-pharmaceuticals-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
     {
       "id": "feed-govt-jobs-41894",
       "sector": "Government",
@@ -171,19 +223,6 @@
       "deadline": null,
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/brta-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-2310",
-      "sector": "Government",
-      "category": "Government",
-      "title": "চলমান সকল সরকারি চাকরি খবর ২০২৬ – Ongoing All Govt Job Circular 2026",
-      "company": "",
-      "publishedAt": "2026-11-22",
-      "deadline": "2026-12-12",
-      "positions": "65 posts",
-      "sourceUrl": "https://bdgovtjobs.com/ongoing-to-govt-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
@@ -418,19 +457,6 @@
       "deadline": "2026-11-21",
       "positions": "1060 posts",
       "sourceUrl": "https://bdgovtjobs.com/tmss-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-private-job-3288",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "এসকেএফ ফার্মা লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
-      "company": "",
-      "publishedAt": "2026-11-14",
-      "deadline": "2026-11-17",
-      "positions": "1 posts",
-      "sourceUrl": "https://bdgovtjobs.com/eskayef-pharmaceuticals-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
     },
@@ -2186,19 +2212,6 @@
       "deadline": "2026-09-30",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/bengal-commercial-bank-limited-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-private-job-18068",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "SKS Foundation Job Circular 2026 – www.sks-bd.org career",
-      "company": "",
-      "publishedAt": "2026-09-13",
-      "deadline": "2026-09-24",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/sks-foundation-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
     },
@@ -11494,19 +11507,6 @@
       "deadline": "2024-05-29",
       "positions": ", posts",
       "sourceUrl": "https://bdgovtjobs.com/tax24-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-31812",
-      "sector": "Government",
-      "category": "Government",
-      "title": "TAX23 Job Circular 2024 PDF – tax23.teletalk.com.bd Apply Online",
-      "company": "",
-      "publishedAt": "2024-05-08",
-      "deadline": "2024-05-23",
-      "positions": ", posts",
-      "sourceUrl": "https://bdgovtjobs.com/tax23-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
