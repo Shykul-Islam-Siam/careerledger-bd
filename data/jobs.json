@@ -1,10 +1,75 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-04T01:02:49Z",
+  "lastUpdated": "2026-12-05T07:37:08Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1279,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-30083",
+      "sector": "Government",
+      "category": "Government",
+      "title": "বাংলাদেশ পুলিশ এসআই (POLICE SI) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-05",
+      "deadline": "2026-12-26",
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/police-sub-inspector-si-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-2548",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৩ পদে গাজীপুর সিটি কর্পোরেশন (GCC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-05",
+      "deadline": "2026-12-15",
+      "positions": "13 posts",
+      "sourceUrl": "https://bdgovtjobs.com/gazipur-city-corporation-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-private-job-5516",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "MPO পদে একমি ল্যাবরেটরিজ লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-05",
+      "deadline": null,
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/acme-laboratories-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
+    {
+      "id": "feed-private-job-3521",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "রেডিয়েন্ট ফার্মাসিউটিক্যালস লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত!",
+      "company": "",
+      "publishedAt": "2026-12-04",
+      "deadline": "2026-12-08",
+      "positions": "4, posts",
+      "sourceUrl": "https://bdgovtjobs.com/radiant-pharmaceuticals-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
+    {
+      "id": "feed-private-job-5286",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "পপুলার ফার্মাসিউটিক্যালস পিএলসি নিয়োগ বিজ্ঞপ্তি ২০২৬ – সরাসরি সাক্ষাৎকার",
+      "company": "",
+      "publishedAt": "2026-12-04",
+      "deadline": null,
+      "positions": "08, posts",
+      "sourceUrl": "https://bdgovtjobs.com/popular-pharmaceuticals-limited-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
     {
       "id": "feed-govt-jobs-31812",
       "sector": "Government",
@@ -145,19 +210,6 @@
       "deadline": null,
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/dbl-pharmaceuticals-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-private-job-5286",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "পপুলার ফার্মাসিউটিক্যালস পিএলসি নিয়োগ বিজ্ঞপ্তি ২০২৬ – সরাসরি সাক্ষাৎকার",
-      "company": "",
-      "publishedAt": "2026-11-27",
-      "deadline": null,
-      "positions": "08, posts",
-      "sourceUrl": "https://bdgovtjobs.com/popular-pharmaceuticals-limited-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
     },
@@ -537,19 +589,6 @@
       "sourceUrl": "https://bdgovtjobs.com/bps-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-private-job-3521",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "রেডিয়েন্ট ফার্মাসিউটিক্যালস লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত!",
-      "company": "",
-      "publishedAt": "2026-11-11",
-      "deadline": "2026-11-24",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/radiant-pharmaceuticals-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
     },
     {
       "id": "feed-private-job-5715",
@@ -5204,19 +5243,6 @@
       "sourceUrl": "https://bdgovtjobs.com/varendra-university-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-govt-jobs-2548",
-      "sector": "Government",
-      "category": "Government",
-      "title": "Gazipur City Corporation Job Circular 2026 – gcc.gov.bd Apply",
-      "company": "",
-      "publishedAt": "2026-03-25",
-      "deadline": "2026-04-19",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/gazipur-city-corporation-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
     },
     {
       "id": "feed-govt-jobs-39085",
@@ -10900,19 +10926,6 @@
       "sourceCategory": "govt-jobs"
     },
     {
-      "id": "feed-govt-jobs-30083",
-      "sector": "Government",
-      "category": "Government",
-      "title": "Police Sub Inspector SI Job Circular 2024 – police.teletalk.com.bd Apply",
-      "company": "",
-      "publishedAt": "2024-10-05",
-      "deadline": "2024-10-20",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/police-sub-inspector-si-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
       "id": "feed-govt-jobs-31910",
       "sector": "Government",
       "category": "Government",
@@ -11587,19 +11600,6 @@
       "sourceUrl": "https://bdgovtjobs.com/cs-lakshmipur-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-private-job-5516",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "ACME Laboratories Limited Job Circular 2024",
-      "company": "",
-      "publishedAt": "2024-04-21",
-      "deadline": "2024-04-28",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/acme-laboratories-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
     },
     {
       "id": "feed-govt-jobs-2480",
