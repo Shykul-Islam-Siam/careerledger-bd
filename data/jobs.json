@@ -1,10 +1,36 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-08T10:53:45Z",
+  "lastUpdated": "2026-12-09T11:11:41Z",
   "feedMode": "github-actions-auto-refresh",
-  "jobCount": 1279,
+  "jobCount": 1280,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-41914",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৩৬ পদে বাংলাদেশ সেনাবাহিনী কন্ট্রোলার অব সিভিলিয়ান পার্সোনেল নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-08",
+      "deadline": "2027-01-08",
+      "positions": "136 posts",
+      "sourceUrl": "https://bdgovtjobs.com/baccp-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-4857",
+      "sector": "Government",
+      "category": "Government",
+      "title": "২৬ পদে বাংলাদেশ প্রাণিসম্পদ গবেষণা ইনস্টিটিউট (BLRI) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-08",
+      "deadline": "2026-12-22",
+      "positions": "26 posts",
+      "sourceUrl": "https://bdgovtjobs.com/bangladesh-livestock-research-institute-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-30083",
       "sector": "Government",
@@ -13587,19 +13613,6 @@
       "deadline": "2023-09-30",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/seip-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-4857",
-      "sector": "Government",
-      "category": "Government",
-      "title": "BLRI Job Circular 2024- blri.teletalk.com.bd Apply online",
-      "company": "",
-      "publishedAt": "2023-09-20",
-      "deadline": "2023-10-05",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/bangladesh-livestock-research-institute-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
