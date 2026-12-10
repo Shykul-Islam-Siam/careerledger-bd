@@ -1,10 +1,49 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-09T11:11:41Z",
+  "lastUpdated": "2026-12-10T14:22:18Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1280,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-1910",
+      "sector": "Government",
+      "category": "Government",
+      "title": "২৬৩ পদে স্থানীয় সরকার প্রকৌশল অধিদপ্তর (LGED) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-10",
+      "deadline": "2027-01-14",
+      "positions": "263 posts",
+      "sourceUrl": "https://bdgovtjobs.com/lged-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-2126",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৩০২ পদে ভূমি মন্ত্রণালয় (MINLAND) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-10",
+      "deadline": "2027-01-12",
+      "positions": "302 posts",
+      "sourceUrl": "https://bdgovtjobs.com/ministry-of-land-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-private-job-53",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "২৯০ পদে আশা এনজিও (ASA NGO) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-10",
+      "deadline": "2026-12-31",
+      "positions": "290 posts",
+      "sourceUrl": "https://bdgovtjobs.com/asa-jobs-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
     {
       "id": "feed-govt-jobs-41914",
       "sector": "Government",
@@ -2368,19 +2407,6 @@
       "deadline": "2026-09-22",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/bdjobs-com-limited-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-private-job-53",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "ASA NGO Job Circular 2026 – asa.org.bd Apply online",
-      "company": "",
-      "publishedAt": "2026-09-08",
-      "deadline": "2026-09-15",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/asa-jobs-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
     },
@@ -7585,19 +7611,6 @@
       "sourceCategory": "govt-jobs"
     },
     {
-      "id": "feed-govt-jobs-2126",
-      "sector": "Government",
-      "category": "Government",
-      "title": "Ministry of Land Job Circular 2026 – minland.teletalk.com.bd Apply",
-      "company": "",
-      "publishedAt": "2025-09-16",
-      "deadline": "2025-10-07",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/ministry-of-land-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
       "id": "feed-govt-jobs-36613",
       "sector": "Government",
       "category": "Government",
@@ -12248,19 +12261,6 @@
       "deadline": "2024-03-25",
       "positions": "06 posts",
       "sourceUrl": "https://bdgovtjobs.com/cs-narail-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-1910",
-      "sector": "Government",
-      "category": "Government",
-      "title": "LGED Job Circular 2024 – lged.teletalk.com.bd Apply",
-      "company": "",
-      "publishedAt": "2024-03-01",
-      "deadline": "2023-12-20",
-      "positions": "03 posts",
-      "sourceUrl": "https://bdgovtjobs.com/lged-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
