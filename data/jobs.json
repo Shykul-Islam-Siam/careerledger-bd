@@ -1,7 +1,7 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-10T14:22:18Z",
+  "lastUpdated": "2026-12-12T14:44:05Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1280,
   "jobs": [
@@ -11,7 +11,7 @@
       "category": "Government",
       "title": "২৬৩ পদে স্থানীয় সরকার প্রকৌশল অধিদপ্তর (LGED) নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "company": "",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-12",
       "deadline": "2027-01-14",
       "positions": "263 posts",
       "sourceUrl": "https://bdgovtjobs.com/lged-job-circular/",
@@ -24,7 +24,7 @@
       "category": "Government",
       "title": "৩০২ পদে ভূমি মন্ত্রণালয় (MINLAND) নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "company": "",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-12",
       "deadline": "2027-01-12",
       "positions": "302 posts",
       "sourceUrl": "https://bdgovtjobs.com/ministry-of-land-job-circular/",
@@ -32,12 +32,38 @@
       "sourceCategory": "govt-jobs"
     },
     {
+      "id": "feed-govt-jobs-41914",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৩৬ পদে বাংলাদেশ সেনাবাহিনী কন্ট্রোলার অব সিভিলিয়ান পার্সোনেল নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-12",
+      "deadline": "2027-01-08",
+      "positions": "136 posts",
+      "sourceUrl": "https://bdgovtjobs.com/baccp-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-private-job-29034",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "MPO পদে ওএসএল ফার্মা লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-12",
+      "deadline": null,
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/osl-pharma-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
+    {
       "id": "feed-private-job-53",
       "sector": "Private",
       "category": "Pharmaceutical",
       "title": "২৯০ পদে আশা এনজিও (ASA NGO) নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "company": "",
-      "publishedAt": "2026-12-10",
+      "publishedAt": "2026-12-12",
       "deadline": "2026-12-31",
       "positions": "290 posts",
       "sourceUrl": "https://bdgovtjobs.com/asa-jobs-circular/",
@@ -45,17 +71,43 @@
       "sourceCategory": "private-job"
     },
     {
-      "id": "feed-govt-jobs-41914",
-      "sector": "Government",
-      "category": "Government",
-      "title": "১৩৬ পদে বাংলাদেশ সেনাবাহিনী কন্ট্রোলার অব সিভিলিয়ান পার্সোনেল নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "id": "feed-private-job-1943",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "MPO পদে জিসকা ফার্মাসিউটিক্যালস লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "company": "",
-      "publishedAt": "2026-12-08",
-      "deadline": "2027-01-08",
-      "positions": "136 posts",
-      "sourceUrl": "https://bdgovtjobs.com/baccp-job-circular/",
+      "publishedAt": "2026-12-12",
+      "deadline": null,
+      "positions": "5 posts",
+      "sourceUrl": "https://bdgovtjobs.com/ziska-pharmaceuticals-limited-job-circular/",
       "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
+      "sourceCategory": "private-job"
+    },
+    {
+      "id": "feed-private-job-5958",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "ইনসেপ্টা ফার্মাসিউটিক্যালস নিয়োগ বিজ্ঞপ্তি ২০২৬ (MPO পদ)",
+      "company": "",
+      "publishedAt": "2026-12-12",
+      "deadline": null,
+      "positions": ", posts",
+      "sourceUrl": "https://bdgovtjobs.com/incepta-pharmaceuticals-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
+    {
+      "id": "feed-private-job-5286",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "পপুলার ফার্মাসিউটিক্যালস পিএলসি নিয়োগ বিজ্ঞপ্তি ২০২৬ – সরাসরি সাক্ষাৎকার",
+      "company": "",
+      "publishedAt": "2026-12-12",
+      "deadline": null,
+      "positions": "08, posts",
+      "sourceUrl": "https://bdgovtjobs.com/popular-pharmaceuticals-limited-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
     },
     {
       "id": "feed-govt-jobs-4857",
@@ -119,19 +171,6 @@
       "deadline": "2026-12-08",
       "positions": "4, posts",
       "sourceUrl": "https://bdgovtjobs.com/radiant-pharmaceuticals-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-private-job-5286",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "পপুলার ফার্মাসিউটিক্যালস পিএলসি নিয়োগ বিজ্ঞপ্তি ২০২৬ – সরাসরি সাক্ষাৎকার",
-      "company": "",
-      "publishedAt": "2026-12-04",
-      "deadline": null,
-      "positions": "08, posts",
-      "sourceUrl": "https://bdgovtjobs.com/popular-pharmaceuticals-limited-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
     },
@@ -786,19 +825,6 @@
       "sourceCategory": "private-job"
     },
     {
-      "id": "feed-private-job-5958",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "ইনসেপ্টা ফার্মাসিউটিক্যালস নিয়োগ বিজ্ঞপ্তি ২০২৬ (MPO পদ)",
-      "company": "",
-      "publishedAt": "2026-11-07",
-      "deadline": null,
-      "positions": ", posts",
-      "sourceUrl": "https://bdgovtjobs.com/incepta-pharmaceuticals-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
       "id": "feed-govt-jobs-2396",
       "sector": "Government",
       "category": "Government",
@@ -1148,19 +1174,6 @@
       "sourceUrl": "https://bdgovtjobs.com/taxes-zone-narayanganj-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-private-job-1943",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "MPO পদে জিসকা ফার্মাসিউটিক্যালস লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
-      "company": "",
-      "publishedAt": "2026-10-28",
-      "deadline": "2026-11-07",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/ziska-pharmaceuticals-limited-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
     },
     {
       "id": "feed-private-job-20100",
@@ -1536,19 +1549,6 @@
       "deadline": "2026-10-29",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/ghasful-ngo-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-private-job-29034",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "ওএসএল ফার্মা লিমিটেড নিয়োগ বিজ্ঞপ্তি ২০২৬ – সরাসরি সাক্ষাৎকার",
-      "company": "",
-      "publishedAt": "2026-10-16",
-      "deadline": null,
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/osl-pharma-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
     },
