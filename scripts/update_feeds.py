@@ -15,12 +15,20 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+import os
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "data" / "jobs.json"
+OUTPUT = Path(os.environ.get("CAREERLEDGER_FEED_OUTPUT") or ROOT / "data" / "jobs.json")
+BANGLADESH_TZ = timezone(timedelta(hours=6))
+# Keep circulars whose deadline passed at most this many days ago...
+KEEP_DAYS_AFTER_DEADLINE = 30
+# ...and circulars without a deadline that were posted at most this many days ago.
+KEEP_DAYS_WITHOUT_DEADLINE = 60
+# Stop paging through a category once its posts are older than this.
+FETCH_MAX_AGE_DAYS = 180
 BASE = "https://bdgovtjobs.com"
 CATEGORIES = {
     "govt-jobs": ("Government", "Government"),
@@ -155,6 +163,30 @@ def make_job(post: dict[str, Any], sector: str, category: str, slug: str) -> dic
         "source": "BD Govt Jobs", "sourceCategory": slug,
     }
 
+def bangladesh_today() -> date:
+    return datetime.now(BANGLADESH_TZ).date()
+
+def is_older_than_fetch_window(published: str | None) -> bool:
+    if not published:
+        return False
+    try:
+        return date.fromisoformat(published[:10]) < bangladesh_today() - timedelta(days=FETCH_MAX_AGE_DAYS)
+    except ValueError:
+        return False
+
+def is_current(job: dict[str, Any], today: date) -> bool:
+    """True if the circular is still worth showing: open, recently closed, or recently posted without a deadline."""
+    def parse(value: Any) -> date | None:
+        try:
+            return date.fromisoformat(str(value)[:10]) if value else None
+        except ValueError:
+            return None
+    deadline = parse(job.get("deadline"))
+    if deadline:
+        return deadline >= today - timedelta(days=KEEP_DAYS_AFTER_DEADLINE)
+    published = parse(job.get("publishedAt"))
+    return bool(published) and published >= today - timedelta(days=KEEP_DAYS_WITHOUT_DEADLINE)
+
 def fetch_rest(slug: str, sector: str, label: str) -> list[dict[str, Any]]:
     category_url = f"{BASE}/wp-json/wp/v2/categories?slug={urllib.parse.quote(slug)}"
     categories = json.loads(request_bytes(category_url))
@@ -175,16 +207,19 @@ def fetch_rest(slug: str, sector: str, label: str) -> list[dict[str, Any]]:
         if not isinstance(posts, list) or not posts:
             break
         added = 0
+        oldest = None
         for post in posts:
             post_key = str(post.get("id") or post.get("link") or "")
             if not post_key or post_key in seen:
                 continue
             seen.add(post_key)
-            results.append(make_job(post, sector, label, slug))
+            job = make_job(post, sector, label, slug)
+            results.append(job)
             added += 1
+            oldest = min(filter(None, [oldest, job.get("publishedAt")]), default=None)
         if not added:
             break
-        if len(posts) < 100:
+        if len(posts) < 100 or is_older_than_fetch_window(oldest):
             break
         page += 1
         time.sleep(0.15)
@@ -207,11 +242,12 @@ def fetch_rss(slug: str, sector: str, label: str) -> list[dict[str, Any]]:
             if not link or link in seen:
                 continue
             seen.add(link)
-            results.append(make_job({"title": raw.get("title", ""), "link": link, "pubDate": raw.get("pubDate", ""), "excerpt": raw.get("description", ""), "content": raw.get("encoded", "")}, sector, label, slug))
+            job = make_job({"title": raw.get("title", ""), "link": link, "pubDate": raw.get("pubDate", ""), "excerpt": raw.get("description", ""), "content": raw.get("encoded", "")}, sector, label, slug)
+            results.append(job)
             added += 1
         if not added:
             break
-        if len(items) < 10:
+        if len(items) < 10 or is_older_than_fetch_window(min(filter(None, (j.get("publishedAt") for j in results[-added:])), default=None)):
             break
         page += 1
         time.sleep(0.2)
@@ -243,14 +279,22 @@ def refresh() -> None:
         key = job.get("sourceUrl") or job["id"]
         if key not in deduped:
             deduped[key] = job
-    ordered = sorted(deduped.values(), key=lambda job: job.get("publishedAt") or "", reverse=True)
+    today = bangladesh_today()
+    current = [job for job in deduped.values() if is_current(job, today)]
+    print(f"Keeping {len(current)} of {len(deduped)} circulars (open, closed within {KEEP_DAYS_AFTER_DEADLINE} days, or posted within {KEEP_DAYS_WITHOUT_DEADLINE} days without a deadline)")
+    if not current:
+        raise RuntimeError("No current circulars after filtering. Existing jobs.json was not overwritten.")
+    ordered = sorted(current, key=lambda job: job.get("publishedAt") or "", reverse=True)
     payload = {
         "source": "BD Govt Jobs", "sourceWebsite": BASE,
         "lastUpdated": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "feedMode": "github-actions-auto-refresh", "jobCount": len(ordered), "jobs": ordered,
     }
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    OUTPUT.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    # One circular per line: small file, and daily diffs show only the jobs that changed.
+    header = json.dumps({k: v for k, v in payload.items() if k != "jobs"}, ensure_ascii=False)[:-1]
+    lines = ",\n".join(json.dumps(job, ensure_ascii=False, separators=(",", ":")) for job in ordered)
+    OUTPUT.write_text(f'{header}, "jobs": [\n{lines}\n]}}\n', encoding="utf-8")
     print(f"Wrote {len(ordered)} unique circulars to {OUTPUT}")
 
 if __name__ == "__main__":

@@ -21,6 +21,9 @@ let unsavedChanges = false;
 let conflictOpen = false;
 let recoveryMode = false;
 let githubLastResults = [];
+const FEED_PAGE_SIZE = 30;
+const feedLimit = {government:FEED_PAGE_SIZE, private:FEED_PAGE_SIZE};
+const debounce = (fn, ms) => { let t; return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), ms); }; };
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -55,7 +58,7 @@ function defaultVault(name, email) {
   return {
     profile:{name,email,githubUsername:''},
     privateJobs:[], savedJobs:[], applications:[], exams:[], cvs:[],
-    settings:{deadlineReminders:true, examReminders:true}, reminderSent:[]
+    settings:{deadlineReminders:true, examReminders:true, emailReminders:false}, reminderSent:[]
   };
 }
 function normalizeVault(data, user) {
@@ -306,6 +309,7 @@ function refreshProfileUI() {
   $('#profile-email').value = vault.profile.email;
   $('#deadline-reminder-toggle').checked = vault.settings.deadlineReminders !== false;
   $('#exam-reminder-toggle').checked = vault.settings.examReminders !== false;
+  $('#email-reminder-toggle').checked = vault.settings.emailReminders === true;
   $('#github-form [name="username"]').value = vault.profile.githubUsername || '';
 }
 function launchApp() {
@@ -379,6 +383,7 @@ function governmentJobRow(job) {
     <button class="gov-track-button ${tracked ? 'is-tracked' : ''}" ${tracked ? `data-view-app="${escapeHTML(job.id)}"` : `data-apply-job="${escapeHTML(job.id)}"`}>${tracked ? 'Tracked' : '+ Track'}</button>
   </article>`;
 }
+function resetJobFeed(kind) { feedLimit[kind] = FEED_PAGE_SIZE; renderJobFeed(kind); }
 function renderJobFeed(kind) {
   const isGov = kind === 'government';
   const search = clean($(`#${isGov ? 'gov-search' : 'private-search'}`).value).toLowerCase();
@@ -392,7 +397,10 @@ function renderJobFeed(kind) {
   jobs = sortedJobs(jobs, sort);
   const container = $(`#${isGov ? 'gov-jobs-grid' : 'private-jobs-grid'}`);
   container.classList.toggle('gov-circular-list', isGov);
-  container.innerHTML = jobs.length ? (isGov ? jobs.map(governmentJobRow).join('') : jobs.map(jobCard).join('')) : `<div class="panel empty-state" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>No circulars found</h3><p>Try another search or check the source feed later.</p></div>`;
+  const shown = jobs.slice(0, feedLimit[kind]);
+  const remaining = jobs.length - shown.length;
+  const more = remaining > 0 ? `<div class="feed-more" style="grid-column:1/-1;text-align:center;padding:14px 0"><button class="btn btn-outline" data-show-more="${kind}">Show ${Math.min(remaining, FEED_PAGE_SIZE)} more <span class="muted">(${remaining} left)</span></button></div>` : '';
+  container.innerHTML = jobs.length ? (isGov ? shown.map(governmentJobRow).join('') : shown.map(jobCard).join('')) + more : `<div class="panel empty-state" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>No circulars found</h3><p>Try another search or check the source feed later.</p></div>`;
 }
 
 function statusPill(status) {
@@ -865,13 +873,13 @@ function bindEvents() {
   $('#empty-add-application').addEventListener('click',()=>applicationModal());
   $('#add-exam').addEventListener('click',()=>examModal());
   $('#add-private-job').addEventListener('click',privateJobModal);
-  $('#gov-search').addEventListener('input',()=>renderJobFeed('government'));
-  $('#gov-sort').addEventListener('change',()=>renderJobFeed('government'));
-  $('#gov-status').addEventListener('change',()=>renderJobFeed('government'));
-  $('#private-search').addEventListener('input',()=>renderJobFeed('private'));
-  $('#private-sort').addEventListener('change',()=>renderJobFeed('private'));
-  $('#private-category').addEventListener('change',()=>renderJobFeed('private'));
-  $('#application-search').addEventListener('input',renderApplications);
+  $('#gov-search').addEventListener('input',debounce(()=>resetJobFeed('government'),200));
+  $('#gov-sort').addEventListener('change',()=>resetJobFeed('government'));
+  $('#gov-status').addEventListener('change',()=>resetJobFeed('government'));
+  $('#private-search').addEventListener('input',debounce(()=>resetJobFeed('private'),200));
+  $('#private-sort').addEventListener('change',()=>resetJobFeed('private'));
+  $('#private-category').addEventListener('change',()=>resetJobFeed('private'));
+  $('#application-search').addEventListener('input',debounce(renderApplications,200));
   $('#application-filter').addEventListener('change',renderApplications);
   $('#cv-form').addEventListener('submit',uploadCV);
   $('#github-form').addEventListener('submit',reviewGitHub);
@@ -880,6 +888,7 @@ function bindEvents() {
   $('#test-notification').addEventListener('click',async()=>{if(!('Notification' in window))return showAppAlert('Notifications are not supported in this browser.','error');if(Notification.permission!=='granted'){await enableNotifications();return;}new Notification('CareerLedger test',{body:'Browser notifications are working.'});});
   $('#deadline-reminder-toggle').addEventListener('change',e=>{vault.settings.deadlineReminders=e.target.checked;scheduleSave();});
   $('#exam-reminder-toggle').addEventListener('change',e=>{vault.settings.examReminders=e.target.checked;scheduleSave();});
+  $('#email-reminder-toggle').addEventListener('change',e=>{vault.settings.emailReminders=e.target.checked;scheduleSave();showAppAlert(e.target.checked?`Email reminders on. They go to ${vault.profile.email} at 8:00 each morning.`:'Email reminders off.');});
   $('#export-backup').addEventListener('click',exportBackup);
   $('#import-backup').addEventListener('change',e=>importBackup(e.target));
   $('#export-stats').addEventListener('click',exportStats);
@@ -892,6 +901,7 @@ function bindEvents() {
     const view=e.target.closest('[data-view-app]');if(view){const app=vault.applications.find(a=>a.jobId===view.dataset.viewApp);if(app)applicationModal(null,app);return;}
     const editApp=e.target.closest('[data-edit-app]');if(editApp){const app=vault.applications.find(a=>a.id===editApp.dataset.editApp);if(app)applicationModal(null,app);return;}
     const editExam=e.target.closest('[data-edit-exam]');if(editExam){const exam=vault.exams.find(x=>x.id===editExam.dataset.editExam);if(exam)examModal(exam);return;}
+    const more=e.target.closest('[data-show-more]');if(more){feedLimit[more.dataset.showMore]+=FEED_PAGE_SIZE;renderJobFeed(more.dataset.showMore);return;}
     const dl=e.target.closest('[data-download-cv]');if(dl){downloadCV(dl.dataset.downloadCv);return;}
     const del=e.target.closest('[data-delete-cv]');if(del){await deleteCV(del.dataset.deleteCv);return;}
     const copy=e.target.closest('[data-copy-suggestion]');if(copy){const text=decodeURIComponent(copy.dataset.copySuggestion);try{await navigator.clipboard.writeText(text);showAppAlert('CV draft bullet copied. Review it before using.');}catch{showAppAlert(text);}}

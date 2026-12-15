@@ -12,7 +12,7 @@ The website is static (GitHub Pages). Accounts and personal data are handled by 
 - Data is **not** end-to-end encrypted. It is protected by your Supabase login and Supabase's security, and the owner of the Supabase project can see it in the dashboard.
 - Changes save automatically. Another device's changes are picked up when you switch back to the tab and every two minutes. If two devices edit at the same time, the app asks which version to keep instead of silently overwriting.
 - Accounts from the older browser-only version, and its encrypted backup files, can be imported in **Settings & backup**. Imports only add records.
-- Browser notifications are still checked only while the website is open. Scheduled email reminders are not implemented.
+- Browser notifications are checked while the website is open. Optional email reminders arrive every morning even when it is closed (see "Email reminders" below).
 
 ## Set up Supabase (once)
 
@@ -27,11 +27,41 @@ The website is static (GitHub Pages). Accounts and personal data are handled by 
 
 Supabase's built-in email sender is rate-limited to a few emails per hour, which is fine for personal use. For many users, set up custom SMTP under **Authentication → Emails**.
 
+## Email reminders (optional)
+
+Each user can turn on **Settings & backup → Email reminders**. Every day at 08:00 Bangladesh time, a Supabase Edge Function emails them tracked applications whose deadline is within three days and exams that are today or tomorrow. Each reminder is sent once. Emails go out through [Resend](https://resend.com) (free tier: 3,000 emails a month).
+
+1. Create a Resend account and an **API key**. Without your own domain, Resend only delivers to the email address you signed up to Resend with, which is enough if you are the only user. To email other people, add and verify a domain in Resend.
+2. Deploy the function in [`supabase/functions/send-reminders`](supabase/functions/send-reminders). With the Supabase CLI, from this folder:
+   ```powershell
+   npx supabase login
+   npx supabase link --project-ref <your-project-ref>
+   npx supabase functions deploy send-reminders --no-verify-jwt
+   ```
+   Or in the dashboard: **Edge Functions → Deploy a new function → Via editor**, name it `send-reminders`, paste in `index.ts`, add a second file `reminders.ts` with that file's contents, and turn **off** "Verify JWT".
+3. In **Edge Functions → Secrets**, add:
+   - `RESEND_API_KEY`: the Resend key.
+   - `CRON_SECRET`: a long random string you make up.
+   - `REMINDER_FROM` (optional): the sender, e.g. `CareerLedger BD <reminders@your-domain.com>`. Leave it out to use Resend's test sender.
+   - `APP_URL` (optional): your site address, linked in the email.
+4. Open [`supabase/reminders.sql`](supabase/reminders.sql), replace the two `CHANGE ME` values (your Project URL and the same `CRON_SECRET`), and run it in the **SQL Editor**. It creates the `reminder_log` table and the daily schedule.
+5. To check it without waiting for the morning, turn on email reminders in the app, track an application with a deadline in the next three days, and run this in the SQL Editor. It shows what would be sent without sending anything:
+   ```sql
+   select net.http_post(
+     url := (select decrypted_secret from vault.decrypted_secrets where name = 'careerledger_project_url') || '/functions/v1/send-reminders?dry=1',
+     headers := jsonb_build_object('x-cron-secret', (select decrypted_secret from vault.decrypted_secrets where name = 'careerledger_cron_secret'))
+   );
+   -- wait a few seconds, then:
+   select status_code, content from net._http_response order by created desc limit 1;
+   ```
+
 ## Features
 
 - Separate Government jobs and Private jobs pages.
 - Public circular feed seeded with current entries from BD Govt Jobs.
 - GitHub Actions refreshes the Government category and the separate Private, Bank, NGO and Pharmaceutical source categories daily from the public WordPress REST API, with RSS fallback. Bank, NGO and Pharmaceutical listings are grouped under the Private section in the app.
+- The feed keeps only current circulars: open ones, ones that closed in the last 30 days, and ones posted in the last 60 days without a listed deadline. Older circulars drop out. Applications you tracked keep their own copy of the title, organisation and link.
+- Job lists show 30 at a time, with a "Show more" button.
 - Search, sort, save and track circulars.
 - Personal application pipeline with post, organisation, sector, applied date, deadline, status, source URL and notes.
 - Exam and seat-plan records: date, time, centre, room, seat, roll and admit-card URL.

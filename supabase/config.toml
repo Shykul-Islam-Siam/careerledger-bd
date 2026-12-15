@@ -1,0 +1,5 @@
+# Used by the Supabase CLI when deploying functions.
+# send-reminders is called by the daily cron job with a shared secret
+# (x-cron-secret), not with a user's login token.
+[functions.send-reminders]
+verify_jwt = false
