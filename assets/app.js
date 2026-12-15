@@ -1,16 +1,25 @@
 'use strict';
 
-const DB_NAME = 'careerledger-bd-v1';
-const DB_STORE = 'accounts';
+// Old browser-only version (encrypted IndexedDB). Kept only so existing local
+// accounts and encrypted backups can be imported into a cloud account.
+const LEGACY_DB_NAME = 'careerledger-bd-v1';
+const LEGACY_DB_STORE = 'accounts';
 const PBKDF2_ITERATIONS = 310000;
+
 const MAX_CV_BYTES = 6 * 1024 * 1024;
-let db;
-let currentAccount = null;
-let currentKey = null;
+const CV_BUCKET = 'cvs';
+const SYNC_INTERVAL_MS = 2 * 60 * 1000;
+let sb = null;                 // Supabase client
+let currentUser = null;
+let workspaceVersion = null;   // version of the cloud row this device last loaded or saved
 let vault = null;
 let publicJobs = [];
 let activePage = 'overview';
 let saveTimer = null;
+let saveChain = Promise.resolve();
+let unsavedChanges = false;
+let conflictOpen = false;
+let recoveryMode = false;
 let githubLastResults = [];
 
 const $ = (selector, root = document) => root.querySelector(selector);
@@ -30,123 +39,257 @@ const daysUntil = (dateValue) => {
   const due = new Date(`${dateValue}T00:00:00`);
   return Math.round((due - now) / 86400000);
 };
-const bytesToBase64 = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 const base64ToBytes = (base64) => Uint8Array.from(atob(base64), c => c.charCodeAt(0));
-const fileToBase64 = (file) => new Promise((resolve, reject) => {
-  const reader = new FileReader();
-  reader.onload = () => resolve(String(reader.result).split(',')[1]);
-  reader.onerror = () => reject(new Error('Could not read the selected file.'));
-  reader.readAsDataURL(file);
-});
+const appUrl = () => `${location.origin}${location.pathname}`;
 
-function openDatabase() {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, 1);
-    request.onupgradeneeded = () => {
-      const database = request.result;
-      if (!database.objectStoreNames.contains(DB_STORE)) database.createObjectStore(DB_STORE, {keyPath:'email'});
-    };
-    request.onsuccess = () => { db = request.result; resolve(db); };
-    request.onerror = () => reject(request.error || new Error('Unable to open local storage.'));
-  });
-}
-function dbGet(email) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).get(email);
-    request.onsuccess = () => resolve(request.result || null);
-    request.onerror = () => reject(request.error);
-  });
-}
-function dbPut(record) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(DB_STORE, 'readwrite').objectStore(DB_STORE).put(record);
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-  });
-}
-function dbDelete(email) {
-  return new Promise((resolve, reject) => {
-    const request = db.transaction(DB_STORE, 'readwrite').objectStore(DB_STORE).delete(email);
-    request.onsuccess = () => resolve();
-    request.onerror = () => reject(request.error);
-  });
+function createSupabaseClient() {
+  const config = window.CAREERLEDGER_CONFIG || {};
+  const url = clean(config.supabaseUrl);
+  const key = clean(config.supabaseKey);
+  if (!window.supabase?.createClient) throw new Error('The Supabase library did not load. Check your internet connection and reload the page.');
+  if (!url || !key || url.includes('YOUR-PROJECT') || key.startsWith('YOUR-')) throw new Error('Supabase is not configured yet. Add your project URL and key to assets/config.js.');
+  return window.supabase.createClient(url, key, {auth:{persistSession:true, autoRefreshToken:true, detectSessionInUrl:true}});
 }
 
-async function deriveEncryptionKey(password, salt) {
-  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
-  return crypto.subtle.deriveKey({name:'PBKDF2', salt, iterations:PBKDF2_ITERATIONS, hash:'SHA-256'}, material, {name:'AES-GCM', length:256}, false, ['encrypt','decrypt']);
-}
-async function encryptVault(data, key) {
-  const iv = crypto.getRandomValues(new Uint8Array(12));
-  const encoded = new TextEncoder().encode(JSON.stringify(data));
-  const cipher = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, encoded);
-  return {iv:bytesToBase64(iv), ciphertext:bytesToBase64(cipher)};
-}
-async function decryptVault(record, key) {
-  const clear = await crypto.subtle.decrypt({name:'AES-GCM', iv:base64ToBytes(record.iv)}, key, base64ToBytes(record.ciphertext));
-  return JSON.parse(new TextDecoder().decode(clear));
-}
 function defaultVault(name, email) {
   return {
-    profile:{name,email,githubUsername:'Shykul-Islam-Siam'},
+    profile:{name,email,githubUsername:''},
     privateJobs:[], savedJobs:[], applications:[], exams:[], cvs:[],
     settings:{deadlineReminders:true, examReminders:true}, reminderSent:[]
   };
 }
+function normalizeVault(data, user) {
+  const base = defaultVault(clean(user.user_metadata?.name) || user.email.split('@')[0], user.email);
+  const result = {...base, ...(data || {})};
+  result.profile = {...base.profile, ...(data?.profile || {}), email:user.email};
+  result.settings = {...base.settings, ...(data?.settings || {})};
+  for (const key of ['privateJobs','savedJobs','applications','exams','cvs','reminderSent']) if (!Array.isArray(result[key])) result[key] = [];
+  return result;
+}
 
-function setAuthError(message) {
+// ---------- Auth screen ----------
+const AUTH_FORMS = {login:'#login-form', register:'#register-form', forgot:'#forgot-form', recovery:'#recovery-form'};
+function setAuthError(message, type = 'error') {
   const box = $('#auth-error');
   box.textContent = message;
+  box.className = `alert alert-${type}`;
   box.classList.toggle('hidden', !message);
 }
 function switchAuthTab(tab) {
   $$('.auth-tab').forEach(button => button.classList.toggle('active', button.dataset.authTab === tab));
-  $('#login-form').classList.toggle('hidden', tab !== 'login');
-  $('#register-form').classList.toggle('hidden', tab !== 'register');
+  $('.auth-tabs').classList.toggle('hidden', tab === 'forgot' || tab === 'recovery');
+  for (const [name, selector] of Object.entries(AUTH_FORMS)) $(selector).classList.toggle('hidden', name !== tab);
   setAuthError('');
+}
+async function withBusy(form, task) {
+  const button = form.querySelector('button[type="submit"]');
+  if (button) button.disabled = true;
+  try { return await task(); } finally { if (button) button.disabled = false; }
+}
+function showAuthScreen() {
+  $('#app-shell').classList.add('hidden');
+  $('#auth-screen').classList.remove('hidden');
 }
 
 async function register(event) {
   event.preventDefault(); setAuthError('');
-  const form = new FormData(event.currentTarget);
+  const formEl = event.currentTarget;
+  const form = new FormData(formEl);
   const name = clean(form.get('name'));
   const email = clean(form.get('email')).toLowerCase();
   const password = String(form.get('password') || '');
   const confirm = String(form.get('confirm') || '');
   if (password.length < 8) return setAuthError('Use a password with at least 8 characters.');
   if (password !== confirm) return setAuthError('The passwords do not match.');
-  try {
-    const existing = await dbGet(email);
-    if (existing) return setAuthError('An account for this email already exists in this browser. Log in instead.');
-    const salt = crypto.getRandomValues(new Uint8Array(16));
-    const key = await deriveEncryptionKey(password, salt);
-    const newVault = defaultVault(name, email);
-    const encrypted = await encryptVault(newVault, key);
-    const record = {email,name,salt:bytesToBase64(salt),...encrypted,version:1,createdAt:new Date().toISOString()};
-    await dbPut(record);
-    currentAccount = record; currentKey = key; vault = newVault;
-    launchApp();
-  } catch (error) {
-    console.error(error); setAuthError('Could not create the local account. Make sure you are using a modern browser over HTTPS.');
-  }
+  await withBusy(formEl, async () => {
+    const {data, error} = await sb.auth.signUp({email, password, options:{data:{name}, emailRedirectTo:appUrl()}});
+    if (error) return setAuthError(error.message);
+    if (!data.session) {
+      switchAuthTab('login');
+      $('#login-form [name="email"]').value = email;
+      setAuthError(`We sent a confirmation link to ${email}. Open it, then log in here. Check spam if it does not arrive.`, 'info');
+    }
+    // With a session (email confirmation off), onAuthStateChange opens the app.
+  });
 }
 
 async function login(event) {
   event.preventDefault(); setAuthError('');
-  const form = new FormData(event.currentTarget);
+  const formEl = event.currentTarget;
+  const form = new FormData(formEl);
   const email = clean(form.get('email')).toLowerCase();
   const password = String(form.get('password') || '');
+  await withBusy(formEl, async () => {
+    const {error} = await sb.auth.signInWithPassword({email, password});
+    if (error) {
+      const message = /confirm/i.test(error.message) ? 'Confirm your email first: open the link we sent you, then log in.' : /invalid/i.test(error.message) ? 'Incorrect email or password.' : error.message;
+      return setAuthError(message);
+    }
+    setAuthError('Loading your workspace…', 'info');
+  });
+}
+
+async function requestPasswordReset(event) {
+  event.preventDefault(); setAuthError('');
+  const formEl = event.currentTarget;
+  const email = clean(new FormData(formEl).get('email')).toLowerCase();
+  await withBusy(formEl, async () => {
+    const {error} = await sb.auth.resetPasswordForEmail(email, {redirectTo:appUrl()});
+    if (error) return setAuthError(error.message);
+    setAuthError(`If an account exists for ${email}, a password reset link is on its way. Open it on this device to choose a new password.`, 'info');
+  });
+}
+
+async function setNewPassword(event) {
+  event.preventDefault(); setAuthError('');
+  const formEl = event.currentTarget;
+  const form = new FormData(formEl);
+  const password = String(form.get('password') || '');
+  if (password.length < 8) return setAuthError('Use a password with at least 8 characters.');
+  if (password !== String(form.get('confirm') || '')) return setAuthError('The passwords do not match.');
+  await withBusy(formEl, async () => {
+    const {data, error} = await sb.auth.updateUser({password});
+    if (error) return setAuthError(error.message);
+    recoveryMode = false;
+    history.replaceState(null, '', appUrl());
+    formEl.reset();
+    if (currentUser && vault) { launchApp(); showAppAlert('Your password has been changed.'); }
+    else await startSession(data.user);
+  });
+}
+
+async function handleAuthChange(event, session) {
+  if (event === 'PASSWORD_RECOVERY') {
+    recoveryMode = true;
+    showAuthScreen(); switchAuthTab('recovery');
+    return;
+  }
+  if (recoveryMode) return;
+  if (session?.user) {
+    if (currentUser?.id !== session.user.id) await startSession(session.user);
+    else currentUser = session.user;
+  } else if (currentUser) {
+    endSession();
+  }
+}
+
+// ---------- Cloud workspace ----------
+async function fetchWorkspace(columns = 'data,version') {
+  const {data, error} = await sb.from('workspaces').select(columns).eq('user_id', currentUser.id).maybeSingle();
+  if (error) throw error;
+  return data;
+}
+async function startSession(user) {
+  currentUser = user;
+  vault = null; workspaceVersion = null; unsavedChanges = false;
+  setAuthError('Loading your workspace…', 'info');
   try {
-    const record = await dbGet(email);
-    if (!record) return setAuthError('No local account found for this email. Create an account on this browser first.');
-    const key = await deriveEncryptionKey(password, base64ToBytes(record.salt));
-    let data;
-    try { data = await decryptVault(record, key); }
-    catch { return setAuthError('Incorrect password, or this local backup cannot be decrypted.'); }
-    currentAccount = record; currentKey = key; vault = data;
+    let row = await fetchWorkspace();
+    if (!row) {
+      const fresh = normalizeVault(null, user);
+      const {data, error} = await sb.from('workspaces').insert({user_id:user.id, data:fresh}).select('data,version').single();
+      if (error && error.code !== '23505') throw error; // 23505: another device created it first
+      row = data || await fetchWorkspace();
+    }
+    vault = normalizeVault(row.data, user);
+    workspaceVersion = row.version;
+    setAuthError('');
     launchApp();
   } catch (error) {
-    console.error(error); setAuthError('Unable to log in. Please try again.');
+    console.error(error);
+    currentUser = null; vault = null;
+    showAuthScreen();
+    setAuthError(`Could not load your workspace: ${error.message || error}. Check your connection and log in again.`);
+  }
+}
+function endSession() {
+  clearTimeout(saveTimer); saveTimer = null;
+  currentUser = null; vault = null; workspaceVersion = null; unsavedChanges = false;
+  closeModal(); closeConflict();
+  showAuthScreen();
+  $('#login-form').reset(); switchAuthTab('login');
+  $('#github-results').innerHTML = '<div class="soft-empty">Enter your GitHub username to review recent public repositories.</div>';
+}
+
+function setSyncStatus(text) {
+  const el = $('#sync-status');
+  if (el) el.textContent = text;
+}
+async function persistVault() {
+  if (!currentUser || !vault) return;
+  if (conflictOpen) { unsavedChanges = true; return; }
+  unsavedChanges = true;
+  setSyncStatus('Saving…');
+  const {data, error} = await sb.from('workspaces').update({data:vault}).eq('user_id', currentUser.id).eq('version', workspaceVersion).select('version');
+  if (error) { setSyncStatus('Not saved — will retry'); throw error; }
+  if (!data.length) { await handleConflict(); return; }
+  workspaceVersion = data[0].version;
+  unsavedChanges = false;
+  setSyncStatus(`Saved ${new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}`);
+}
+function queueSave() {
+  const run = saveChain.then(persistVault);
+  saveChain = run.catch(() => {});
+  return run;
+}
+function reportSaveError(error) {
+  console.error(error);
+  showAppAlert('Could not save to your account (are you offline?). Your change is kept here and will be saved when the connection returns.', 'error');
+}
+function scheduleSave() {
+  unsavedChanges = true;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { saveTimer = null; queueSave().catch(reportSaveError); }, 450);
+}
+async function forceSave() {
+  clearTimeout(saveTimer); saveTimer = null;
+  try { await queueSave(); return true; }
+  catch (error) { reportSaveError(error); return false; }
+}
+
+// Pull changes made on another device (on focus and every few minutes).
+async function syncFromCloud() {
+  if (!currentUser || !vault || conflictOpen || recoveryMode) return;
+  if (unsavedChanges || saveTimer) { if (!saveTimer) queueSave().catch(reportSaveError); return; }
+  try {
+    const meta = await fetchWorkspace('version');
+    if (!meta || meta.version === workspaceVersion || unsavedChanges || saveTimer) return;
+    const row = await fetchWorkspace();
+    if (!row || unsavedChanges || saveTimer) return;
+    vault = normalizeVault(row.data, currentUser);
+    workspaceVersion = row.version;
+    refreshProfileUI(); renderAll();
+    setSyncStatus('Updated from another device');
+  } catch (error) {
+    console.warn('Sync check failed:', error);
+  }
+}
+
+// Another device saved since this one last loaded: let the user choose.
+async function handleConflict() {
+  conflictOpen = true;
+  setSyncStatus('Changed on another device');
+  const root = $('#conflict-root');
+  root.innerHTML = `<div class="modal-backdrop"><div class="modal confirm-modal" role="alertdialog" aria-modal="true"><h2>Changed on another device</h2><p>Your workspace was updated on another phone or computer after this screen loaded. Which version do you want to keep? The changes in the other one since then will be lost.</p><div class="confirm-actions"><button class="btn btn-outline" data-conflict="remote">Use the other device's version</button><button class="btn btn-primary" data-conflict="local">Keep this device's version</button></div></div></div>`;
+}
+function closeConflict() { conflictOpen = false; const root = $('#conflict-root'); if (root) root.innerHTML = ''; }
+async function resolveConflict(choice) {
+  try {
+    const row = await fetchWorkspace();
+    if (choice === 'remote' && row) {
+      vault = normalizeVault(row.data, currentUser);
+      workspaceVersion = row.version;
+      unsavedChanges = false;
+      closeConflict(); refreshProfileUI(); renderAll();
+      setSyncStatus('Loaded the other device\'s version');
+    } else {
+      workspaceVersion = row ? row.version : workspaceVersion;
+      closeConflict();
+      if (await forceSave()) showAppAlert('This device\'s version was saved to your account.');
+    }
+  } catch (error) {
+    console.error(error);
+    showAppAlert('Could not reach your account. Try again when you are online.', 'error');
   }
 }
 
@@ -154,36 +297,26 @@ function showApp() {
   $('#auth-screen').classList.add('hidden');
   $('#app-shell').classList.remove('hidden');
 }
-function launchApp() {
-  showApp();
+function refreshProfileUI() {
   $('#user-name').textContent = vault.profile.name;
   $('#user-email').textContent = vault.profile.email;
   $('#user-avatar').textContent = (vault.profile.name || 'U').trim().charAt(0).toUpperCase();
   $('#greeting-name').textContent = vault.profile.name.split(' ')[0] || 'there';
-  $('#today-label').textContent = new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
   $('#profile-name').value = vault.profile.name;
   $('#profile-email').value = vault.profile.email;
   $('#deadline-reminder-toggle').checked = vault.settings.deadlineReminders !== false;
   $('#exam-reminder-toggle').checked = vault.settings.examReminders !== false;
   $('#github-form [name="username"]').value = vault.profile.githubUsername || '';
-  loadPublicJobs().then(() => { renderAll(); checkReminders(); if (vault.profile.githubUsername) reviewGitHubUsername(vault.profile.githubUsername); });
+}
+function launchApp() {
+  showApp();
+  setAuthError('');
+  refreshProfileUI();
+  setSyncStatus('Saved to your account');
+  $('#today-label').textContent = new Date().toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+  loadPublicJobs().then(() => { if (!vault) return; renderAll(); checkReminders(); if (vault.profile.githubUsername) reviewGitHubUsername(vault.profile.githubUsername); });
   navigateTo('overview');
-}
-
-async function persistVault() {
-  if (!currentAccount || !currentKey || !vault) return;
-  const encrypted = await encryptVault(vault, currentKey);
-  const updated = {...currentAccount,...encrypted,name:vault.profile.name,updatedAt:new Date().toISOString()};
-  await dbPut(updated);
-  currentAccount = updated;
-}
-function scheduleSave() {
-  clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => persistVault().catch(console.error), 450);
-}
-async function forceSave() {
-  clearTimeout(saveTimer);
-  await persistVault();
+  refreshLegacyImportPanel();
 }
 
 async function loadPublicJobs() {
@@ -320,7 +453,7 @@ function renderExams() {
   $('#exams-list').innerHTML = exams.length ? exams.map(exam=>`<article class="exam-card"><div class="exam-card-head"><div><h3>${escapeHTML(exam.title)}</h3><p>${escapeHTML(exam.organisation || 'Organisation not set')}</p></div>${statusPill(exam.status || 'Scheduled')}</div><div class="exam-details"><div><span>Date & time</span><strong>${escapeHTML(fmtDate(exam.date))} · ${escapeHTML(exam.time || 'TBC')}</strong></div><div><span>Roll number</span><strong>${escapeHTML(exam.roll || 'Not set')}</strong></div><div><span>Centre / venue</span><strong>${escapeHTML(exam.centre || 'Not set')}</strong></div><div><span>Room / seat</span><strong>${escapeHTML(exam.room || '—')} / ${escapeHTML(exam.seat || '—')}</strong></div></div><div class="exam-card-foot">${exam.admitUrl ? `<a href="${escapeHTML(exam.admitUrl)}" target="_blank" rel="noopener">Open admit card ↗</a>` : '<span class="muted tiny">No admit-card link</span>'}<button data-edit-exam="${escapeHTML(exam.id)}">Edit details</button></div></article>`).join('') : `<div class="panel empty-state" style="grid-column:1/-1"><div class="empty-icon">▦</div><h3>No exams added</h3><p>Add an exam and save the full seat plan before test day.</p><button class="btn btn-primary" id="empty-add-exam">Add exam details</button></div>`;
 }
 function renderCVs() {
-  $('#cv-list').innerHTML = vault.cvs.length ? [...vault.cvs].sort((a,b)=>(b.addedAt||'').localeCompare(a.addedAt||'')).map(cv=>`<div class="cv-item"><div class="cv-file-icon">${cv.name.toLowerCase().endsWith('.pdf')?'PDF':'DOC'}</div><div class="cv-item-info"><strong>${escapeHTML(cv.label)}</strong><small>${escapeHTML(cv.name)} · ${escapeHTML(fmtDate((cv.addedAt||'').slice(0,10)))}</small></div><div class="cv-item-actions"><button data-download-cv="${escapeHTML(cv.id)}">Download</button><button data-delete-cv="${escapeHTML(cv.id)}">×</button></div></div>`).join('') : '<div class="soft-empty">No CV uploaded yet. Your files are encrypted together with your local workspace.</div>';
+  $('#cv-list').innerHTML = vault.cvs.length ? [...vault.cvs].sort((a,b)=>(b.addedAt||'').localeCompare(a.addedAt||'')).map(cv=>`<div class="cv-item"><div class="cv-file-icon">${cv.name.toLowerCase().endsWith('.pdf')?'PDF':'DOC'}</div><div class="cv-item-info"><strong>${escapeHTML(cv.label)}</strong><small>${escapeHTML(cv.name)} · ${escapeHTML(fmtDate((cv.addedAt||'').slice(0,10)))}</small></div><div class="cv-item-actions"><button data-download-cv="${escapeHTML(cv.id)}">Download</button><button data-delete-cv="${escapeHTML(cv.id)}">×</button></div></div>`).join('') : '<div class="soft-empty">No CV uploaded yet. Files are stored privately in your account.</div>';
 }
 function renderAnalytics() {
   const apps = vault.applications;
@@ -438,20 +571,57 @@ function handleJobAction(button) {
   if (job) applicationModal(job);
 }
 
+const CV_MIME = {pdf:'application/pdf', doc:'application/msword', docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'};
+function cvMime(name, type) {
+  const ext = String(name).toLowerCase().split('.').pop();
+  return CV_MIME[ext] || type || 'application/octet-stream';
+}
+async function uploadCVBlob(blob, name) {
+  const cvId = id();
+  const safeName = String(name).replace(/[^\w.\-]+/g, '_').slice(-100) || 'cv';
+  const path = `${currentUser.id}/${cvId}/${safeName}`;
+  const mime = cvMime(name, blob.type);
+  const {error} = await sb.storage.from(CV_BUCKET).upload(path, blob, {contentType:mime, upsert:false});
+  if (error) throw error;
+  return {id:cvId, path, mime};
+}
 async function uploadCV(event) {
   event.preventDefault();
   const form=event.currentTarget; const fd=new FormData(form); const file=fd.get('file'); const label=clean(fd.get('label'));
   if (!(file instanceof File) || !file.size) return showAppAlert('Choose a CV file first.','error');
-  if (file.size>MAX_CV_BYTES) return showAppAlert('CV files must be 6 MB or smaller for this browser vault.','error');
-  try {
-    const data=await fileToBase64(file);
-    vault.cvs.push({id:id(),label,name:file.name,mime:file.type||'application/octet-stream',size:file.size,data,addedAt:new Date().toISOString()});
-    await forceSave(); form.reset(); renderCVs(); showAppAlert('CV version uploaded to your encrypted local vault.');
-  } catch(error) { console.error(error); showAppAlert('Could not upload this file.','error'); }
+  if (!/\.(pdf|docx?)$/i.test(file.name)) return showAppAlert('CV files must be PDF, DOC or DOCX.','error');
+  if (file.size>MAX_CV_BYTES) return showAppAlert('CV files must be 6 MB or smaller.','error');
+  await withBusy(form, async () => {
+    try {
+      const stored = await uploadCVBlob(file, file.name);
+      vault.cvs.push({...stored,label,name:file.name,size:file.size,addedAt:new Date().toISOString()});
+      await forceSave(); form.reset(); renderCVs(); showAppAlert('CV version uploaded to your account.');
+    } catch(error) { console.error(error); showAppAlert(`Could not upload this file: ${error.message || error}`,'error'); }
+  });
 }
-function downloadCV(cvId) {
+async function downloadCV(cvId) {
   const cv=vault.cvs.find(x=>x.id===cvId); if(!cv)return;
-  const blob=new Blob([base64ToBytes(cv.data)],{type:cv.mime}); const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download=cv.name;a.click();URL.revokeObjectURL(url);
+  try {
+    let blob;
+    if (cv.path) {
+      const {data, error} = await sb.storage.from(CV_BUCKET).download(cv.path);
+      if (error) throw error;
+      blob = data;
+    } else if (cv.data) {
+      blob = new Blob([base64ToBytes(cv.data)],{type:cv.mime});
+    } else throw new Error('This CV file is missing.');
+    const url=URL.createObjectURL(blob); const a=document.createElement('a');a.href=url;a.download=cv.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  } catch(error) { console.error(error); showAppAlert(`Could not download this CV: ${error.message || error}`,'error'); }
+}
+async function deleteCV(cvId) {
+  const cv=vault.cvs.find(x=>x.id===cvId); if(!cv)return;
+  if(!confirm(`Delete CV version “${cv.label}”? The file is removed from your account.`))return;
+  if (cv.path) {
+    const {error} = await sb.storage.from(CV_BUCKET).remove([cv.path]);
+    if (error) { console.error(error); return showAppAlert(`Could not delete the file: ${error.message}`,'error'); }
+  }
+  vault.cvs=vault.cvs.filter(x=>x.id!==cv.id);
+  await forceSave(); renderCVs();
 }
 async function reviewGitHubUsername(username) {
   const result=$('#github-results');
@@ -514,7 +684,7 @@ async function checkReminders() {
     }
     for(const job of trackedGovernmentJobs.values()){
       const days=daysUntil(job.deadline); const key=`gov-deadline:${job.id}:${job.deadline}`;
-      if(days>=0 && days<=3 && !vault.reminderSent.includes(key)){
+      if(days!==null && days>=0 && days<=3 && !vault.reminderSent.includes(key)){
         const title=days===0?'Government job deadline is today':days===1?'Government job deadline is tomorrow':`Government job deadline in ${days} days`;
         alerts.push({key,title,body:`${job.title} — ${job.company || 'Government job'}`});
       }
@@ -523,7 +693,7 @@ async function checkReminders() {
   if(vault.settings.examReminders!==false){
     for(const exam of vault.exams){
       const days=daysUntil(exam.date); const key=`exam:${exam.id}:${exam.date}`;
-      if(days>=0 && days<=1 && !vault.reminderSent.includes(key)) alerts.push({key,title:days===0?'Exam is today':'Exam is tomorrow',body:`${exam.title} — ${exam.centre || 'Centre not set'}`});
+      if(days!==null && days>=0 && days<=1 && !vault.reminderSent.includes(key)) alerts.push({key,title:days===0?'Exam is today':'Exam is tomorrow',body:`${exam.title} — ${exam.centre || 'Centre not set'}`});
     }
   }
   if(alerts.length){
@@ -545,41 +715,130 @@ async function enableNotifications() {
 async function exportBackup() {
   try {
     await forceSave();
-    const data={format:'careerledger-encrypted-backup',version:1,exportedAt:new Date().toISOString(),account:currentAccount};
+    const data={format:'careerledger-backup',version:2,exportedAt:new Date().toISOString(),vault};
     const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
-    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`careerledger-backup-${currentAccount.email.replace(/[^a-z0-9]/gi,'-')}.json`;a.click();URL.revokeObjectURL(url);
-    showAppAlert('Encrypted backup exported. Keep the file private.');
+    const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`careerledger-backup-${todayISO()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    showAppAlert('Backup exported. It is not encrypted and does not contain your CV files, so keep it private.');
   } catch(error){console.error(error);showAppAlert('Backup export failed.','error');}
 }
-async function importBackup(file) {
+
+// ---------- Import from the old browser-only version ----------
+function openLegacyDatabase() {
+  return new Promise((resolve, reject) => {
+    const request = indexedDB.open(LEGACY_DB_NAME, 1);
+    request.onupgradeneeded = () => { if (!request.result.objectStoreNames.contains(LEGACY_DB_STORE)) request.result.createObjectStore(LEGACY_DB_STORE, {keyPath:'email'}); };
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error || new Error('Unable to open the old local storage.'));
+  });
+}
+async function legacyRecords() {
+  if (!window.indexedDB) return [];
+  if (indexedDB.databases) {
+    const list = await indexedDB.databases().catch(() => null);
+    if (list && !list.some(d => d.name === LEGACY_DB_NAME)) return [];
+  }
+  const database = await openLegacyDatabase();
+  try {
+    return await new Promise((resolve, reject) => {
+      const request = database.transaction(LEGACY_DB_STORE, 'readonly').objectStore(LEGACY_DB_STORE).getAll();
+      request.onsuccess = () => resolve(request.result || []);
+      request.onerror = () => reject(request.error);
+    });
+  } finally { database.close(); }
+}
+async function decryptLegacyRecord(record, password) {
+  const material = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  const key = await crypto.subtle.deriveKey({name:'PBKDF2', salt:base64ToBytes(record.salt), iterations:PBKDF2_ITERATIONS, hash:'SHA-256'}, material, {name:'AES-GCM', length:256}, false, ['decrypt']);
+  try {
+    const clear = await crypto.subtle.decrypt({name:'AES-GCM', iv:base64ToBytes(record.iv)}, key, base64ToBytes(record.ciphertext));
+    return JSON.parse(new TextDecoder().decode(clear));
+  } catch { throw new Error('Incorrect password for this old account or backup.'); }
+}
+// Adds old records to the cloud workspace; nothing already there is replaced.
+async function mergeIntoWorkspace(old) {
+  const counts = {applications:0, exams:0, privateJobs:0, cvs:0};
+  for (const key of ['applications','exams','privateJobs']) {
+    const have = new Set(vault[key].map(x => x.id));
+    for (const item of (Array.isArray(old[key]) ? old[key] : [])) if (item?.id && !have.has(item.id)) { vault[key].push(item); counts[key]++; }
+  }
+  vault.savedJobs = [...new Set([...vault.savedJobs, ...(old.savedJobs || [])])];
+  vault.reminderSent = [...new Set([...vault.reminderSent, ...(old.reminderSent || [])])];
+  if (!vault.profile.githubUsername && old.profile?.githubUsername) vault.profile.githubUsername = old.profile.githubUsername;
+  const haveCvs = new Set(vault.cvs.map(x => x.importedFrom || x.id));
+  for (const cv of (Array.isArray(old.cvs) ? old.cvs : [])) {
+    if (!cv?.id || haveCvs.has(cv.id)) continue;
+    if (cv.data) {
+      const stored = await uploadCVBlob(new Blob([base64ToBytes(cv.data)], {type:cv.mime}), cv.name);
+      vault.cvs.push({...stored, label:cv.label, name:cv.name, size:cv.size, addedAt:cv.addedAt, importedFrom:cv.id});
+      counts.cvs++;
+    }
+  }
+  await forceSave(); refreshProfileUI(); renderAll();
+  return `Imported ${counts.applications} application(s), ${counts.exams} exam(s), ${counts.privateJobs} private job(s) and ${counts.cvs} CV file(s). Records already in your account were left as they were.`;
+}
+async function refreshLegacyImportPanel() {
+  const panel = $('#legacy-local'); if (!panel) return;
+  try {
+    const records = await legacyRecords();
+    panel.classList.toggle('hidden', !records.length);
+    $('#legacy-form [name="email"]').innerHTML = records.map(r => `<option value="${escapeHTML(r.email)}">${escapeHTML(r.name ? `${r.name} — ${r.email}` : r.email)}</option>`).join('');
+  } catch (error) { console.warn(error); panel.classList.add('hidden'); }
+}
+async function importLegacyLocal(event) {
+  event.preventDefault();
+  const formEl = event.currentTarget; const fd = new FormData(formEl);
+  await withBusy(formEl, async () => {
+    try {
+      const record = (await legacyRecords()).find(r => r.email === fd.get('email'));
+      if (!record) throw new Error('That old account is no longer in this browser.');
+      const old = await decryptLegacyRecord(record, String(fd.get('password') || ''));
+      formEl.reset();
+      showAppAlert(await mergeIntoWorkspace(old));
+    } catch (error) { console.error(error); showAppAlert(error.message || 'Import failed.', 'error'); }
+  });
+}
+function legacyPasswordModal(record) {
+  modal(`<div class="modal-head"><div><h2>Open old encrypted backup</h2><p>Enter the password this backup was created with (${escapeHTML(record.email)}).</p></div><button class="modal-close" type="button" data-close-modal>×</button></div>
+    <form id="legacy-backup-form" class="modal-form"><label class="full">Old password<input type="password" name="password" autocomplete="off" required></label><div class="modal-submit"><button class="btn btn-primary btn-full" type="submit">Import backup</button></div></form>`);
+  $('#legacy-backup-form').addEventListener('submit', async e => {
+    e.preventDefault(); const formEl = e.currentTarget;
+    await withBusy(formEl, async () => {
+      try {
+        const old = await decryptLegacyRecord(record, String(new FormData(formEl).get('password') || ''));
+        closeModal(); showAppAlert(await mergeIntoWorkspace(old));
+      } catch (error) { console.error(error); showAppAlert(error.message || 'Import failed.', 'error'); }
+    });
+  });
+}
+async function importBackup(input) {
+  const file = input.files[0]; input.value = '';
   if(!file)return;
   try {
     const data=JSON.parse(await file.text());
-    if(data.format!=='careerledger-encrypted-backup'||!data.account?.email||!data.account?.ciphertext) throw new Error('This is not a CareerLedger encrypted backup.');
-    const existing = await dbGet(data.account.email);
-    if (existing && !confirm(`A local account for ${data.account.email} already exists. Replace it with this backup?`)) return;
-    await dbPut(data.account);
-    currentAccount=null;currentKey=null;vault=null;
-    $('#app-shell').classList.add('hidden');$('#auth-screen').classList.remove('hidden');switchAuthTab('login');
-    $('#login-form [name="email"]').value=data.account.email;
-    setAuthError('Backup imported. Log in with the password used when the backup was created.');
+    if (data.format==='careerledger-backup' && data.vault) showAppAlert(await mergeIntoWorkspace(data.vault));
+    else if (data.format==='careerledger-encrypted-backup' && data.account?.ciphertext) legacyPasswordModal(data.account);
+    else throw new Error('This is not a CareerLedger backup file.');
   } catch(error){console.error(error);showAppAlert(error.message||'Could not import backup.','error');}
 }
 
 async function logout() {
-  await forceSave().catch(console.error);
-  currentAccount=null;currentKey=null;vault=null;
-  $('#app-shell').classList.add('hidden');$('#auth-screen').classList.remove('hidden');
-  $('#login-form').reset(); switchAuthTab('login');
+  if (unsavedChanges || saveTimer) await forceSave();
+  const {error} = await sb.auth.signOut();
+  if (error) console.error(error);
+  endSession();
 }
-async function deleteLocalAccount() {
-  if(!currentAccount)return;
-  const accepted=window.confirm('Delete this local CareerLedger account and all its encrypted records from this browser? Export a backup first if you may need the data.');
+async function deleteAccount() {
+  if(!currentUser)return;
+  const accepted=window.confirm('Permanently delete your CareerLedger account, all applications, exams and CV files? This cannot be undone. Export a backup first if you may need the data.');
   if(!accepted)return;
-  await dbDelete(currentAccount.email);
-  currentAccount=null;currentKey=null;vault=null;
-  $('#app-shell').classList.add('hidden');$('#auth-screen').classList.remove('hidden');
-  switchAuthTab('login'); setAuthError('Local account deleted from this browser.');
+  try {
+    const paths = vault.cvs.map(cv => cv.path).filter(Boolean);
+    if (paths.length) { const {error} = await sb.storage.from(CV_BUCKET).remove(paths); if (error) throw error; }
+    const {error} = await sb.rpc('delete_my_account');
+    if (error) throw error;
+    await sb.auth.signOut().catch(() => {});
+    endSession(); setAuthError('Your account and its data have been deleted.', 'info');
+  } catch (error) { console.error(error); showAppAlert(`Could not delete the account: ${error.message || error}`, 'error'); }
 }
 function exportStats() {
   const rows=[['Post','Organisation','Sector','Applied on','Status','Deadline','Notes'],...vault.applications.map(a=>[a.title,a.company,a.sector,a.appliedOn,a.status,a.deadline||'',a.notes||''])];
@@ -591,6 +850,12 @@ function bindEvents() {
   $$('.auth-tab').forEach(button=>button.addEventListener('click',()=>switchAuthTab(button.dataset.authTab)));
   $('#register-form').addEventListener('submit',register);
   $('#login-form').addEventListener('submit',login);
+  $('#forgot-form').addEventListener('submit',requestPasswordReset);
+  $('#recovery-form').addEventListener('submit',setNewPassword);
+  $('#forgot-link').addEventListener('click',()=>{const email=$('#login-form [name="email"]').value;switchAuthTab('forgot');$('#forgot-form [name="email"]').value=email;});
+  $('#forgot-back').addEventListener('click',()=>switchAuthTab('login'));
+  $('#legacy-form').addEventListener('submit',importLegacyLocal);
+  $('#conflict-root').addEventListener('click',e=>{const b=e.target.closest('[data-conflict]');if(b)resolveConflict(b.dataset.conflict);});
   $$('.nav-link[data-page]').forEach(button=>button.addEventListener('click',()=>navigateTo(button.dataset.page)));
   $$('[data-page-link]').forEach(button=>button.addEventListener('click',()=>navigateTo(button.dataset.pageLink)));
   $('#menu-toggle').addEventListener('click',()=>$('#sidebar').classList.toggle('open'));
@@ -616,37 +881,45 @@ function bindEvents() {
   $('#deadline-reminder-toggle').addEventListener('change',e=>{vault.settings.deadlineReminders=e.target.checked;scheduleSave();});
   $('#exam-reminder-toggle').addEventListener('change',e=>{vault.settings.examReminders=e.target.checked;scheduleSave();});
   $('#export-backup').addEventListener('click',exportBackup);
-  $('#import-backup').addEventListener('change',e=>importBackup(e.target.files[0]));
+  $('#import-backup').addEventListener('change',e=>importBackup(e.target));
   $('#export-stats').addEventListener('click',exportStats);
-  $('#profile-form').addEventListener('submit',async e=>{e.preventDefault();vault.profile.name=clean(new FormData(e.currentTarget).get('name'));await forceSave();$('#user-name').textContent=vault.profile.name;$('#user-avatar').textContent=vault.profile.name.charAt(0).toUpperCase();$('#greeting-name').textContent=vault.profile.name.split(' ')[0];showAppAlert('Profile updated.');});
-  $('#delete-account').addEventListener('click',deleteLocalAccount);
-  $('#modal-root').addEventListener('click',async e=>{
-    const close=e.target.closest('[data-close-modal]');if(close){closeModal();return;}
-    const save=e.target.closest('[data-save-job]');if(save){toggleSaved(save.dataset.saveJob);return;}
+  $('#profile-form').addEventListener('submit',async e=>{e.preventDefault();vault.profile.name=clean(new FormData(e.currentTarget).get('name'));if(await forceSave()){refreshProfileUI();showAppAlert('Profile updated.');}});
+  $('#delete-account').addEventListener('click',deleteAccount);
+  $('#modal-root').addEventListener('click',e=>{if(e.target.closest('[data-close-modal]'))closeModal();});
+  document.addEventListener('click',async e=>{
+    const save=e.target.closest('[data-save-job]'); if(save){toggleSaved(save.dataset.saveJob);return;}
     const apply=e.target.closest('[data-apply-job]');if(apply){handleJobAction(apply);return;}
     const view=e.target.closest('[data-view-app]');if(view){const app=vault.applications.find(a=>a.jobId===view.dataset.viewApp);if(app)applicationModal(null,app);return;}
     const editApp=e.target.closest('[data-edit-app]');if(editApp){const app=vault.applications.find(a=>a.id===editApp.dataset.editApp);if(app)applicationModal(null,app);return;}
     const editExam=e.target.closest('[data-edit-exam]');if(editExam){const exam=vault.exams.find(x=>x.id===editExam.dataset.editExam);if(exam)examModal(exam);return;}
-    const deleteCV=e.target.closest('[data-delete-cv]');if(deleteCV){const cv=vault.cvs.find(x=>x.id===deleteCV.dataset.deleteCv);if(!cv)return;if(confirm(`Delete CV version “${cv.label}”?`)){vault.cvs=vault.cvs.filter(x=>x.id!==cv.id);await forceSave();renderCVs();}return;}
-  });
-  document.addEventListener('click',async e=>{
-    const save=e.target.closest('[data-save-job]'); if(save && !$('#modal-root').contains(save)){toggleSaved(save.dataset.saveJob);return;}
-    const apply=e.target.closest('[data-apply-job]');if(apply&&!$('#modal-root').contains(apply)){handleJobAction(apply);return;}
-    const view=e.target.closest('[data-view-app]');if(view){const app=vault.applications.find(a=>a.jobId===view.dataset.viewApp);if(app)applicationModal(null,app);return;}
-    const editApp=e.target.closest('[data-edit-app]');if(editApp){const app=vault.applications.find(a=>a.id===editApp.dataset.editApp);if(app)applicationModal(null,app);return;}
-    const editExam=e.target.closest('[data-edit-exam]');if(editExam){const exam=vault.exams.find(x=>x.id===editExam.dataset.editExam);if(exam)examModal(exam);return;}
     const dl=e.target.closest('[data-download-cv]');if(dl){downloadCV(dl.dataset.downloadCv);return;}
-    const del=e.target.closest('[data-delete-cv]');if(del){const cv=vault.cvs.find(x=>x.id===del.dataset.deleteCv);if(cv&&confirm(`Delete CV version “${cv.label}”?`)){vault.cvs=vault.cvs.filter(x=>x.id!==cv.id);await forceSave();renderCVs();}return;}
+    const del=e.target.closest('[data-delete-cv]');if(del){await deleteCV(del.dataset.deleteCv);return;}
     const copy=e.target.closest('[data-copy-suggestion]');if(copy){const text=decodeURIComponent(copy.dataset.copySuggestion);try{await navigator.clipboard.writeText(text);showAppAlert('CV draft bullet copied. Review it before using.');}catch{showAppAlert(text);}}
     if(e.target.id==='highlight-add-exam'||e.target.id==='empty-add-exam')examModal();
   });
 }
 
 async function init() {
+  // A password-reset link lands here with type=recovery; remember that before
+  // Supabase reads the link and signs the user in.
+  recoveryMode = /type=recovery/.test(location.hash + location.search);
   bindEvents();
-  try { await openDatabase(); window.setInterval(() => { if (vault) checkReminders().catch(console.error); }, 15 * 60 * 1000); }
-  catch(error) { console.error(error);setAuthError('Your browser could not open local storage. Try an updated browser with IndexedDB enabled.'); }
-  if(!window.crypto?.subtle || !window.indexedDB){setAuthError('This browser does not support encrypted local accounts. Use a modern browser over HTTPS.');}
+  try { sb = createSupabaseClient(); }
+  catch (error) {
+    console.error(error); setAuthError(error.message);
+    $$('#auth-screen button[type="submit"]').forEach(button => { button.disabled = true; });
+    return;
+  }
+  if (recoveryMode) switchAuthTab('recovery');
+  sb.auth.onAuthStateChange((event, session) => {
+    // Supabase advises not awaiting its own calls inside this callback.
+    setTimeout(() => handleAuthChange(event, session).catch(console.error), 0);
+  });
+  window.setInterval(() => { if (vault) checkReminders().catch(console.error); }, 15 * 60 * 1000);
+  window.setInterval(syncFromCloud, SYNC_INTERVAL_MS);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncFromCloud(); });
+  window.addEventListener('online', () => { if (unsavedChanges) queueSave().catch(reportSaveError); else syncFromCloud(); });
+  window.addEventListener('beforeunload', e => { if (unsavedChanges || saveTimer) { e.preventDefault(); e.returnValue = ''; } });
 }
 
 document.addEventListener('DOMContentLoaded',init);

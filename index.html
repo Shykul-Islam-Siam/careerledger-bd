@@ -23,31 +23,44 @@
         <div class="auth-points">
           <div><span>✓</span> Government & private job feeds</div>
           <div><span>✓</span> Application, exam and seat tracking</div>
-          <div><span>✓</span> Encrypted local profile and CV vault</div>
+          <div><span>✓</span> Synced across your phone and computer</div>
         </div>
-        <div class="auth-note"><span class="note-dot"></span> Your personal records are encrypted and kept in this browser.</div>
+        <div class="auth-note"><span class="note-dot"></span> Your records are private to your account and available on every device you log in on.</div>
       </section>
       <section class="auth-card">
         <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Log in</button><button class="auth-tab" data-auth-tab="register">Create account</button></div>
         <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
         <form id="login-form" class="auth-form">
-          <h2>Welcome back</h2><p class="muted">Enter the email and password for this browser profile.</p>
+          <h2>Welcome back</h2><p class="muted">Log in with your CareerLedger account.</p>
           <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
           <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" minlength="8" required></label>
           <button class="btn btn-primary btn-full" type="submit">Log in <span>→</span></button>
+          <button class="text-btn" type="button" id="forgot-link" style="margin-top:12px">Forgot password?</button>
         </form>
         <form id="register-form" class="auth-form hidden">
-          <h2>Create your workspace</h2><p class="muted">This creates an encrypted profile on this device.</p>
+          <h2>Create your workspace</h2><p class="muted">Your workspace syncs to every device you log in on.</p>
           <label>Your name<input type="text" name="name" placeholder="Your full name" maxlength="70" required></label>
           <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
           <label>Password<input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
           <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" placeholder="Enter password again" minlength="8" required></label>
           <button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button>
         </form>
-        <div class="auth-foot">No external account service is used. Keep your password safe and export backups regularly.</div>
+        <form id="forgot-form" class="auth-form hidden">
+          <h2>Reset your password</h2><p class="muted">We will email you a link to choose a new password.</p>
+          <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <button class="btn btn-primary btn-full" type="submit">Send reset link <span>→</span></button>
+          <button class="text-btn" type="button" id="forgot-back" style="margin-top:12px">← Back to log in</button>
+        </form>
+        <form id="recovery-form" class="auth-form hidden">
+          <h2>Choose a new password</h2><p class="muted">Enter a new password for your account.</p>
+          <label>New password<input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
+          <label>Confirm new password<input type="password" name="confirm" autocomplete="new-password" placeholder="Enter password again" minlength="8" required></label>
+          <button class="btn btn-primary btn-full" type="submit">Save new password <span>→</span></button>
+        </form>
+        <div class="auth-foot">Accounts are provided by Supabase. Your data is private to your account; export a backup now and then.</div>
       </section>
     </div>
-    <div class="auth-bottom">CareerLedger BD <span>•</span> GitHub Pages edition</div>
+    <div class="auth-bottom">CareerLedger BD <span>•</span> Synced edition</div>
   </div>
 
   <div id="app-shell" class="app-shell hidden">
@@ -66,7 +79,7 @@
         <button class="nav-link" data-page="analytics"><span class="nav-icon">◔</span><span>Career analytics</span></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="security-mini"><span class="shield-icon">◇</span><div><strong>Private workspace</strong><small>Encrypted on this device</small></div></div>
+        <div class="security-mini"><span class="shield-icon">◇</span><div><strong>Synced workspace</strong><small id="sync-status">Saved to your account</small></div></div>
         <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span>Settings & backup</span></button>
         <div class="profile-mini"><div class="avatar" id="user-avatar">U</div><div class="profile-text"><strong id="user-name">User</strong><small id="user-email">user@email.com</small></div><button id="logout-btn" class="icon-btn" title="Log out" aria-label="Log out">↗</button></div>
       </div>
@@ -100,7 +113,7 @@
         <section class="page" id="page-private">
           <div class="page-heading"><div><div class="eyebrow">PRIVATE SECTOR OPPORTUNITIES</div><h1>Private jobs</h1><p>A separate space for company, bank, NGO, pharmaceutical and other private-sector roles.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-private-job">＋ Add private job</button></div></div>
           <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="private-search" type="search" placeholder="Search company or position…"></div><select id="private-sort" aria-label="Sort private jobs"><option value="newest">Newest first</option><option value="deadline">Deadline first</option><option value="oldest">Oldest first</option></select><select id="private-category" aria-label="Filter private category"><option value="all">All private categories</option><option value="Company">Company</option><option value="Bank">Bank</option><option value="NGO">NGO</option><option value="Pharmaceutical">Pharmaceutical</option><option value="IT &amp; Software">IT &amp; Software</option><option value="Education">Education</option><option value="Healthcare">Healthcare</option><option value="Internship">Internship</option><option value="Telecom">Telecom</option><option value="Manufacturing">Manufacturing</option><option value="Other">Other</option></select></div>
-          <div class="feed-disclaimer"><span>ⓘ</span><span>Public circulars are shared; privately added opportunities are saved only in your encrypted personal workspace.</span><a href="https://bdgovtjobs.com/category/private-job/" target="_blank" rel="noopener">Source page ↗</a></div>
+          <div class="feed-disclaimer"><span>ⓘ</span><span>Public circulars are shared; privately added opportunities are saved only in your personal workspace.</span><a href="https://bdgovtjobs.com/category/private-job/" target="_blank" rel="noopener">Source page ↗</a></div>
           <div id="private-jobs-grid" class="jobs-grid"></div>
         </section>
 
@@ -120,8 +133,8 @@
         <section class="page" id="page-cv">
           <div class="page-heading"><div><div class="eyebrow">KEEP YOUR PROFILE CURRENT</div><h1>CV & GitHub</h1><p>Store CV versions and review your recent public GitHub work for potential CV updates.</p></div></div>
           <div class="cv-grid">
-            <div class="panel"><div class="panel-head"><div><h2>CV vault</h2><p>Encrypted file storage in this browser</p></div><span class="panel-icon">▧</span></div><form id="cv-form" class="stack-form"><label>CV version name<input name="label" placeholder="e.g. RTL Design CV — Nov 2026" required></label><label>Select CV file<input type="file" name="file" accept=".pdf,.doc,.docx" required></label><button class="btn btn-primary" type="submit">Upload CV version</button></form><div id="cv-list" class="cv-list"></div></div>
-            <div class="panel"><div class="panel-head"><div><h2>GitHub activity review</h2><p>Use public repository information for CV suggestions</p></div><span class="github-icon">⌘</span></div><form id="github-form" class="github-form"><label>GitHub username<input name="username" placeholder="e.g. Shykul-Islam-Siam" value="Shykul-Islam-Siam"></label><button class="btn btn-dark" type="submit">Review recent work ↗</button></form><div id="github-results" class="github-results"><div class="soft-empty">Enter your GitHub username to review recent public repositories.</div></div><div class="suggestion-note">Suggestions are drafts only. Confirm the work and metrics yourself before adding anything to your CV.</div></div>
+            <div class="panel"><div class="panel-head"><div><h2>CV vault</h2><p>Private file storage in your account</p></div><span class="panel-icon">▧</span></div><form id="cv-form" class="stack-form"><label>CV version name<input name="label" placeholder="e.g. RTL Design CV — Nov 2026" required></label><label>Select CV file<input type="file" name="file" accept=".pdf,.doc,.docx" required></label><button class="btn btn-primary" type="submit">Upload CV version</button></form><div id="cv-list" class="cv-list"></div></div>
+            <div class="panel"><div class="panel-head"><div><h2>GitHub activity review</h2><p>Use public repository information for CV suggestions</p></div><span class="github-icon">⌘</span></div><form id="github-form" class="github-form"><label>GitHub username<input name="username" placeholder="e.g. your-github-username"></label><button class="btn btn-dark" type="submit">Review recent work ↗</button></form><div id="github-results" class="github-results"><div class="soft-empty">Enter your GitHub username to review recent public repositories.</div></div><div class="suggestion-note">Suggestions are drafts only. Confirm the work and metrics yourself before adding anything to your CV.</div></div>
           </div>
         </section>
 
@@ -133,11 +146,12 @@
         </section>
 
         <section class="page" id="page-settings">
-          <div class="page-heading"><div><div class="eyebrow">CONTROL YOUR DATA</div><h1>Settings & backup</h1><p>Manage your local profile, reminders and personal data backups.</p></div></div>
-          <div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>Data backup</h2><p>Move your data to another browser using a password-protected backup.</p></div><span class="panel-icon">⇧</span></div><div class="backup-actions"><button id="export-backup" class="btn btn-primary">Export encrypted backup ↓</button><label class="btn btn-outline file-label">Import backup ↑<input id="import-backup" type="file" accept=".json,application/json" hidden></label></div><div class="alert alert-info">Your CV files, applications, exams and settings are included. Keep your login password: the backup cannot be opened without it.</div></div>
+          <div class="page-heading"><div><div class="eyebrow">CONTROL YOUR DATA</div><h1>Settings & backup</h1><p>Manage your account, reminders and personal data backups.</p></div></div>
+          <div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>Data backup</h2><p>Your data already syncs to your account. A backup is an extra copy you keep yourself.</p></div><span class="panel-icon">⇧</span></div><div class="backup-actions"><button id="export-backup" class="btn btn-primary">Export backup ↓</button><label class="btn btn-outline file-label">Import backup ↑<input id="import-backup" type="file" accept=".json,application/json" hidden></label></div><div class="alert alert-info">The backup holds your applications, exams, saved jobs and settings, not your CV files, and it is not encrypted, so keep it private. Importing adds records and never deletes any. Old encrypted backups from the browser-only version can be imported too.</div></div>
+          <div class="panel hidden" id="legacy-local"><div class="panel-head"><div><h2>Bring over your old data</h2><p>This browser still has an account from the browser-only version of CareerLedger.</p></div><span class="panel-icon">⇪</span></div><form id="legacy-form" class="stack-form"><label>Old account<select name="email"></select></label><label>Its old password<input type="password" name="password" autocomplete="off" required></label><button class="btn btn-primary" type="submit">Import into my account</button></form><div class="alert alert-info">Applications, exams, saved jobs and CV files are added to your account. Nothing already there is replaced.</div></div>
           <div class="panel"><div class="panel-head"><div><h2>Reminder preferences</h2><p>Browser reminders for deadlines and exams.</p></div><span class="panel-icon">♧</span></div><label class="toggle-row"><span><strong>Three-day deadline reminder</strong><small>Alert when an application deadline is three days away.</small></span><input type="checkbox" id="deadline-reminder-toggle" checked></label><label class="toggle-row"><span><strong>Exam reminders</strong><small>Show upcoming exam details when you open the app.</small></span><input type="checkbox" id="exam-reminder-toggle" checked></label><button class="btn btn-outline" id="test-notification">Test browser notification</button><div class="alert alert-info">These reminders run in this browser when you open CareerLedger. GitHub Pages cannot send scheduled email reminders.</div></div>
-          <div class="panel"><div class="panel-head"><div><h2>Profile</h2><p>Your local account details</p></div><span class="panel-icon">◎</span></div><form id="profile-form" class="stack-form"><label>Display name<input name="name" id="profile-name" required maxlength="70"></label><label>Email address<input name="email" id="profile-email" type="email" disabled></label><button class="btn btn-primary" type="submit">Save profile</button></form></div>
-          <div class="panel danger-panel"><div class="panel-head"><div><h2>Delete local workspace</h2><p>Permanently remove this account and its encrypted data from this browser.</p></div></div><button id="delete-account" class="btn btn-danger">Delete local account</button></div></div>
+          <div class="panel"><div class="panel-head"><div><h2>Profile</h2><p>Your account details</p></div><span class="panel-icon">◎</span></div><form id="profile-form" class="stack-form"><label>Display name<input name="name" id="profile-name" required maxlength="70"></label><label>Email address<input name="email" id="profile-email" type="email" disabled></label><button class="btn btn-primary" type="submit">Save profile</button></form></div>
+          <div class="panel danger-panel"><div class="panel-head"><div><h2>Delete account</h2><p>Permanently remove your account, workspace and CV files from every device.</p></div></div><button id="delete-account" class="btn btn-danger">Delete account</button></div></div>
         </section>
       </div>
       <footer class="app-footer"><span>CareerLedger BD</span><span>Government and private opportunities in one place.</span><a href="https://bdgovtjobs.com/" target="_blank" rel="noopener">Circular feed source ↗</a></footer>
@@ -145,6 +159,9 @@
   </div>
 
   <div id="modal-root"></div>
+  <div id="conflict-root"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
+  <script src="assets/config.js" defer></script>
   <script src="assets/app.js" defer></script>
 </body>
 </html>

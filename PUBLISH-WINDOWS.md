@@ -37,4 +37,4 @@ Before publishing, run this in PowerShell from the project folder:
 py -m http.server 8000
 ```
 
-Open `http://localhost:8000` in your browser. Create a local account and test the application tracker. Local records are stored in that browser only.
+Open `http://localhost:8000` in your browser. Before accounts work, set up Supabase as described in README.md ("Set up Supabase") and fill in `assets/config.js`. Then create an account and test the application tracker; your records sync to every device you log in on.

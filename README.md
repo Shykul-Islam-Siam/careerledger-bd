@@ -2,19 +2,30 @@
 
 A GitHub Pages website for tracking Bangladesh government and private job circulars, personal applications, exam seat plans, CV versions, and career statistics.
 
-## Important: what GitHub Pages can and cannot do
+## How accounts and sync work
 
-This is a **GitHub Pages-only** edition. GitHub Pages serves static files; it is not a database or an authentication server. To avoid pretending that a client-only login is a real cloud account system, this edition works as follows:
+The website is static (GitHub Pages). Accounts and personal data are handled by [Supabase](https://supabase.com) (free tier is enough):
 
-- Each person can create a separate email/password profile **inside their own browser**.
-- The personal workspace is encrypted with AES-GCM using a key derived from the password (PBKDF2/SHA-256).
-- Personal applications, exam details, CV files and settings are stored in that browser's IndexedDB and are not uploaded to this repository.
-- Accounts do **not** sync across devices or browsers automatically. Use **Settings & backup → Export encrypted backup** and import it on the other browser. The same password is required.
-- The login email is a local profile label, not an email-verified online identity. Resetting a forgotten password is not possible without a recovery backup.
-- Browser notifications are checked when the website is opened. The browser may show a notification if permission is enabled. The GitHub Pages-only edition cannot send scheduled email reminders or reliably wake itself while closed.
-- CV files are encrypted in the local browser database. The website does not upload them to GitHub.
+- Sign up with email and password, confirm the email, then log in on any phone or computer and see the same data.
+- "Forgot password?" emails a reset link.
+- Each user's workspace (applications, exams, saved and private jobs, settings) is one row in the `workspaces` table. CV files are in a private `cvs` storage bucket. Row level security means a user can only read or change their own data.
+- Data is **not** end-to-end encrypted. It is protected by your Supabase login and Supabase's security, and the owner of the Supabase project can see it in the dashboard.
+- Changes save automatically. Another device's changes are picked up when you switch back to the tab and every two minutes. If two devices edit at the same time, the app asks which version to keep instead of silently overwriting.
+- Accounts from the older browser-only version, and its encrypted backup files, can be imported in **Settings & backup**. Imports only add records.
+- Browser notifications are still checked only while the website is open. Scheduled email reminders are not implemented.
 
-For real multi-device accounts and scheduled email delivery, a backend/authentication/database service or a server would be required. That is intentionally not included in this GitHub-only project.
+## Set up Supabase (once)
+
+1. Create a free project at https://supabase.com.
+2. Open **SQL Editor → New query**, paste the contents of [`supabase/setup.sql`](supabase/setup.sql) and click **Run**. This creates the `workspaces` table, the private `cvs` bucket, their access rules and the account-deletion function.
+3. Open **Authentication → URL Configuration**:
+   - **Site URL**: your GitHub Pages address, for example `https://<user>.github.io/careerledger-bd/`.
+   - **Redirect URLs**: add the same address and `http://localhost:8000/` for local testing.
+   These are where confirmation and password-reset links send people.
+4. Open **Project Settings → API** (or the **Connect** button) and copy the **Project URL** and the **anon / publishable key** into [`assets/config.js`](assets/config.js). This key is designed to be public. Never put the `service_role` / secret key in the website.
+5. Commit and push. The site redeploys automatically.
+
+Supabase's built-in email sender is rate-limited to a few emails per hour, which is fine for personal use. For many users, set up custom SMTP under **Authentication → Emails**.
 
 ## Features
 
@@ -24,11 +35,12 @@ For real multi-device accounts and scheduled email delivery, a backend/authentic
 - Search, sort, save and track circulars.
 - Personal application pipeline with post, organisation, sector, applied date, deadline, status, source URL and notes.
 - Exam and seat-plan records: date, time, centre, room, seat, roll and admit-card URL.
-- Encrypted CV file vault (PDF, DOC, DOCX; up to 6 MB per file).
+- Private CV file storage (PDF, DOC, DOCX; up to 6 MB per file).
 - Public GitHub repository review and evidence-based draft CV bullet suggestions.
 - Application statistics, failed-application count, selections and success rate.
 - Browser reminders for upcoming application deadlines and exams.
-- Encrypted backup and restore.
+- Email/password accounts synced across devices, with password reset.
+- JSON backup export and import, including import from the old browser-only version.
 
 ## Publish using GitHub Pages
 
@@ -50,7 +62,7 @@ Open PowerShell in this project folder and run:
 py -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser. Use `localhost`, not `file://`, because Web Crypto and IndexedDB require a secure context (localhost is treated as secure by modern browsers).
+Then open `http://localhost:8000` in your browser. Use `localhost`, not `file://`. Add `http://localhost:8000/` to the Supabase redirect URLs so confirmation and reset links work locally.
 
 ## Circular feed source and verification
 
@@ -67,6 +79,6 @@ The website is an aggregator, not the employer. Verify the final deadline, eligi
 ## Privacy reminders
 
 - The repository is intended to contain only public website code and public circular data.
-- Never add CVs, passwords, private application records, or an exported backup to the Git repository.
-- A browser profile reset or clearing site data can erase local records. Export backups regularly and store them somewhere private.
-- This app does not contain analytics or a remote data collection endpoint.
+- Never add CVs, passwords, private application records, an exported backup, or the Supabase `service_role` key to the Git repository. The anon/publishable key in `assets/config.js` is safe to commit.
+- Your data lives in your Supabase project. Export a backup now and then and store it somewhere private.
+- This app does not contain analytics. The only services it talks to are your Supabase project, the GitHub API (for the optional repository review) and the jsDelivr CDN that serves the Supabase library.
