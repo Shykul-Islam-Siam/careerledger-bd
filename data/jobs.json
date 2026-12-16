@@ -1,7 +1,7 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-15T19:30:40Z",
+  "lastUpdated": "2026-12-16T11:43:25Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1280,
   "jobs": [
