@@ -2,6 +2,8 @@
 
 A GitHub Pages website for tracking Bangladesh government and private job circulars, personal applications, exam seat plans, CV versions, and career statistics.
 
+Full documentation (running locally, architecture, deployment, project and future plans) is in [`docs/`](docs/README.md).
+
 ## How accounts and sync work
 
 The website is static (GitHub Pages). Accounts and personal data are handled by [Supabase](https://supabase.com) (free tier is enough):

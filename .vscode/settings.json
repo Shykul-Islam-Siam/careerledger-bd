@@ -1,0 +1,7 @@
+{
+  // Supabase Edge Functions run on Deno, not Node. Let the Deno extension
+  // (denoland.vscode-deno) type-check this folder instead of the built-in
+  // TypeScript server, which does not know about Deno or npm: imports.
+  "deno.enablePaths": ["supabase/functions"],
+  "deno.lint": true
+}
