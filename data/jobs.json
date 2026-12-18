@@ -1,10 +1,36 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-17T05:44:27Z",
+  "lastUpdated": "2026-12-18T05:12:24Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1281,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-7595",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৩৫ পদে বাংলাদেশ ভূতাত্ত্বিক জরিপ অধিদপ্তর (GSB) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-17",
+      "deadline": "2027-01-06",
+      "positions": "35 posts",
+      "sourceUrl": "https://bdgovtjobs.com/geological-survey-of-bangladesh-gsb-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-1708",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১০ পদে ধর্ম বিষয়ক মন্ত্রণালয় (MORA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-17",
+      "deadline": "2027-01-10",
+      "positions": "10 posts",
+      "sourceUrl": "https://bdgovtjobs.com/ministry-of-religious-affairs-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-41934",
       "sector": "Government",
@@ -5115,19 +5141,6 @@
       "sourceCategory": "govt-jobs"
     },
     {
-      "id": "feed-govt-jobs-7595",
-      "sector": "Government",
-      "category": "Government",
-      "title": "GSB Job Circular 2026 – gsb.teletalk.com.bd Apply online",
-      "company": "",
-      "publishedAt": "2026-04-13",
-      "deadline": "2026-04-28",
-      "positions": "12 posts",
-      "sourceUrl": "https://bdgovtjobs.com/geological-survey-of-bangladesh-gsb-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
       "id": "feed-govt-jobs-7794",
       "sector": "Government",
       "category": "Government",
@@ -6957,19 +6970,6 @@
       "deadline": "2025-12-03",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/gda-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-1708",
-      "sector": "Government",
-      "category": "Government",
-      "title": "MORA Job Circular 2026 – mora.teltalk.com.bd Apply online",
-      "company": "",
-      "publishedAt": "2025-11-17",
-      "deadline": "2025-12-07",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/ministry-of-religious-affairs-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
