@@ -128,6 +128,17 @@ function governmentJobRow(job) {
     <button class="gov-track-button ${tracked ? 'is-tracked' : ''}" ${tracked ? `data-view-app="${escapeHTML(job.id)}"` : `data-apply-job="${escapeHTML(job.id)}"`}>${escapeHTML(t(tracked ? 'jobs.tracked' : 'jobs.trackShort'))}</button>
   </article>`;
 }
+// Grey placeholder shapes while data/jobs.json loads (instead of "No circulars found").
+const feedLoading = () => feedState.status === 'loading' && !publicJobs.length;
+function skeletonFeed(kind, count = 6) {
+  const one = kind === 'government'
+    ? `<div class="gov-circular-row skeleton-row" aria-hidden="true"><div class="gov-circular-title"><span class="sk sk-line w80"></span><span class="sk sk-line w45 thin"></span></div><div class="gov-circular-date"><span class="sk sk-line w60 thin"></span><span class="sk sk-line w80"></span></div><div class="gov-circular-date"><span class="sk sk-line w60 thin"></span><span class="sk sk-line w80"></span></div><span class="sk sk-pill"></span></div>`
+    : `<div class="job-card skeleton-card" aria-hidden="true"><div class="job-card-top"><span class="sk sk-chip"></span><span class="sk sk-dot"></span></div><span class="sk sk-line w90 tall"></span><span class="sk sk-line w60"></span><span class="sk sk-line w45 thin"></span><div class="sk-foot"><span class="sk sk-line w35"></span><span class="sk sk-pill"></span></div></div>`;
+  return `<span class="visually-hidden" role="status">${escapeHTML(t('feed.loading'))}</span>` + Array.from({length:count}, () => one).join('');
+}
+function skeletonRowsSmall(count = 3) {
+  return Array.from({length:count}, () => `<div class="job-row skeleton-row" aria-hidden="true"><div class="job-row-main"><span class="sk sk-line w80"></span><span class="sk sk-line w45 thin"></span></div><span class="sk sk-pill"></span></div>`).join('');
+}
 function resetJobFeed(kind) { feedLimit[kind] = FEED_PAGE_SIZE; renderJobFeed(kind); }
 function renderJobFeed(kind) {
   if (!vault) return;
@@ -147,6 +158,7 @@ function renderJobFeed(kind) {
   const shown = jobs.slice(0, feedLimit[kind]);
   const remaining = jobs.length - shown.length;
   const more = remaining > 0 ? `<div class="feed-more"><button class="btn btn-outline" data-show-more="${kind}">${escapeHTML(t('jobs.showMore', {n:num(Math.min(remaining, FEED_PAGE_SIZE))}))} <span class="muted">${escapeHTML(t('jobs.left', {n:num(remaining)}))}</span></button></div>` : '';
+  if (!jobs.length && feedLoading()) { container.innerHTML = skeletonFeed(kind); return; }
   container.innerHTML = jobs.length
     ? (isGov ? shown.map(governmentJobRow).join('') : shown.map(jobCard).join('')) + more
     : `<div class="panel empty-state" style="grid-column:1/-1">${emptyArt('search')}<h3>${escapeHTML(t('jobs.noneTitle'))}</h3><p>${escapeHTML(t('jobs.noneText'))}</p></div>`;

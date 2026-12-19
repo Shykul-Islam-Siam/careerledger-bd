@@ -117,3 +117,10 @@ html[lang="bn"] .nav-section-label,html[lang="bn"] .workspace-label{letter-spaci
 .ea-pencil{fill:var(--warning-2);stroke:var(--warning);stroke-width:1.2;stroke-linejoin:round}.ea-fold{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5}.ea-badge{fill:var(--accent)}.ea-spark{fill:var(--warning-2)}.ea-spark.soft{fill:var(--purple-2);opacity:.7}
 .ea-float{animation:ea-float 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ea-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 @media(prefers-reduced-motion:reduce){.ea-float{animation:none}}
+/* Skeleton placeholders while the feed loads */
+.sk{display:block;border-radius:6px;background:linear-gradient(90deg,var(--line) 0%,var(--surface-3) 45%,var(--line) 90%);background-size:220% 100%;animation:sk-shimmer 1.3s ease-in-out infinite}
+.sk-line{height:11px;margin:6px 0}.sk-line.thin{height:8px}.sk-line.tall{height:15px;margin:14px 0 8px}.w35{width:35%}.w45{width:45%}.w60{width:60%}.w80{width:80%}.w90{width:90%}.sk-chip{width:74px;height:20px;border-radius:20px}.sk-dot{width:22px;height:22px;border-radius:50%}.sk-pill{width:64px;height:30px;border-radius:8px;flex:none}.sk-foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px}
+.skeleton-card,.skeleton-row{pointer-events:none}.skeleton-row .gov-circular-title,.skeleton-row .job-row-main{flex:1;min-width:0}.job-row.skeleton-row{display:flex;align-items:center;gap:12px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@keyframes sk-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@media(prefers-reduced-motion:reduce){.sk{animation:none}}

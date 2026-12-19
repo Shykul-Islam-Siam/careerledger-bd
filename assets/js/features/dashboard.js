@@ -33,8 +33,8 @@ function renderOverview() {
   $('#reminder-summary').innerHTML = `<div class="reminder-hero"><div class="reminder-big">${escapeHTML(num(total))}</div><div><strong>${escapeHTML(tn('overview.alerts', total))}</strong><p>${escapeHTML(t('overview.alertsDetail', {deadlines:num(dueSoon), exams:num(examsSoon)}))}</p></div></div>`;
   const recentGov = sortedJobs(allJobs().filter(isGovernment), 'newest').slice(0, 3);
   const recentPrivate = sortedJobs(allJobs().filter(j => !isGovernment(j)), 'newest').slice(0, 3);
-  $('#recent-gov-jobs').innerHTML = recentGov.length ? recentGov.map(jobRow).join('') : `<div class="soft-empty">${escapeHTML(t('overview.govEmpty'))}</div>`;
-  $('#recent-private-jobs').innerHTML = recentPrivate.length ? recentPrivate.map(jobRow).join('') : `<div class="soft-empty">${escapeHTML(t('overview.privateEmpty'))}</div>`;
+  $('#recent-gov-jobs').innerHTML = recentGov.length ? recentGov.map(jobRow).join('') : feedLoading() ? skeletonRowsSmall() : `<div class="soft-empty">${escapeHTML(t('overview.govEmpty'))}</div>`;
+  $('#recent-private-jobs').innerHTML = recentPrivate.length ? recentPrivate.map(jobRow).join('') : feedLoading() ? skeletonRowsSmall() : `<div class="soft-empty">${escapeHTML(t('overview.privateEmpty'))}</div>`;
 }
 
 function renderAnalytics() {
