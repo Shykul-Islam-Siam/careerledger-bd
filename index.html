@@ -3,165 +3,208 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0b1728">
+  <meta name="theme-color" content="#f6f8f8">
   <meta name="description" content="CareerLedger BD — your personal Bangladesh job circular and application tracker.">
   <title>CareerLedger BD — Job & Career Tracker</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/styles.css">
+  <script>
+    // Apply the saved theme and language before the page paints (see assets/js/core/theme.js and i18n.js).
+    try {
+      var p = localStorage.getItem('careerledger-theme') || 'system';
+      var dark = p === 'dark' || (p === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      var l = localStorage.getItem('careerledger-lang') || ((navigator.language || '').toLowerCase().indexOf('bn') === 0 ? 'bn' : 'en');
+      document.documentElement.lang = l === 'bn' ? 'bn' : 'en';
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/auth.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/pages.css">
+  <link rel="stylesheet" href="assets/css/preferences.css">
+  <link rel="stylesheet" href="assets/css/polish.css">
 </head>
 <body>
   <div id="auth-screen" class="auth-screen">
-    <div class="auth-brand">
-      <div class="brand-mark">CL</div>
-      <div><strong>CareerLedger <span>BD</span></strong><small>Your next opportunity, organised.</small></div>
+    <div class="auth-top">
+      <div class="auth-brand">
+        <div class="brand-mark">CL</div>
+        <div><strong>CareerLedger <span>BD</span></strong><small data-i18n="brand.tagline">Your next opportunity, organised.</small></div>
+      </div>
+      <div class="pref-switches"><button class="pref-btn" type="button" data-lang-toggle></button><button class="pref-btn pref-icon" type="button" data-theme-toggle></button></div>
     </div>
     <div class="auth-layout">
       <section class="auth-intro">
-        <div class="eyebrow">YOUR CAREER COMMAND CENTRE</div>
-        <h1>Every application.<br><em>One clear picture.</em></h1>
-        <p>Keep government and private circulars separate, track every application, know your exam schedule and understand your progress.</p>
+        <div class="eyebrow" data-i18n="auth.eyebrow">YOUR CAREER COMMAND CENTRE</div>
+        <h1 data-i18n-html="auth.headline">Every application.<br><em>One clear picture.</em></h1>
+        <p data-i18n="auth.intro">Keep government and private circulars separate, track every application, know your exam schedule and understand your progress.</p>
         <div class="auth-points">
-          <div><span>✓</span> Government & private job feeds</div>
-          <div><span>✓</span> Application, exam and seat tracking</div>
-          <div><span>✓</span> Synced across your phone and computer</div>
+          <div><span>✓</span> <b data-i18n="auth.point1">Government & private job feeds</b></div>
+          <div><span>✓</span> <b data-i18n="auth.point2">Application, exam and seat tracking</b></div>
+          <div><span>✓</span> <b data-i18n="auth.point3">Synced across your phone and computer</b></div>
         </div>
-        <div class="auth-note"><span class="note-dot"></span> Your records are private to your account and available on every device you log in on.</div>
+        <div class="auth-note"><span class="note-dot"></span> <span data-i18n="auth.note">Your records are private to your account and available on every device you log in on.</span></div>
       </section>
       <section class="auth-card">
-        <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login">Log in</button><button class="auth-tab" data-auth-tab="register">Create account</button></div>
+        <div class="auth-tabs"><button class="auth-tab active" data-auth-tab="login" data-i18n="auth.tabLogin">Log in</button><button class="auth-tab" data-auth-tab="register" data-i18n="auth.tabRegister">Create account</button></div>
         <div id="auth-error" class="alert alert-error hidden" role="alert"></div>
         <form id="login-form" class="auth-form">
-          <h2>Welcome back</h2><p class="muted">Log in with your CareerLedger account.</p>
-          <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
-          <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Your password" minlength="8" required></label>
-          <button class="btn btn-primary btn-full" type="submit">Log in <span>→</span></button>
-          <button class="text-btn" type="button" id="forgot-link" style="margin-top:12px">Forgot password?</button>
+          <h2 data-i18n="auth.loginTitle">Welcome back</h2><p class="muted" data-i18n="auth.loginSub">Log in with your CareerLedger account.</p>
+          <label><span data-i18n="field.email">Email address</span><input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <label><span data-i18n="field.password">Password</span><input type="password" name="password" autocomplete="current-password" data-i18n-attr="placeholder:field.passwordPh" placeholder="Your password" minlength="8" required></label>
+          <button class="btn btn-primary btn-full" type="submit"><span data-i18n="auth.loginBtn">Log in</span> <span>→</span></button>
+          <button class="text-btn" type="button" id="forgot-link" style="margin-top:12px" data-i18n="auth.forgotLink">Forgot password?</button>
         </form>
         <form id="register-form" class="auth-form hidden">
-          <h2>Create your workspace</h2><p class="muted">Your workspace syncs to every device you log in on.</p>
-          <label>Your name<input type="text" name="name" placeholder="Your full name" maxlength="70" required></label>
-          <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
-          <label>Password<input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
-          <label>Confirm password<input type="password" name="confirm" autocomplete="new-password" placeholder="Enter password again" minlength="8" required></label>
-          <button class="btn btn-primary btn-full" type="submit">Create account <span>→</span></button>
+          <h2 data-i18n="auth.registerTitle">Create your workspace</h2><p class="muted" data-i18n="auth.registerSub">Your workspace syncs to every device you log in on.</p>
+          <label><span data-i18n="field.yourName">Your name</span><input type="text" name="name" data-i18n-attr="placeholder:field.yourNamePh" placeholder="Your full name" maxlength="70" required></label>
+          <label><span data-i18n="field.email">Email address</span><input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <label><span data-i18n="field.password">Password</span><input type="password" name="password" autocomplete="new-password" data-i18n-attr="placeholder:field.newPasswordPh" placeholder="At least 8 characters" minlength="8" required></label>
+          <label><span data-i18n="field.confirmPassword">Confirm password</span><input type="password" name="confirm" autocomplete="new-password" data-i18n-attr="placeholder:field.confirmPasswordPh" placeholder="Enter password again" minlength="8" required></label>
+          <button class="btn btn-primary btn-full" type="submit"><span data-i18n="auth.registerBtn">Create account</span> <span>→</span></button>
         </form>
         <form id="forgot-form" class="auth-form hidden">
-          <h2>Reset your password</h2><p class="muted">We will email you a link to choose a new password.</p>
-          <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
-          <button class="btn btn-primary btn-full" type="submit">Send reset link <span>→</span></button>
-          <button class="text-btn" type="button" id="forgot-back" style="margin-top:12px">← Back to log in</button>
+          <h2 data-i18n="auth.forgotTitle">Reset your password</h2><p class="muted" data-i18n="auth.forgotSub">We will email you a link to choose a new password.</p>
+          <label><span data-i18n="field.email">Email address</span><input type="email" name="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <button class="btn btn-primary btn-full" type="submit"><span data-i18n="auth.forgotBtn">Send reset link</span> <span>→</span></button>
+          <button class="text-btn" type="button" id="forgot-back" style="margin-top:12px" data-i18n="auth.backToLogin">← Back to log in</button>
         </form>
         <form id="recovery-form" class="auth-form hidden">
-          <h2>Choose a new password</h2><p class="muted">Enter a new password for your account.</p>
-          <label>New password<input type="password" name="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></label>
-          <label>Confirm new password<input type="password" name="confirm" autocomplete="new-password" placeholder="Enter password again" minlength="8" required></label>
-          <button class="btn btn-primary btn-full" type="submit">Save new password <span>→</span></button>
+          <h2 data-i18n="auth.recoveryTitle">Choose a new password</h2><p class="muted" data-i18n="auth.recoverySub">Enter a new password for your account.</p>
+          <label><span data-i18n="field.newPassword">New password</span><input type="password" name="password" autocomplete="new-password" data-i18n-attr="placeholder:field.newPasswordPh" placeholder="At least 8 characters" minlength="8" required></label>
+          <label><span data-i18n="field.confirmNewPassword">Confirm new password</span><input type="password" name="confirm" autocomplete="new-password" data-i18n-attr="placeholder:field.confirmPasswordPh" placeholder="Enter password again" minlength="8" required></label>
+          <button class="btn btn-primary btn-full" type="submit"><span data-i18n="auth.recoveryBtn">Save new password</span> <span>→</span></button>
         </form>
-        <div class="auth-foot">Accounts are provided by Supabase. Your data is private to your account; export a backup now and then.</div>
+        <div class="auth-foot" data-i18n="auth.foot">Accounts are provided by Supabase. Your data is private to your account; export a backup now and then.</div>
       </section>
     </div>
-    <div class="auth-bottom">CareerLedger BD <span>•</span> Synced edition</div>
+    <div class="auth-bottom">CareerLedger BD <span>•</span> <b data-i18n="auth.edition">Synced edition</b></div>
   </div>
 
   <div id="app-shell" class="app-shell hidden">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-brand"><div class="brand-mark">CL</div><div><strong>CareerLedger <span>BD</span></strong><small>JOB & CAREER TRACKER</small></div></div>
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="side-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span><span>Overview</span></button>
-        <div class="nav-section-label">JOB CIRCULARS</div>
-        <button class="nav-link" data-page="government"><span class="nav-icon">▤</span><span>Government jobs</span><span class="nav-count" id="gov-count">—</span></button>
-        <button class="nav-link" data-page="private"><span class="nav-icon">▣</span><span>Private jobs</span><span class="nav-count" id="private-count">—</span></button>
-        <div class="nav-section-label">MY CAREER</div>
-        <button class="nav-link" data-page="applications"><span class="nav-icon">✓</span><span>My applications</span></button>
-        <button class="nav-link" data-page="exams"><span class="nav-icon">▦</span><span>Exams & seat plan</span></button>
-        <button class="nav-link" data-page="cv"><span class="nav-icon">▧</span><span>CV & GitHub</span></button>
-        <button class="nav-link" data-page="analytics"><span class="nav-icon">◔</span><span>Career analytics</span></button>
+      <div class="sidebar-brand"><div class="brand-mark">CL</div><div><strong>CareerLedger <span>BD</span></strong><small data-i18n="brand.sidebarTag">JOB & CAREER TRACKER</small></div></div>
+      <div class="workspace-label" data-i18n="nav.workspace">WORKSPACE</div>
+      <nav class="side-nav" data-i18n-attr="aria-label:nav.main" aria-label="Main navigation">
+        <button class="nav-link active" data-page="overview"><span class="nav-icon">▦</span><span data-i18n="page.overview">Overview</span></button>
+        <div class="nav-section-label" data-i18n="nav.circulars">JOB CIRCULARS</div>
+        <button class="nav-link" data-page="government"><span class="nav-icon">▤</span><span data-i18n="page.government">Government jobs</span><span class="nav-count" id="gov-count">—</span></button>
+        <button class="nav-link" data-page="private"><span class="nav-icon">▣</span><span data-i18n="page.private">Private jobs</span><span class="nav-count" id="private-count">—</span></button>
+        <div class="nav-section-label" data-i18n="nav.career">MY CAREER</div>
+        <button class="nav-link" data-page="applications"><span class="nav-icon">✓</span><span data-i18n="page.applications">My applications</span></button>
+        <button class="nav-link" data-page="exams"><span class="nav-icon">▦</span><span data-i18n="page.exams">Exams & seat plan</span></button>
+        <button class="nav-link" data-page="cv"><span class="nav-icon">▧</span><span data-i18n="page.cv">CV & GitHub</span></button>
+        <button class="nav-link" data-page="analytics"><span class="nav-icon">◔</span><span data-i18n="page.analytics">Career analytics</span></button>
       </nav>
       <div class="sidebar-bottom">
-        <div class="security-mini"><span class="shield-icon">◇</span><div><strong>Synced workspace</strong><small id="sync-status">Saved to your account</small></div></div>
-        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span>Settings & backup</span></button>
-        <div class="profile-mini"><div class="avatar" id="user-avatar">U</div><div class="profile-text"><strong id="user-name">User</strong><small id="user-email">user@email.com</small></div><button id="logout-btn" class="icon-btn" title="Log out" aria-label="Log out">↗</button></div>
+        <div class="security-mini"><span class="shield-icon">◇</span><div><strong data-i18n="sync.title">Synced workspace</strong><small id="sync-status"></small></div></div>
+        <button class="nav-link" data-page="settings"><span class="nav-icon">⚙</span><span data-i18n="page.settings">Settings & backup</span></button>
+        <div class="profile-mini"><div class="avatar" id="user-avatar">U</div><div class="profile-text"><strong id="user-name">User</strong><small id="user-email">user@email.com</small></div><button id="logout-btn" class="icon-btn" data-i18n-attr="title:nav.logout,aria-label:nav.logout" title="Log out" aria-label="Log out">↗</button></div>
       </div>
     </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim"></div>
     <main class="main-area">
       <header class="topbar">
-        <div class="mobile-brand"><button id="menu-toggle" class="icon-btn" aria-label="Open menu">☰</button><strong>CareerLedger <span>BD</span></strong></div>
-        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="page-title">Overview</strong></div>
-        <div class="top-actions"><div class="today-label" id="today-label"></div><button class="btn btn-quiet btn-sm" id="quick-add-btn">＋ Add application</button><button class="notification-btn" id="notification-btn" title="Enable browser reminders" aria-label="Enable browser reminders">♧<i></i></button></div>
+        <div class="mobile-brand"><button id="menu-toggle" class="icon-btn" data-i18n-attr="aria-label:nav.openMenu" aria-label="Open menu">☰</button><strong>CareerLedger <span>BD</span></strong></div>
+        <div class="breadcrumb"><span data-i18n="nav.workspaceCrumb">Workspace</span><b>/</b><strong id="page-title">Overview</strong></div>
+        <div class="top-actions"><div class="today-label" id="today-label"></div><button class="btn btn-quiet btn-sm" id="quick-add-btn">＋ <span class="quick-add-text" data-i18n="apps.add">Add application</span></button><button class="pref-btn" type="button" data-lang-toggle></button><button class="pref-btn pref-icon" type="button" data-theme-toggle></button><button class="notification-btn" id="notification-btn" data-i18n-attr="title:reminders.enableBrowser,aria-label:reminders.enableBrowser" title="Enable browser reminders" aria-label="Enable browser reminders">♧<i></i></button></div>
       </header>
       <div class="page-container">
-        <div id="app-alert" class="alert hidden"></div>
+        <div id="app-alert" class="alert hidden" role="status"></div>
         <section class="page active" id="page-overview">
-          <div class="page-heading"><div><div class="eyebrow">YOUR CAREER AT A GLANCE</div><h1>Good day, <span id="greeting-name">there</span>.</h1><p>Here is what is happening with your job search.</p></div><div class="heading-actions"><button class="btn btn-outline" data-page-link="government">Explore circulars <span>↗</span></button></div></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="overview.eyebrow">YOUR CAREER AT A GLANCE</div><h1 id="overview-greeting">Good day.</h1><p data-i18n="overview.sub">Here is what is happening with your job search.</p></div><div class="heading-actions"><button class="btn btn-outline" data-page-link="government"><span data-i18n="overview.explore">Explore circulars</span> <span>↗</span></button></div></div>
           <div class="stats-grid" id="overview-stats"></div>
           <div class="overview-grid">
-            <div class="panel deadline-panel"><div class="panel-head"><div><h2>Upcoming deadlines</h2><p>Applications closing soon</p></div><button class="text-btn" data-page-link="applications">View tracker →</button></div><div id="deadline-list" class="deadline-list"></div></div>
-            <div class="panel reminders-panel"><div class="panel-head"><div><h2>Reminders</h2><p>Three-day deadline alerts</p></div><span class="panel-icon">♧</span></div><div id="reminder-summary"></div><button class="btn btn-outline btn-full" id="enable-reminders-btn">Enable browser notifications</button><p class="tiny muted">Notifications are checked when you open this website. Turn on email reminders in Settings to get them while it is closed.</p></div>
+            <div class="panel deadline-panel"><div class="panel-head"><div><h2 data-i18n="overview.deadlines">Upcoming deadlines</h2><p data-i18n="overview.deadlinesSub">Applications closing soon</p></div><button class="text-btn" data-page-link="applications" data-i18n="overview.viewTracker">View tracker →</button></div><div id="deadline-list" class="deadline-list"></div></div>
+            <div class="panel reminders-panel"><div class="panel-head"><div><h2 data-i18n="overview.reminders">Reminders</h2><p data-i18n="overview.remindersSub">Three-day deadline alerts</p></div><span class="panel-icon">♧</span></div><div id="reminder-summary"></div><button class="btn btn-outline btn-full" id="enable-reminders-btn" data-i18n="reminders.enableNotifications">Enable browser notifications</button><p class="tiny muted" data-i18n="overview.remindersNote">Notifications are checked when you open this website. Turn on email reminders in Settings to get them while it is closed.</p></div>
           </div>
-          <div class="panel recent-panel"><div class="panel-head"><div><h2>Recently posted government jobs</h2><p>Latest circulars from the public feed</p></div><button class="text-btn" data-page-link="government">See all →</button></div><div id="recent-gov-jobs" class="job-row-list"></div></div>
-          <div class="panel recent-panel"><div class="panel-head"><div><h2>Recently posted private jobs</h2><p>Private companies, banks, NGOs and other employers</p></div><button class="text-btn" data-page-link="private">See all →</button></div><div id="recent-private-jobs" class="job-row-list"></div></div>
+          <div class="panel recent-panel"><div class="panel-head"><div><h2 data-i18n="overview.recentGov">Recently posted government jobs</h2><p data-i18n="overview.recentGovSub">Latest circulars from the public feed</p></div><button class="text-btn" data-page-link="government" data-i18n="overview.seeAll">See all →</button></div><div id="recent-gov-jobs" class="job-row-list"></div></div>
+          <div class="panel recent-panel"><div class="panel-head"><div><h2 data-i18n="overview.recentPrivate">Recently posted private jobs</h2><p data-i18n="overview.recentPrivateSub">Private companies, banks, NGOs and other employers</p></div><button class="text-btn" data-page-link="private" data-i18n="overview.seeAll">See all →</button></div><div id="recent-private-jobs" class="job-row-list"></div></div>
         </section>
 
         <section class="page" id="page-government">
-          <div class="page-heading"><div><div class="eyebrow">PUBLIC SECTOR OPPORTUNITIES</div><h1>Government jobs</h1><p>Browse recent government circulars and save the posts you want to apply for.</p></div><div class="heading-actions"><span class="feed-status" id="feed-updated">Feed status: loading…</span></div></div>
-          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="gov-search" type="search" placeholder="Search organisation or post…"></div><select id="gov-sort" aria-label="Sort government jobs"><option value="newest">Newest first</option><option value="deadline">Deadline first</option><option value="oldest">Oldest first</option></select><select id="gov-status" aria-label="Filter government jobs"><option value="all">All circulars</option><option value="open">Deadline not passed</option><option value="saved">Saved by me</option></select></div>
-          <div class="feed-disclaimer"><span>ⓘ</span><span>Shared circular feed sourced from BD Govt Jobs. Always verify eligibility, deadline and application instructions against the official circular before applying.</span><a href="https://bdgovtjobs.com/category/govt-jobs/" target="_blank" rel="noopener">Source page ↗</a></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="gov.eyebrow">PUBLIC SECTOR OPPORTUNITIES</div><h1 data-i18n="page.government">Government jobs</h1><p data-i18n="gov.sub">Browse recent government circulars and save the posts you want to apply for.</p></div><div class="heading-actions"><span class="feed-status" id="feed-updated"></span></div></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="gov-search" type="search" data-i18n-attr="placeholder:jobs.searchOrg" placeholder="Search organisation or post…"></div><select id="gov-sort" data-i18n-attr="aria-label:jobs.sortLabel" aria-label="Sort"><option value="newest" data-i18n="jobs.sortNewest">Newest first</option><option value="deadline" data-i18n="jobs.sortDeadline">Deadline first</option><option value="oldest" data-i18n="jobs.sortOldest">Oldest first</option></select><select id="gov-status" data-i18n-attr="aria-label:jobs.filterLabel" aria-label="Filter"><option value="all" data-i18n="gov.filterAll">All circulars</option><option value="open" data-i18n="gov.filterOpen">Deadline not passed</option><option value="saved" data-i18n="gov.filterSaved">Saved by me</option></select></div>
+          <div class="feed-disclaimer"><span>ⓘ</span><span data-i18n="gov.disclaimer">Shared circular feed sourced from BD Govt Jobs. Always verify eligibility, deadline and application instructions against the official circular before applying.</span><a href="https://bdgovtjobs.com/category/govt-jobs/" target="_blank" rel="noopener" data-i18n="jobs.sourcePage">Source page ↗</a></div>
           <div id="gov-jobs-grid" class="jobs-grid"></div>
         </section>
 
         <section class="page" id="page-private">
-          <div class="page-heading"><div><div class="eyebrow">PRIVATE SECTOR OPPORTUNITIES</div><h1>Private jobs</h1><p>A separate space for company, bank, NGO, pharmaceutical and other private-sector roles.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-private-job">＋ Add private job</button></div></div>
-          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="private-search" type="search" placeholder="Search company or position…"></div><select id="private-sort" aria-label="Sort private jobs"><option value="newest">Newest first</option><option value="deadline">Deadline first</option><option value="oldest">Oldest first</option></select><select id="private-category" aria-label="Filter private category"><option value="all">All private categories</option><option value="Company">Company</option><option value="Bank">Bank</option><option value="NGO">NGO</option><option value="Pharmaceutical">Pharmaceutical</option><option value="IT &amp; Software">IT &amp; Software</option><option value="Education">Education</option><option value="Healthcare">Healthcare</option><option value="Internship">Internship</option><option value="Telecom">Telecom</option><option value="Manufacturing">Manufacturing</option><option value="Other">Other</option></select></div>
-          <div class="feed-disclaimer"><span>ⓘ</span><span>Public circulars are shared; privately added opportunities are saved only in your personal workspace.</span><a href="https://bdgovtjobs.com/category/private-job/" target="_blank" rel="noopener">Source page ↗</a></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="private.eyebrow">PRIVATE SECTOR OPPORTUNITIES</div><h1 data-i18n="page.private">Private jobs</h1><p data-i18n="private.sub">A separate space for company, bank, NGO, pharmaceutical and other private-sector roles.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-private-job">＋ <span data-i18n="private.add">Add private job</span></button></div></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="private-search" type="search" data-i18n-attr="placeholder:private.search" placeholder="Search company or position…"></div><select id="private-sort" data-i18n-attr="aria-label:jobs.sortLabel" aria-label="Sort"><option value="newest" data-i18n="jobs.sortNewest">Newest first</option><option value="deadline" data-i18n="jobs.sortDeadline">Deadline first</option><option value="oldest" data-i18n="jobs.sortOldest">Oldest first</option></select><select id="private-category" data-i18n-attr="aria-label:jobs.filterLabel" aria-label="Filter"><option value="all" data-i18n="private.filterAll">All private categories</option></select></div>
+          <div class="feed-disclaimer"><span>ⓘ</span><span data-i18n="private.disclaimer">Public circulars are shared; privately added opportunities are saved only in your personal workspace.</span><a href="https://bdgovtjobs.com/category/private-job/" target="_blank" rel="noopener" data-i18n="jobs.sourcePage">Source page ↗</a></div>
           <div id="private-jobs-grid" class="jobs-grid"></div>
         </section>
 
         <section class="page" id="page-applications">
-          <div class="page-heading"><div><div class="eyebrow">YOUR APPLICATION PIPELINE</div><h1>My applications</h1><p>Track circulars you’re considering, mark them Pending or Applied, and follow each outcome.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-application">＋ Add application</button></div></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="apps.eyebrow">YOUR APPLICATION PIPELINE</div><h1 data-i18n="page.applications">My applications</h1><p data-i18n="apps.sub">Track circulars you’re considering, mark them Pending or Applied, and follow each outcome.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-application">＋ <span data-i18n="apps.add">Add application</span></button></div></div>
           <div class="stats-strip" id="application-summary"></div>
-          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="application-search" type="search" placeholder="Search organisation or post…"></div><select id="application-filter"><option value="all">All statuses</option><option value="Pending">Pending</option><option value="Applied">Applied</option><option value="Draft">Planning</option><option value="Admit card">Admit card</option><option value="Exam completed">Exam completed</option><option value="Interview">Interview</option><option value="Selected">Selected</option><option value="Failed">Failed</option><option value="Withdrawn">Withdrawn</option></select></div>
-          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th>Organisation / post</th><th>Sector</th><th>Status</th><th>Deadline</th><th></th></tr></thead><tbody id="applications-table"></tbody></table></div><div id="applications-empty" class="empty-state hidden"><div class="empty-icon">▤</div><h3>No applications yet</h3><p>Save a circular or add an application manually to start tracking.</p><button class="btn btn-primary" id="empty-add-application">Add your first application</button></div></div>
+          <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="application-search" type="search" data-i18n-attr="placeholder:jobs.searchOrg" placeholder="Search organisation or post…"></div><select id="application-filter" data-i18n-attr="aria-label:jobs.filterLabel" aria-label="Filter"><option value="all" data-i18n="apps.filterAll">All statuses</option></select></div>
+          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th data-i18n="apps.colPost">Organisation / post</th><th data-i18n="apps.colSector">Sector</th><th data-i18n="apps.colStatus">Status</th><th data-i18n="apps.colDeadline">Deadline</th><th></th></tr></thead><tbody id="applications-table"></tbody></table></div><div id="applications-empty" class="empty-state hidden"><div class="empty-icon">▤</div><h3 data-i18n="apps.emptyTitle">No applications yet</h3><p data-i18n="apps.emptyText">Save a circular or add an application manually to start tracking.</p><button class="btn btn-primary" id="empty-add-application" data-i18n="apps.emptyBtn">Add your first application</button></div></div>
         </section>
 
         <section class="page" id="page-exams">
-          <div class="page-heading"><div><div class="eyebrow">BE READY FOR TEST DAY</div><h1>Exams & seat plan</h1><p>Store exam date, time, centre, room, seat number and admit-card details.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-exam">＋ Add exam</button></div></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="exams.eyebrow">BE READY FOR TEST DAY</div><h1 data-i18n="page.exams">Exams & seat plan</h1><p data-i18n="exams.sub">Store exam date, time, centre, room, seat number and admit-card details.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-exam">＋ <span data-i18n="exams.add">Add exam</span></button></div></div>
           <div class="exam-highlight" id="next-exam-highlight"></div>
           <div id="exams-list" class="exam-list"></div>
         </section>
 
         <section class="page" id="page-cv">
-          <div class="page-heading"><div><div class="eyebrow">KEEP YOUR PROFILE CURRENT</div><h1>CV & GitHub</h1><p>Store CV versions and review your recent public GitHub work for potential CV updates.</p></div></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="cv.eyebrow">KEEP YOUR PROFILE CURRENT</div><h1 data-i18n="page.cv">CV & GitHub</h1><p data-i18n="cv.sub">Store CV versions and review your recent public GitHub work for potential CV updates.</p></div></div>
           <div class="cv-grid">
-            <div class="panel"><div class="panel-head"><div><h2>CV vault</h2><p>Private file storage in your account</p></div><span class="panel-icon">▧</span></div><form id="cv-form" class="stack-form"><label>CV version name<input name="label" placeholder="e.g. RTL Design CV — Nov 2026" required></label><label>Select CV file<input type="file" name="file" accept=".pdf,.doc,.docx" required></label><button class="btn btn-primary" type="submit">Upload CV version</button></form><div id="cv-list" class="cv-list"></div></div>
-            <div class="panel"><div class="panel-head"><div><h2>GitHub activity review</h2><p>Use public repository information for CV suggestions</p></div><span class="github-icon">⌘</span></div><form id="github-form" class="github-form"><label>GitHub username<input name="username" placeholder="e.g. your-github-username"></label><button class="btn btn-dark" type="submit">Review recent work ↗</button></form><div id="github-results" class="github-results"><div class="soft-empty">Enter your GitHub username to review recent public repositories.</div></div><div class="suggestion-note">Suggestions are drafts only. Confirm the work and metrics yourself before adding anything to your CV.</div></div>
+            <div class="panel"><div class="panel-head"><div><h2 data-i18n="cv.vault">CV vault</h2><p data-i18n="cv.vaultSub">Private file storage in your account</p></div><span class="panel-icon">▧</span></div><form id="cv-form" class="stack-form"><label><span data-i18n="cv.versionName">CV version name</span><input name="label" data-i18n-attr="placeholder:cv.versionNamePh" placeholder="e.g. RTL Design CV — Nov 2026" required></label><label><span data-i18n="cv.selectFile">Select CV file</span><input type="file" name="file" accept=".pdf,.doc,.docx" required></label><button class="btn btn-primary" type="submit" data-i18n="cv.upload">Upload CV version</button></form><div id="cv-list" class="cv-list"></div></div>
+            <div class="panel"><div class="panel-head"><div><h2 data-i18n="github.title">GitHub activity review</h2><p data-i18n="github.sub">Use public repository information for CV suggestions</p></div><span class="github-icon">⌘</span></div><form id="github-form" class="github-form"><label><span data-i18n="github.username">GitHub username</span><input name="username" data-i18n-attr="placeholder:github.usernamePh" placeholder="e.g. your-github-username"></label><button class="btn btn-dark" type="submit" data-i18n="github.review">Review recent work ↗</button></form><div id="github-results" class="github-results"></div><div class="suggestion-note" data-i18n="github.note">Suggestions are drafts only. Confirm the work and metrics yourself before adding anything to your CV.</div></div>
           </div>
         </section>
 
         <section class="page" id="page-analytics">
-          <div class="page-heading"><div><div class="eyebrow">MEASURE YOUR PROGRESS</div><h1>Career analytics</h1><p>Understand how many jobs you applied for and how each process ended.</p></div><div class="heading-actions"><button class="btn btn-outline" id="export-stats">Export summary ↓</button></div></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="analytics.eyebrow">MEASURE YOUR PROGRESS</div><h1 data-i18n="page.analytics">Career analytics</h1><p data-i18n="analytics.sub">Understand how many jobs you applied for and how each process ended.</p></div><div class="heading-actions"><button class="btn btn-outline" id="export-stats" data-i18n="analytics.export">Export summary ↓</button></div></div>
           <div class="stats-grid" id="analytics-stats"></div>
-          <div class="analytics-grid"><div class="panel"><div class="panel-head"><div><h2>Application outcomes</h2><p>Current status of your tracked applications</p></div></div><div id="outcome-bars" class="outcome-bars"></div></div><div class="panel"><div class="panel-head"><div><h2>Sector breakdown</h2><p>Where you have applied</p></div></div><div id="sector-breakdown" class="sector-breakdown"></div></div></div>
-          <div class="panel"><div class="panel-head"><div><h2>Application history</h2><p>Your outcomes over time</p></div></div><div id="application-history" class="history-list"></div></div>
+          <div class="analytics-grid"><div class="panel"><div class="panel-head"><div><h2 data-i18n="analytics.outcomes">Application outcomes</h2><p data-i18n="analytics.outcomesSub">Current status of your tracked applications</p></div></div><div id="outcome-bars" class="outcome-bars"></div></div><div class="panel"><div class="panel-head"><div><h2 data-i18n="analytics.sectors">Sector breakdown</h2><p data-i18n="analytics.sectorsSub">Where you have applied</p></div></div><div id="sector-breakdown" class="sector-breakdown"></div></div></div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="analytics.history">Application history</h2><p data-i18n="analytics.historySub">Your outcomes over time</p></div></div><div id="application-history" class="history-list"></div></div>
         </section>
 
         <section class="page" id="page-settings">
-          <div class="page-heading"><div><div class="eyebrow">CONTROL YOUR DATA</div><h1>Settings & backup</h1><p>Manage your account, reminders and personal data backups.</p></div></div>
-          <div class="settings-grid"><div class="panel"><div class="panel-head"><div><h2>Data backup</h2><p>Your data already syncs to your account. A backup is an extra copy you keep yourself.</p></div><span class="panel-icon">⇧</span></div><div class="backup-actions"><button id="export-backup" class="btn btn-primary">Export backup ↓</button><label class="btn btn-outline file-label">Import backup ↑<input id="import-backup" type="file" accept=".json,application/json" hidden></label></div><div class="alert alert-info">The backup holds your applications, exams, saved jobs and settings, not your CV files, and it is not encrypted, so keep it private. Importing adds records and never deletes any. Old encrypted backups from the browser-only version can be imported too.</div></div>
-          <div class="panel hidden" id="legacy-local"><div class="panel-head"><div><h2>Bring over your old data</h2><p>This browser still has an account from the browser-only version of CareerLedger.</p></div><span class="panel-icon">⇪</span></div><form id="legacy-form" class="stack-form"><label>Old account<select name="email"></select></label><label>Its old password<input type="password" name="password" autocomplete="off" required></label><button class="btn btn-primary" type="submit">Import into my account</button></form><div class="alert alert-info">Applications, exams, saved jobs and CV files are added to your account. Nothing already there is replaced.</div></div>
-          <div class="panel"><div class="panel-head"><div><h2>Reminder preferences</h2><p>Browser reminders for deadlines and exams.</p></div><span class="panel-icon">♧</span></div><label class="toggle-row"><span><strong>Three-day deadline reminder</strong><small>Alert when an application deadline is three days away.</small></span><input type="checkbox" id="deadline-reminder-toggle" checked></label><label class="toggle-row"><span><strong>Exam reminders</strong><small>Show upcoming exam details when you open the app.</small></span><input type="checkbox" id="exam-reminder-toggle" checked></label><label class="toggle-row"><span><strong>Email reminders</strong><small>Every morning at 8:00 (Bangladesh time), email me deadlines within three days and exams today or tomorrow.</small></span><input type="checkbox" id="email-reminder-toggle"></label><button class="btn btn-outline" id="test-notification">Test browser notification</button><div class="alert alert-info">Browser reminders appear when you open CareerLedger. Email reminders are sent to your account email even when the site is closed, if the site owner has set them up.</div></div>
-          <div class="panel"><div class="panel-head"><div><h2>Profile</h2><p>Your account details</p></div><span class="panel-icon">◎</span></div><form id="profile-form" class="stack-form"><label>Display name<input name="name" id="profile-name" required maxlength="70"></label><label>Email address<input name="email" id="profile-email" type="email" disabled></label><button class="btn btn-primary" type="submit">Save profile</button></form></div>
-          <div class="panel danger-panel"><div class="panel-head"><div><h2>Delete account</h2><p>Permanently remove your account, workspace and CV files from every device.</p></div></div><button id="delete-account" class="btn btn-danger">Delete account</button></div></div>
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="settings.eyebrow">CONTROL YOUR DATA</div><h1 data-i18n="page.settings">Settings & backup</h1><p data-i18n="settings.sub">Manage your account, reminders and personal data backups.</p></div></div>
+          <div class="settings-grid">
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="settings.appearance">Appearance & language</h2><p data-i18n="settings.appearanceSub">Saved on this device.</p></div><span class="panel-icon">◐</span></div><div class="stack-form"><label><span data-i18n="settings.theme">Theme</span><select id="theme-select"><option value="system" data-i18n="theme.system">Same as device</option><option value="light" data-i18n="theme.light">Light</option><option value="dark" data-i18n="theme.dark">Dark</option></select></label><label><span data-i18n="settings.language">Language</span><select id="language-select"><option value="en">English</option><option value="bn">বাংলা</option></select></label></div></div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="backup.title">Data backup</h2><p data-i18n="backup.sub">Your data already syncs to your account. A backup is an extra copy you keep yourself.</p></div><span class="panel-icon">⇧</span></div><div class="backup-actions"><button id="export-backup" class="btn btn-primary" data-i18n="backup.export">Export backup ↓</button><label class="btn btn-outline file-label"><span data-i18n="backup.import">Import backup ↑</span><input id="import-backup" type="file" accept=".json,application/json" hidden></label></div><div class="alert alert-info" data-i18n="backup.note">The backup holds your applications, exams, saved jobs and settings, not your CV files, and it is not encrypted, so keep it private. Importing adds records and never deletes any. Old encrypted backups from the browser-only version can be imported too.</div></div>
+          <div class="panel hidden" id="legacy-local"><div class="panel-head"><div><h2 data-i18n="legacy.title">Bring over your old data</h2><p data-i18n="legacy.sub">This browser still has an account from the browser-only version of CareerLedger.</p></div><span class="panel-icon">⇪</span></div><form id="legacy-form" class="stack-form"><label><span data-i18n="legacy.account">Old account</span><select name="email"></select></label><label><span data-i18n="legacy.password">Its old password</span><input type="password" name="password" autocomplete="off" required></label><button class="btn btn-primary" type="submit" data-i18n="legacy.importBtn">Import into my account</button></form><div class="alert alert-info" data-i18n="legacy.note">Applications, exams, saved jobs and CV files are added to your account. Nothing already there is replaced.</div></div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="settings.reminders">Reminder preferences</h2><p data-i18n="settings.remindersSub">Browser reminders for deadlines and exams.</p></div><span class="panel-icon">♧</span></div><label class="toggle-row"><span><strong data-i18n="settings.deadlineReminder">Three-day deadline reminder</strong><small data-i18n="settings.deadlineReminderSub">Alert when an application deadline is three days away.</small></span><input type="checkbox" id="deadline-reminder-toggle" checked></label><label class="toggle-row"><span><strong data-i18n="settings.examReminder">Exam reminders</strong><small data-i18n="settings.examReminderSub">Show upcoming exam details when you open the app.</small></span><input type="checkbox" id="exam-reminder-toggle" checked></label><label class="toggle-row"><span><strong data-i18n="settings.emailReminder">Email reminders</strong><small data-i18n="settings.emailReminderSub">Every morning at 8:00 (Bangladesh time), email me deadlines within three days and exams today or tomorrow.</small></span><input type="checkbox" id="email-reminder-toggle"></label><button class="btn btn-outline" id="test-notification" data-i18n="settings.testNotification">Test browser notification</button><div class="alert alert-info" data-i18n="settings.remindersNote">Browser reminders appear when you open CareerLedger. Email reminders are sent to your account email even when the site is closed, if the site owner has set them up.</div></div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="settings.profile">Profile</h2><p data-i18n="settings.profileSub">Your account details</p></div><span class="panel-icon">◎</span></div><form id="profile-form" class="stack-form"><label><span data-i18n="settings.displayName">Display name</span><input name="name" id="profile-name" required maxlength="70"></label><label><span data-i18n="field.email">Email address</span><input name="email" id="profile-email" type="email" disabled></label><button class="btn btn-primary" type="submit" data-i18n="settings.saveProfile">Save profile</button></form></div>
+          <div class="panel danger-panel"><div class="panel-head"><div><h2 data-i18n="settings.deleteTitle">Delete account</h2><p data-i18n="settings.deleteSub">Permanently remove your account, workspace and CV files from every device.</p></div></div><button id="delete-account" class="btn btn-danger" data-i18n="settings.deleteBtn">Delete account</button></div>
+          </div>
         </section>
       </div>
-      <footer class="app-footer"><span>CareerLedger BD</span><span>Government and private opportunities in one place.</span><a href="https://bdgovtjobs.com/" target="_blank" rel="noopener">Circular feed source ↗</a></footer>
+      <footer class="app-footer"><span>CareerLedger BD</span><span data-i18n="footer.tagline">Government and private opportunities in one place.</span><a href="https://bdgovtjobs.com/" target="_blank" rel="noopener" data-i18n="footer.source">Circular feed source ↗</a></footer>
     </main>
   </div>
 
   <div id="modal-root"></div>
   <div id="conflict-root"></div>
+
+  <!-- Scripts are plain (non-module) files that share one global scope; order matters. -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" defer></script>
-  <script src="assets/config.js" defer></script>
-  <script src="assets/app.js" defer></script>
+  <script src="assets/js/config.js" defer></script>
+  <script src="assets/js/i18n/en.js" defer></script>
+  <script src="assets/js/i18n/bn.js" defer></script>
+  <script src="assets/js/core/utils.js" defer></script>
+  <script src="assets/js/core/i18n.js" defer></script>
+  <script src="assets/js/core/theme.js" defer></script>
+  <script src="assets/js/core/motion.js" defer></script>
+  <script src="assets/js/data/workspace.js" defer></script>
+  <script src="assets/js/data/auth.js" defer></script>
+  <script src="assets/js/data/legacy-import.js" defer></script>
+  <script src="assets/js/features/jobs.js" defer></script>
+  <script src="assets/js/features/dashboard.js" defer></script>
+  <script src="assets/js/features/applications.js" defer></script>
+  <script src="assets/js/features/exams.js" defer></script>
+  <script src="assets/js/features/cv.js" defer></script>
+  <script src="assets/js/features/reminders.js" defer></script>
+  <script src="assets/js/features/settings.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,73 @@
+/* Design refinements layered on top of the base styles: focus states, hover depth,
+   smoother transitions, scrollbars and a few fixes for longer Bengali labels.
+   Motion here is CSS-only and turned off by prefers-reduced-motion at the bottom. */
+
+::selection{background:var(--accent-soft);color:var(--text)}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+
+/* Scrollbars: thin and theme-aware */
+*{scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent}
+.sidebar{scrollbar-color:rgba(255,255,255,.14) transparent}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line-strong);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+.sidebar::-webkit-scrollbar-thumb{background-color:rgba(255,255,255,.14)}
+::-webkit-scrollbar-track{background:transparent}
+
+/* Form fields: one consistent focus ring */
+.search-box input{background:transparent}
+.search-box{transition:border-color .15s,box-shadow .15s}
+.search-box:focus-within{border-color:var(--focus);box-shadow:0 0 0 3px var(--accent-soft)}
+input:not([type=checkbox]):not([type=file]),select,textarea{transition:border-color .15s,box-shadow .15s}
+.stack-form input:focus,.stack-form select:focus,.modal-form input:focus,.modal-form select:focus,.modal-form textarea:focus,.auth-form input:focus,.filter-bar select:focus,.github-form input:focus{border-color:var(--focus);box-shadow:0 0 0 3px var(--accent-soft);outline:0}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+input[type=checkbox]{accent-color:var(--accent)}
+
+/* Buttons: smooth hover and a small press */
+.btn,.text-btn,.mini-link,.table-action,.gov-track-button,.job-card-actions button,.job-card-actions a,.exam-card-foot button,.cv-item-actions button,.notification-btn,.icon-btn,.saved-star,.auth-tab,.nav-link{transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .12s}
+.btn:active,.gov-track-button:active,.mini-link:active,.pref-btn:active,.notification-btn:active{transform:scale(.97)}
+.btn-primary{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 6px 16px -8px var(--accent)}
+.btn-primary:hover{box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 10px 22px -10px var(--accent)}
+.notification-btn:hover,.icon-btn:hover{border-color:var(--line-strong)}
+
+/* Cards: gentle lift on hover where the card is something you act on */
+.stat-card,.job-card,.exam-card,.cv-item,.repo-item,.gov-circular-row{transition:transform .2s,box-shadow .2s,border-color .2s}
+@media(hover:hover){
+  .stat-card:hover,.job-card:hover,.exam-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px -18px rgba(15,35,45,.35);border-color:var(--line-strong)}
+  html[data-theme="dark"] .stat-card:hover,html[data-theme="dark"] .job-card:hover,html[data-theme="dark"] .exam-card:hover{box-shadow:0 16px 36px -18px rgba(0,0,0,.7)}
+  .gov-circular-row:hover{background:var(--surface-2)}
+  .cv-item:hover,.repo-item:hover{border-color:var(--line-strong)}
+}
+.stat-icon{transition:transform .25s}
+.stat-card:hover .stat-icon{transform:rotate(-8deg) scale(1.06)}
+.saved-star.saved{color:var(--warning-2)}
+
+/* Sidebar: an accent bar on the active page, and labels that never wrap */
+.nav-link{position:relative}
+.nav-link.active{box-shadow:none}
+.nav-link.active::before{content:"";position:absolute;left:-16px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--accent-2)}
+.nav-link [data-i18n]{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-brand strong,.auth-brand strong{white-space:nowrap}
+.sidebar-brand>div:last-child{min-width:0}
+.sidebar-brand small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Topbar gets a soft shadow once the page is scrolled (class set in core/motion.js) */
+.topbar{transition:box-shadow .2s,background-color .2s}
+.topbar.scrolled{box-shadow:0 6px 20px -14px rgba(10,25,40,.45)}
+
+/* Modals: blurred backdrop */
+.modal-backdrop{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+
+/* Bars animate from the left (see growBars) */
+.bar-fill{transform-origin:left center}
+
+/* Bengali labels run longer than English */
+html[lang="bn"] .bar-row{grid-template-columns:112px 1fr 28px;font-size:11px}
+html[lang="bn"] .stat-label,html[lang="bn"] .strip-item small{font-size:11px}
+html[lang="bn"] .nav-section-label,html[lang="bn"] .workspace-label{letter-spacing:.3px;font-size:10px}
+
+@media(max-width:850px){.nav-link.active::before{left:-16px}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
+  .stat-card:hover,.job-card:hover,.exam-card:hover{transform:none}
+}

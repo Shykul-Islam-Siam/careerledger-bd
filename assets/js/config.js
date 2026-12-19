@@ -5,6 +5,6 @@
 // supabase/setup.sql keeps each user's data private.
 // NEVER put the service_role / secret key here.
 window.CAREERLEDGER_CONFIG = {
-  supabaseUrl: 'https://YOUR-PROJECT.supabase.co',
-  supabaseKey: 'YOUR-ANON-OR-PUBLISHABLE-KEY',
+  supabaseUrl: 'https://epmrkbmshckycnqztzuy.supabase.co',
+  supabaseKey: 'sb_publishable_FclWjxXgUfl5qPtlKxOCvQ_5QrGpKRs',
 };
