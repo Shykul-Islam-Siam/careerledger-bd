@@ -167,6 +167,9 @@ function bindEvents() {
     const editApp = e.target.closest('[data-edit-app]'); if (editApp) { const app = vault.applications.find(a => a.id === editApp.dataset.editApp); if (app) applicationModal(null, app); return; }
     const calEvent = e.target.closest('[data-cal-event]'); if (calEvent) { openCalendarEvent(calEvent.dataset.calEvent); return; }
     const editExam = e.target.closest('[data-edit-exam]'); if (editExam) { const exam = vault.exams.find(x => x.id === editExam.dataset.editExam); if (exam) examModal(exam); return; }
+    const runS = e.target.closest('[data-run-search]'); if (runS) { runSearch(runS.dataset.runSearch); return; }
+    const saveS = e.target.closest('[data-save-search]'); if (saveS) { saveSearch(saveS.dataset.saveSearch); return; }
+    const removeS = e.target.closest('[data-remove-search]'); if (removeS) { removeSearch(removeS.dataset.removeSearch); return; }
     const more = e.target.closest('[data-show-more]'); if (more) { feedLimit[more.dataset.showMore] += FEED_PAGE_SIZE; renderJobFeed(more.dataset.showMore); return; }
     const dl = e.target.closest('[data-download-cv]'); if (dl) { downloadCV(dl.dataset.downloadCv); return; }
     const del = e.target.closest('[data-delete-cv]'); if (del) { await deleteCV(del.dataset.deleteCv); return; }
