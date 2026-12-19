@@ -53,16 +53,29 @@ function renderAnalytics() {
     return `<div class="bar-row ${extra}"><span>${escapeHTML(tv('status', status))}</span><div class="bar-track"><div class="bar-fill" style="width:${width}%"></div></div><strong>${escapeHTML(num(value))}</strong></div>`;
   }).join('');
   $('#sector-breakdown').innerHTML = ['Government','Private'].map((sector, i) => `<div class="sector-row"><span class="sector-dot" style="background:${i === 0 ? 'var(--accent-2)' : 'var(--purple-2)'}"></span>${escapeHTML(tv('sector', sector))}<strong>${escapeHTML(num(apps.filter(a => a.sector === sector).length))}</strong></div>`).join('');
+  renderFeeSummary(apps);
   const history = [...apps].sort((a,b) => (b.appliedOn || '').localeCompare(a.appliedOn || '')).slice(0, 10);
   $('#application-history').innerHTML = history.length ? history.map(app => `<div class="history-item"><span class="history-mark"></span><div><strong>${escapeHTML(app.title)} — ${escapeHTML(tv('status', app.status))}</strong><small>${escapeHTML(app.company)} · ${escapeHTML(fmtDate(app.appliedOn))}</small></div></div>`).join('') : `<div class="soft-empty" style="grid-column:1/-1">${escapeHTML(t('analytics.historyEmpty'))}</div>`;
 }
 
+// Application fees: paid, still to pay (open applications only) and by payment method.
+function renderFeeSummary(apps) {
+  const el = $('#fee-summary'); if (!el) return;
+  const withFee = apps.filter(hasFee);
+  const paid = withFee.filter(a => a.fee.paid), unpaid = withFee.filter(a => !a.fee.paid && !CLOSED_STATUSES.includes(a.status));
+  const sum = list => list.reduce((total, a) => total + a.fee.amount, 0);
+  if (!withFee.length) { el.innerHTML = `<div class="soft-empty">${escapeHTML(t('fee.empty'))}</div>`; return; }
+  const methods = FEE_METHODS.map(m => [m, sum(paid.filter(a => a.fee.method === m))]).filter(([, v]) => v > 0);
+  el.innerHTML = `<div class="fee-totals"><div><span>${escapeHTML(t('fee.totalPaid'))}</span><strong class="fee-amount">${escapeHTML(money(sum(paid)))}</strong><small>${escapeHTML(tn('fee.countApps', paid.length))}</small></div><div class="${unpaid.length ? 'due' : ''}"><span>${escapeHTML(t('fee.totalDue'))}</span><strong class="fee-amount">${escapeHTML(money(sum(unpaid)))}</strong><small>${escapeHTML(tn('fee.countApps', unpaid.length))}</small></div></div>`
+    + (methods.length ? `<div class="fee-methods">${methods.map(([m, v]) => `<div class="sector-row"><span class="sector-dot" style="background:var(--accent-2)"></span>${escapeHTML(tv('feeMethod', m))}<strong>${escapeHTML(money(v))}</strong></div>`).join('')}</div>` : '');
+}
+
 // CSV of all applications. Headings, sectors and statuses follow `lang`; what the
 // user typed is exported as typed, and dates stay ISO (YYYY-MM-DD) so they sort.
-const CSV_COLUMNS = ['csv.post','csv.organisation','csv.sector','csv.appliedOn','csv.status','csv.deadline','csv.notes'];
+const CSV_COLUMNS = ['csv.post','csv.organisation','csv.sector','csv.appliedOn','csv.status','csv.deadline','csv.fee','csv.feePaid','csv.notes'];
 function exportStats(lang = currentLang) {
   const rows = [CSV_COLUMNS.map(key => t(key, {}, lang)),
-    ...vault.applications.map(a => [a.title, a.company, tv('sector', a.sector, lang), a.appliedOn, tv('status', a.status, lang), a.deadline || '', a.notes || ''])];
+    ...vault.applications.map(a => [a.title, a.company, tv('sector', a.sector, lang), a.appliedOn, tv('status', a.status, lang), a.deadline || '', a.fee?.amount ?? '', hasFee(a) ? t(a.fee.paid ? 'csv.yes' : 'csv.no', {}, lang) : '', a.notes || ''])];
   const csv = rows.map(row => row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
   // The BOM makes Excel read Bengali text as UTF-8.
   downloadBlob(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}), `careerledger-applications-${lang}.csv`);
