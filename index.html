@@ -101,6 +101,7 @@
         <div class="nav-section-label" data-i18n="nav.career">MY CAREER</div>
         <button class="nav-link" data-page="applications"><span class="nav-icon">✓</span><span data-i18n="page.applications">My applications</span></button>
         <button class="nav-link" data-page="exams"><span class="nav-icon">▦</span><span data-i18n="page.exams">Exams & seat plan</span></button>
+        <button class="nav-link" data-page="calendar"><span class="nav-icon">▥</span><span data-i18n="page.calendar">Calendar</span></button>
         <button class="nav-link" data-page="cv"><span class="nav-icon">▧</span><span data-i18n="page.cv">CV & GitHub</span></button>
         <button class="nav-link" data-page="analytics"><span class="nav-icon">◔</span><span data-i18n="page.analytics">Career analytics</span></button>
       </nav>
@@ -157,6 +158,16 @@
           <div id="exams-list" class="exam-list"></div>
         </section>
 
+        <section class="page" id="page-calendar">
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="calendar.eyebrow">DEADLINES AND EXAMS TOGETHER</div><h1 data-i18n="page.calendar">Calendar</h1><p data-i18n="calendar.sub">Every application deadline, saved circular and exam in one month view.</p></div><div class="heading-actions"><button class="btn btn-outline" id="export-ics" data-i18n="calendar.export">Add to my calendar (.ics) ↓</button></div></div>
+          <div class="panel cal-panel">
+            <div class="cal-toolbar"><div class="cal-nav"><button class="icon-btn" id="cal-prev" type="button" data-i18n-attr="aria-label:calendar.prev,title:calendar.prev">‹</button><h2 id="cal-title"></h2><button class="icon-btn" id="cal-next" type="button" data-i18n-attr="aria-label:calendar.next,title:calendar.next">›</button><button class="btn btn-outline cal-today-btn" id="cal-today" type="button" data-i18n="calendar.today">Today</button></div><div class="cal-legend"><span><i class="cal-dot cal-deadline"></i><span data-i18n="calendar.kind.deadline">Application deadline</span></span><span><i class="cal-dot cal-saved"></i><span data-i18n="calendar.kind.saved">Saved circular</span></span><span><i class="cal-dot cal-exam"></i><span data-i18n="calendar.kind.exam">Exam</span></span></div></div>
+            <div class="cal-weekdays" id="cal-weekdays"></div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="calendar.agenda">This month</h2><p data-i18n="calendar.agendaSub">Tap an item to open it.</p></div></div><div id="cal-agenda" class="cal-agenda"></div></div>
+        </section>
+
         <section class="page" id="page-cv">
           <div class="page-heading"><div><div class="eyebrow" data-i18n="cv.eyebrow">KEEP YOUR PROFILE CURRENT</div><h1 data-i18n="page.cv">CV & GitHub</h1><p data-i18n="cv.sub">Store CV versions and review your recent public GitHub work for potential CV updates.</p></div></div>
           <div class="cv-grid">
@@ -208,6 +219,7 @@
   <script src="assets/js/features/dashboard.js" defer></script>
   <script src="assets/js/features/applications.js" defer></script>
   <script src="assets/js/features/exams.js" defer></script>
+  <script src="assets/js/features/calendar.js" defer></script>
   <script src="assets/js/features/cv.js" defer></script>
   <script src="assets/js/features/reminders.js" defer></script>
   <script src="assets/js/features/settings.js" defer></script>

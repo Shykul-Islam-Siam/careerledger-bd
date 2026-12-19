@@ -37,7 +37,7 @@ function renderAll() {
   if (!vault) return;
   $('#gov-count').textContent = num(allJobs().filter(isGovernment).length);
   $('#private-count').textContent = num(allJobs().filter(j => !isGovernment(j)).length);
-  renderOverview(); renderJobFeed('government'); renderJobFeed('private'); renderApplications(); renderExams(); renderCVs(); renderAnalytics();
+  renderOverview(); renderJobFeed('government'); renderJobFeed('private'); renderApplications(); renderExams(); renderCalendar(); renderCVs(); renderAnalytics();
 }
 function navigateTo(page) {
   if (!$(`#page-${page}`)) page = 'overview';
@@ -52,6 +52,7 @@ function navigateTo(page) {
   if (page === 'private') renderJobFeed('private');
   if (page === 'applications') renderApplications();
   if (page === 'exams') renderExams();
+  if (page === 'calendar') renderCalendar();
   if (page === 'cv') renderCVs();
   if (page === 'analytics') renderAnalytics();
   revealPage($(`#page-${page}`));
@@ -125,6 +126,10 @@ function bindEvents() {
   $('#empty-add-application').addEventListener('click', () => applicationModal());
   $('#add-exam').addEventListener('click', () => examModal());
   $('#add-private-job').addEventListener('click', privateJobModal);
+  $('#cal-prev').addEventListener('click', () => shiftMonth(-1));
+  $('#cal-next').addEventListener('click', () => shiftMonth(1));
+  $('#cal-today').addEventListener('click', calendarToday);
+  $('#export-ics').addEventListener('click', exportICS);
   $('#gov-search').addEventListener('input', debounce(() => resetJobFeed('government'), 200));
   $('#gov-sort').addEventListener('change', () => resetJobFeed('government'));
   $('#gov-status').addEventListener('change', () => resetJobFeed('government'));
@@ -160,6 +165,7 @@ function bindEvents() {
     const view = e.target.closest('[data-view-app]'); if (view) { const app = vault.applications.find(a => a.jobId === view.dataset.viewApp); if (app) applicationModal(null, app); return; }
     const advanceApp = e.target.closest('[data-advance-app]'); if (advanceApp) { advanceApplication(advanceApp.dataset.advanceApp); return; }
     const editApp = e.target.closest('[data-edit-app]'); if (editApp) { const app = vault.applications.find(a => a.id === editApp.dataset.editApp); if (app) applicationModal(null, app); return; }
+    const calEvent = e.target.closest('[data-cal-event]'); if (calEvent) { openCalendarEvent(calEvent.dataset.calEvent); return; }
     const editExam = e.target.closest('[data-edit-exam]'); if (editExam) { const exam = vault.exams.find(x => x.id === editExam.dataset.editExam); if (exam) examModal(exam); return; }
     const more = e.target.closest('[data-show-more]'); if (more) { feedLimit[more.dataset.showMore] += FEED_PAGE_SIZE; renderJobFeed(more.dataset.showMore); return; }
     const dl = e.target.closest('[data-download-cv]'); if (dl) { downloadCV(dl.dataset.downloadCv); return; }

@@ -21,7 +21,7 @@ const SHELL = [
   'assets/js/config.js', 'assets/js/i18n/en.js', 'assets/js/i18n/bn.js',
   'assets/js/core/utils.js', 'assets/js/core/i18n.js', 'assets/js/core/theme.js', 'assets/js/core/motion.js', 'assets/js/core/pwa.js',
   'assets/js/data/workspace.js', 'assets/js/data/auth.js', 'assets/js/data/legacy-import.js',
-  'assets/js/features/jobs.js', 'assets/js/features/dashboard.js', 'assets/js/features/applications.js', 'assets/js/features/exams.js',
+  'assets/js/features/jobs.js', 'assets/js/features/dashboard.js', 'assets/js/features/applications.js', 'assets/js/features/exams.js', 'assets/js/features/calendar.js',
   'assets/js/features/cv.js', 'assets/js/features/reminders.js', 'assets/js/features/settings.js', 'assets/js/main.js',
   SUPABASE_JS,
 ];
