@@ -57,10 +57,21 @@ function renderAnalytics() {
   $('#application-history').innerHTML = history.length ? history.map(app => `<div class="history-item"><span class="history-mark"></span><div><strong>${escapeHTML(app.title)} — ${escapeHTML(tv('status', app.status))}</strong><small>${escapeHTML(app.company)} · ${escapeHTML(fmtDate(app.appliedOn))}</small></div></div>`).join('') : `<div class="soft-empty" style="grid-column:1/-1">${escapeHTML(t('analytics.historyEmpty'))}</div>`;
 }
 
-function exportStats() {
-  const rows = [[t('csv.post'), t('csv.organisation'), t('csv.sector'), t('csv.appliedOn'), t('csv.status'), t('csv.deadline'), t('csv.notes')],
-    ...vault.applications.map(a => [a.title, a.company, tv('sector', a.sector), a.appliedOn, tv('status', a.status), a.deadline || '', a.notes || ''])];
+// CSV of all applications. Headings, sectors and statuses follow `lang`; what the
+// user typed is exported as typed, and dates stay ISO (YYYY-MM-DD) so they sort.
+const CSV_COLUMNS = ['csv.post','csv.organisation','csv.sector','csv.appliedOn','csv.status','csv.deadline','csv.notes'];
+function exportStats(lang = currentLang) {
+  const rows = [CSV_COLUMNS.map(key => t(key, {}, lang)),
+    ...vault.applications.map(a => [a.title, a.company, tv('sector', a.sector, lang), a.appliedOn, tv('status', a.status, lang), a.deadline || '', a.notes || ''])];
   const csv = rows.map(row => row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(',')).join('\r\n');
   // The BOM makes Excel read Bengali text as UTF-8.
-  downloadBlob(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}), 'careerledger-applications.csv');
+  downloadBlob(new Blob(['\ufeff' + csv], {type:'text/csv;charset=utf-8'}), `careerledger-applications-${lang}.csv`);
+}
+function exportModal() {
+  const langs = [currentLang, ...Object.keys(LANGUAGES).filter(l => l !== currentLang)];
+  modal(`<div class="modal-head"><div><h2>${escapeHTML(t('export.title'))}</h2><p>${escapeHTML(t('export.sub'))}</p></div><button class="modal-close" type="button" data-close-modal aria-label="${escapeHTML(t('common.close'))}">×</button></div>
+    <div class="export-langs">${langs.map(lang => `<button class="export-lang" type="button" data-export-lang="${lang}" lang="${lang}"><strong>${escapeHTML(LANGUAGES[lang].label)}</strong><small>${escapeHTML(CSV_COLUMNS.slice(0, 3).map(key => t(key, {}, lang)).join(' · '))} …</small></button>`).join('')}</div>
+    <p class="muted tiny export-note">${escapeHTML(tn('export.note', vault.applications.length))}</p>`);
+  $$('[data-export-lang]').forEach(button => button.addEventListener('click', () => { exportStats(button.dataset.exportLang); closeModal(); }));
+  $('[data-export-lang]')?.focus();
 }

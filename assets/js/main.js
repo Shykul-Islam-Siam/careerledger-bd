@@ -147,7 +147,7 @@ function bindEvents() {
   $('#email-reminder-toggle').addEventListener('change', e => setReminderSetting('emailReminders', e.target.checked));
   $('#export-backup').addEventListener('click', exportBackup);
   $('#import-backup').addEventListener('change', e => importBackup(e.target));
-  $('#export-stats').addEventListener('click', exportStats);
+  $('#export-stats').addEventListener('click', exportModal);
   $('#profile-form').addEventListener('submit', saveProfile);
   $('#delete-account').addEventListener('click', deleteAccount);
   $('#modal-root').addEventListener('click', e => { if (e.target.closest('[data-close-modal]')) closeModal(); });
