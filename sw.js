@@ -15,6 +15,7 @@ const CACHE = `careerledger-${CACHE_VERSION}`;
 const SUPABASE_JS = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js';
 const SHELL = [
   './', 'manifest.webmanifest', 'data/jobs.json',
+  'assets/fonts/noto-sans-bengali.woff2',
   'assets/img/favicon.svg', 'assets/img/icon-192.png', 'assets/img/icon-512.png', 'assets/img/icon-maskable-512.png', 'assets/img/apple-touch-icon.png',
   'assets/css/tokens.css', 'assets/css/base.css', 'assets/css/auth.css', 'assets/css/layout.css', 'assets/css/components.css',
   'assets/css/responsive.css', 'assets/css/pages.css', 'assets/css/preferences.css', 'assets/css/polish.css',

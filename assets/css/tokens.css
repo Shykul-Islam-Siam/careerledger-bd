@@ -1,3 +1,7 @@
+/* Noto Sans Bengali (variable, 400–800), served from the repo so Bengali looks the same on every device.
+   unicode-range limits it to Bengali characters (and ৳): Latin text keeps the system font, and the file
+   (about 105 KB) is only downloaded when Bengali text is on screen. Licence: assets/fonts/OFL.txt. */
+@font-face{font-family:"CareerLedger Bengali";src:url("../fonts/noto-sans-bengali.woff2") format("woff2");font-weight:400 800;font-style:normal;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0980-09FE,U+1CD0,U+1CD2,U+1CD5-1CD6,U+1CD8,U+1CE1,U+1CEA,U+1CED,U+1CF2,U+1CF5-1CF7,U+200C-200D,U+20B9,U+25CC,U+A8F1,U+11DF0-11DF1}
 /* Design tokens and themes.
    Every colour in the other stylesheets comes from these variables, so a theme
    only has to redefine them. The theme is set as <html data-theme="light|dark">
@@ -5,7 +9,7 @@
    never flashes the wrong theme). The sidebar and the exam banner are dark in
    both themes and keep their own colours. */
 :root{
-  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Nirmala UI","Hind Siliguri","Vrinda",sans-serif;
+  --font-sans:"CareerLedger Bengali",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Nirmala UI","Hind Siliguri","Vrinda",sans-serif;
   --font-display:var(--font-sans);
   --radius:16px;
   --shadow:0 8px 28px rgba(25,42,58,.055);
