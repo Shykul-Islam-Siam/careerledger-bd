@@ -9,15 +9,11 @@ Vercel can host the site instead of GitHub Pages, or alongside it. There is noth
 3. On the **Configure Project** screen:
    - **Framework Preset**: `Other`
    - **Root Directory**: leave as `./`
-   - **Build and Output Settings**: leave **Build Command** empty and set **Output Directory** to `.` (turn on the override switch next to it if it shows a default). No install command is needed.
+   - **Build and Output Settings**: turn on **Override** next to **Build Command** and leave it empty, so there is no build. Leave **Output Directory** as it is: with `Other` it is the repository root, because there is no `public/` folder. No install command is needed (there is no `package.json`).
    - **Environment Variables**: none. The Supabase URL and anon key are already in `assets/js/config.js`.
 4. Click **Deploy**. After about a minute you get an address such as `https://careerledger-bd.vercel.app`.
-5. In the Vercel project, open **Settings → Git** and set **Production Branch** to `live`.
-6. On the same page, under **Ignored Build Step**, choose **Custom** and enter:
-   ```sh
-   [ "$VERCEL_GIT_COMMIT_REF" != "live" ]
-   ```
-   Click **Save**. Vercel runs this before every deploy: on `live` the test fails, so it builds; on any other branch it succeeds, so the deploy is skipped (it shows as **Canceled** on the Deployments page). If your live branch has another name, put that name in place of `live` here and in step 5.
+5. Make `live` the production branch: open **Settings → Environments → Production** and, under **Branch Tracking**, set the branch to `live`. Save.
+6. Open **Settings → Build and Deployment**, find **Ignored Build Step**, choose **Only build production** and click **Save**. Vercel then builds only commits on the production branch (`live`); a push to any other branch is skipped and shows as **Canceled** on the Deployments page. Vercel counts canceled builds towards the plan's deployment quota, which is far above what this project needs.
 
 ## Tell Supabase about the new address
 
