@@ -4,6 +4,8 @@ A GitHub Pages website for tracking Bangladesh government and private job circul
 
 The interface is available in **English and Bengali (বাংলা)**, with **light, dark or automatic** themes. Both choices are made from the top bar or **Settings → Appearance & language** and are remembered on each device.
 
+Besides the job feeds and tracker there is a **calendar** of deadlines and exams (exportable to Google Calendar or a phone as an `.ics` file), **saved searches** that count new matching circulars, and a **document checklist and fee record** on each application.
+
 It can be **installed as an app**: on Android or desktop Chrome/Edge use **Settings → Install app on this device** (or the browser's install menu); on iPhone open it in Safari and choose **Share → Add to Home Screen**. The installed app opens without a connection, showing the job feed and your data as of the last sync; changes made offline are saved when the connection returns.
 
 Full documentation (running locally, architecture, deployment, project and future plans) is in [`docs/`](docs/README.md).

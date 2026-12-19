@@ -1,0 +1,42 @@
+# Deploying to Vercel
+
+Vercel can host the site instead of GitHub Pages, or alongside it. There is nothing to build: Vercel serves the repository files as they are, exactly like Pages does. Once the repository is connected, **every merge or push to `main` goes live automatically**, and every other branch (such as `dev`) gets its own preview address.
+
+## One-time setup
+
+1. Sign in at [vercel.com](https://vercel.com) with your GitHub account (the free Hobby plan is enough).
+2. Choose **Add New… → Project**, then **Import** the `careerledger-bd` repository. If it isn't listed, choose **Adjust GitHub App Permissions** and give Vercel access to that repository.
+3. On the **Configure Project** screen:
+   - **Framework Preset**: `Other`
+   - **Root Directory**: leave as `./`
+   - **Build and Output Settings**: leave **Build Command** empty and set **Output Directory** to `.` (turn on the override switch next to it if it shows a default). No install command is needed.
+   - **Environment Variables**: none. The Supabase URL and anon key are already in `assets/js/config.js`.
+4. Click **Deploy**. After about a minute you get an address such as `https://careerledger-bd.vercel.app`.
+5. In the Vercel project, open **Settings → Git** and check that **Production Branch** is `main`.
+
+## Tell Supabase about the new address
+
+Login confirmation and password-reset emails only redirect to addresses Supabase knows. In Supabase, open **Authentication → URL Configuration**:
+
+- **Site URL**: your main address, for example `https://careerledger-bd.vercel.app/`. Only change this if Vercel becomes the main site.
+- **Redirect URLs**: add `https://careerledger-bd.vercel.app/**`. To make sign-in links work on branch previews too, also add `https://careerledger-bd-*-<your-vercel-username>.vercel.app/**` (copy the pattern from a preview address on the **Deployments** page).
+
+## How deploys work
+
+| You do | What happens |
+|---|---|
+| Merge `dev` into `main` and push | Production deploy; the live site updates within a minute or two |
+| Push to `dev` or any other branch | A preview deploy at its own address; production is untouched |
+| The daily feed workflow commits `data/jobs.json` to `main` | Vercel redeploys, so the live feed stays current |
+
+Each deploy shows on the project's **Deployments** page. To undo a bad release, open an earlier deployment and choose **Promote to Production** (instant rollback).
+
+## Keep or turn off GitHub Pages
+
+The two can run side by side: `deploy.yml` keeps publishing to Pages. If Vercel becomes the only site, either delete `.github/workflows/deploy.yml` or switch **Settings → Pages → Source** off in GitHub. **Keep `refresh-circulars.yml`**: it updates `data/jobs.json`, and its commit is what triggers the Vercel redeploy. (Its last step, which deploys to Pages, then fails harmlessly or can be removed.)
+
+## Notes
+
+- As with Pages, the whole repository is public on the site, including `docs/` and `supabase/`. Never commit secrets.
+- The service worker (`sw.js`) works the same on Vercel. Vercel serves static files with `Cache-Control: public, max-age=0, must-revalidate`, so new deploys are picked up straight away and no `vercel.json` is needed.
+- A custom domain can be added under **Settings → Domains**; add it to Supabase's Redirect URLs as well.

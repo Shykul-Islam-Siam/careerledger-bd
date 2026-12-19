@@ -18,6 +18,7 @@ Each item has a rough size: **S** takes an hour or two, **M** a day or so, **L**
 
 | Item | Why | Size |
 |---|---|---|
+| **Saved searches in the email reminder.** The morning email could list new circulars matching each saved search; the edge function would need to read `data/jobs.json` from the site. | Users hear about matching circulars without opening the site. | M |
 | **Push notifications.** The site already installs and opens offline (service worker and manifest). Add Web Push so reminders arrive when it is closed; this needs VAPID keys and a sender, for example in the reminder edge function. | Most users are on phones, and browser reminders only work while the tab is open. | M |
 | **Merge per record instead of all-or-nothing.** On a conflict, merge applications and exams by `id` and `updatedAt`, and ask only when the same record changed on both devices. | Today any two edits on two devices count as a conflict. | M |
 | **Filter by deadline window.** For example "closing this week", plus a filter for the Bank, NGO and Pharma groups on the Private page. | Makes the feed easier to scan. | S |

@@ -63,12 +63,14 @@ There is still no build step. The code is split into plain (non-module) scripts 
 | `assets/js/core/theme.js` | `applyTheme`, `setTheme`, `toggleTheme` |
 | `assets/js/core/motion.js` | Optional animations: `revealPage`, `countUp`, `popIn`, `pulse` |
 | `assets/js/core/pwa.js` | `registerServiceWorker`, the "Install app" button (`installApp`) |
+| `assets/js/core/empty-art.js` | `emptyArt(name)`: inline SVG illustrations for empty states |
 | `assets/js/data/workspace.js` | Supabase client, `vault`, `defaultVault`, `persistVault`, `scheduleSave`, `forceSave`, `syncFromCloud`, conflicts, the offline copy (`rememberOffline`, `readOffline`) |
 | `assets/js/data/auth.js` | `register`, `login`, `requestPasswordReset`, `setNewPassword`, `handleAuthChange`, `startSession`, `logout` |
 | `assets/js/data/legacy-import.js` | Old IndexedDB accounts, `importBackup`, `mergeIntoWorkspace` |
-| `assets/js/features/jobs.js` | `loadPublicJobs`, `renderJobFeed`, `jobCard`, `governmentJobRow`, `privateJobModal` |
+| `assets/js/features/jobs.js` | `loadPublicJobs`, `renderJobFeed`, `jobCard`, `governmentJobRow`, `privateJobModal`, saved searches (`renderSavedSearches`, `matchesQuery`), skeleton placeholders |
 | `assets/js/features/dashboard.js` | `renderOverview`, `renderAnalytics`, `exportModal` and `exportStats(lang)` (CSV in English or Bengali) |
-| `assets/js/features/applications.js` | `APPLICATION_STATUSES`, `statusPill`, `nextStatus`, `advanceApplication`, `renderApplications`, `applicationModal` |
+| `assets/js/features/applications.js` | `APPLICATION_STATUSES`, `statusPill`, `nextStatus`, `advanceApplication`, `renderApplications`, `applicationModal`, the document checklist and fee (`DOC_ITEMS`, `FEE_METHODS`, `readiness`) |
+| `assets/js/features/calendar.js` | `renderCalendar` (month grid and list), `calendarEvents`, `.ics` export (`buildICS`, `exportICS`) |
 | `assets/js/features/exams.js` | `EXAM_STATUSES`, `renderExams`, the next-exam countdown (`countdownHTML`, `updateCountdown`), `examModal` |
 | `assets/js/features/cv.js` | `uploadCV`, `downloadCV`, `deleteCV`, `reviewGitHubUsername` |
 | `assets/js/features/reminders.js` | `checkReminders`, `enableNotifications` |
@@ -83,6 +85,8 @@ Styles are in `assets/css/`. `tokens.css` defines every colour as a CSS variable
 Visible text comes from the dictionaries. In `index.html`, `data-i18n="key"` sets an element's text, `data-i18n-html` sets markup (dictionary text only), and `data-i18n-attr="placeholder:key"` sets attributes. In JavaScript, `t('key', {name})` fills `{name}` placeholders, `tn()` picks the singular or plural form, and `tv('status', value)` gives the label for a stored value. Stored data (statuses, sectors, categories, the CV bullet text) stays in English, so the data and the email function don't depend on the language. Dates and numbers use `en-GB` or `bn-BD`. Switching language re-renders the pages (`onLanguageChange` in `main.js`). The choice is saved in `localStorage` as `careerledger-lang`. To add a key, add it to `en.js` and `bn.js`.
 
 ### Text size
+
+Bengali characters use Noto Sans Bengali from `assets/fonts/` (variable weight 400–800, about 105 KB, SIL Open Font License in `assets/fonts/OFL.txt`). Its `@font-face` in `tokens.css` has a `unicode-range` covering Bengali only, so Latin text stays on the system font and the file is fetched only when Bengali is on screen; the `<head>` script preloads it when the saved language is Bengali.
 
 Every font size in `assets/css/` is in `rem`. The root size in `base.css` is `clamp(100%, 80% + .25vw, 120%)`: the browser default (16px) on phones, tablets and laptops up to 1280px wide, then growing with the window to 120% (19.2px) at 2560px. It also follows the browser's own text-size setting. Spacing and widths stay in `px`, so only text grows.
 

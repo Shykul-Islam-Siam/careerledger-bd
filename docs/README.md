@@ -19,6 +19,7 @@
   - [Reminders](architecture/reminders.md): browser notifications and email reminders
 - **Deployment**
   - [GitHub Pages](deployment/github-pages.md): publishing the site and the daily feed refresh
+  - [Vercel](deployment/vercel.md): hosting on Vercel instead of (or as well as) GitHub Pages
   - [Supabase](deployment/supabase.md): accounts, database and CV storage
   - [Email reminders](deployment/email-reminders.md): the optional daily email
 - **Planning**
