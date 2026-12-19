@@ -42,9 +42,14 @@ The **entire repository** is uploaded as the site (`path: .`). That means:
 - Everything committed can be downloaded by anyone, including this `docs/` folder and the `supabase/` SQL.
 - Never commit secrets, CVs, backups or personal records. The anon/publishable key in `assets/js/config.js` is the only key that belongs in the repository.
 
+## Service worker and caching
+
+The site registers a service worker (`sw.js`). It fetches from the network first, so a deploy is visible on the next page load; the cache only matters offline. If you add a file under `assets/`, add it to the `SHELL` list in `sw.js` so it is available offline from the first visit. If you remove or rename one, also bump `CACHE_VERSION` so old copies are cleared.
+
 ## Checking a deployment
 
 1. Open the site and do a hard refresh (Ctrl+F5).
 2. The header should show "Feed updated <date>".
 3. Log in and check that your data loads.
 4. If you changed anything under `assets/js/`, open the browser console (F12) and look for errors.
+5. To check the installed app, open DevTools → **Application**: **Manifest** should show no errors and **Service workers** should list `sw.js` as activated.

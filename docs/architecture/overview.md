@@ -48,6 +48,7 @@ CareerLedger BD is a static website with a hosted backend. Nothing runs on a ser
 3. If a saved session exists, Supabase restores it. `startSession()` then loads the user's row from `workspaces`, or creates one on first login.
 4. `launchApp()` shows the app and fetches `data/jobs.json`. It renders every page, checks for due reminders, and runs the GitHub review if a username is saved.
 5. From then on, changes save to Supabase automatically, and other devices' changes are pulled in. See [Sync and saving](sync-and-saving.md).
+6. `init()` also registers the service worker (`sw.js`), which caches the site's files for the installed app and offline use. See [Installable app and offline](#installable-app-and-offline).
 
 ## Frontend structure
 
@@ -61,17 +62,19 @@ There is still no build step. The code is split into plain (non-module) scripts 
 | `assets/js/core/i18n.js` | `t`, `tn`, `tv`, `fmtDate`, `num`, `applyTranslations`, `setLanguage` |
 | `assets/js/core/theme.js` | `applyTheme`, `setTheme`, `toggleTheme` |
 | `assets/js/core/motion.js` | Optional animations: `revealPage`, `countUp`, `popIn`, `pulse` |
-| `assets/js/data/workspace.js` | Supabase client, `vault`, `defaultVault`, `persistVault`, `scheduleSave`, `forceSave`, `syncFromCloud`, conflicts |
+| `assets/js/core/pwa.js` | `registerServiceWorker`, the "Install app" button (`installApp`) |
+| `assets/js/data/workspace.js` | Supabase client, `vault`, `defaultVault`, `persistVault`, `scheduleSave`, `forceSave`, `syncFromCloud`, conflicts, the offline copy (`rememberOffline`, `readOffline`) |
 | `assets/js/data/auth.js` | `register`, `login`, `requestPasswordReset`, `setNewPassword`, `handleAuthChange`, `startSession`, `logout` |
 | `assets/js/data/legacy-import.js` | Old IndexedDB accounts, `importBackup`, `mergeIntoWorkspace` |
 | `assets/js/features/jobs.js` | `loadPublicJobs`, `renderJobFeed`, `jobCard`, `governmentJobRow`, `privateJobModal` |
-| `assets/js/features/dashboard.js` | `renderOverview`, `renderAnalytics`, `exportStats` |
-| `assets/js/features/applications.js` | `APPLICATION_STATUSES`, `statusPill`, `renderApplications`, `applicationModal` |
-| `assets/js/features/exams.js` | `EXAM_STATUSES`, `renderExams`, `examModal` |
+| `assets/js/features/dashboard.js` | `renderOverview`, `renderAnalytics`, `exportModal` and `exportStats(lang)` (CSV in English or Bengali) |
+| `assets/js/features/applications.js` | `APPLICATION_STATUSES`, `statusPill`, `nextStatus`, `advanceApplication`, `renderApplications`, `applicationModal` |
+| `assets/js/features/exams.js` | `EXAM_STATUSES`, `renderExams`, the next-exam countdown (`countdownHTML`, `updateCountdown`), `examModal` |
 | `assets/js/features/cv.js` | `uploadCV`, `downloadCV`, `deleteCV`, `reviewGitHubUsername` |
 | `assets/js/features/reminders.js` | `checkReminders`, `enableNotifications` |
 | `assets/js/features/settings.js` | `saveProfile`, `exportBackup`, `deleteAccount` |
 | `assets/js/main.js` | `navigateTo`, `renderAll`, `modal`, `showAppAlert`, `bindEvents`, `init` |
+| `sw.js`, `manifest.webmanifest` (repo root) | Service worker and web app manifest; icons are in `assets/img/` |
 
 Styles are in `assets/css/`. `tokens.css` defines every colour as a CSS variable for the light and dark themes. `base`, `auth`, `layout`, `components`, `pages` and `responsive` hold the original styles. `preferences.css` styles the theme and language switches, and `polish.css` holds focus, hover and motion refinements.
 
@@ -82,6 +85,12 @@ Visible text comes from the dictionaries. In `index.html`, `data-i18n="key"` set
 ### Themes
 
 `<html data-theme="light|dark">` selects the colours in `tokens.css`. The preference (`system`, `light` or `dark`) is saved in `localStorage` as `careerledger-theme`; `system` follows the device. Use the variables (`--surface`, `--text`, `--accent` and so on) for any new colour, never a fixed hex value, except in the sidebar and exam banner, which are dark in both themes.
+
+### Installable app and offline
+
+`manifest.webmanifest` names the app and its icons (`assets/img/icon-*.png`, `apple-touch-icon.png`), so phones and desktop browsers can install it. `sw.js` is the service worker. It is **network first**: when online, every request goes to the network as usual, so a new deploy shows up straight away, and the response is also stored in the cache. When offline, the cached copy is served. On install it caches the whole app (the `SHELL` list), `data/jobs.json` and the pinned Supabase script. It never handles Supabase API requests or the GitHub API, so no personal data goes into that cache.
+
+To open past the login without a connection, the app keeps a copy of the workspace in `localStorage` (`careerledger-offline`), updated on each load and save. If the account can't be reached at start-up, `startSession()` opens that copy and the sidebar says "Offline — showing this device's copy". Changes made offline are marked `pending` and saved when the connection returns, or on the next start, through the usual version check. The copy is deleted on sign-out. Logging in for the first time still needs a connection.
 
 All pages are in `index.html` as `<section class="page" id="page-…">` elements, and `navigateTo()` shows one at a time. Content is built from template strings and set with `innerHTML`. That's why every value from users or the feed must pass through `escapeHTML()`.
 

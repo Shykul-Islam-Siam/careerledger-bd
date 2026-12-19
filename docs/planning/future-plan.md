@@ -18,10 +18,9 @@ Each item has a rough size: **S** takes an hour or two, **M** a day or so, **L**
 
 | Item | Why | Size |
 |---|---|---|
-| **Offline support and push notifications.** Add a service worker and web app manifest so the site installs on a phone, opens offline, and gets notifications when closed. | Most users are on phones, and browser reminders only work while the tab is open. | L |
+| **Push notifications.** The site already installs and opens offline (service worker and manifest). Add Web Push so reminders arrive when it is closed; this needs VAPID keys and a sender, for example in the reminder edge function. | Most users are on phones, and browser reminders only work while the tab is open. | M |
 | **Merge per record instead of all-or-nothing.** On a conflict, merge applications and exams by `id` and `updatedAt`, and ask only when the same record changed on both devices. | Today any two edits on two devices count as a conflict. | M |
 | **Filter by deadline window.** For example "closing this week", plus a filter for the Bank, NGO and Pharma groups on the Private page. | Makes the feed easier to scan. | S |
-| **Bengali interface.** Add a language toggle. Many circular titles are already in Bengali. | Helps users who read Bengali more easily. | M |
 | **Edit and delete private jobs.** Today they can only be added. | A missing basic action. | S |
 | **Delete applications and exams**, with confirmation. Today they can only be edited. | A missing basic action; mistakes stay in the statistics. | S |
 | **Calendar export (.ics)** for deadlines and exams. | Lets users use their phone's calendar reminders. | S |
