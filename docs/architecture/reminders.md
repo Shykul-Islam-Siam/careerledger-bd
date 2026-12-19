@@ -4,7 +4,7 @@ There are two independent reminder systems. They use different rules, so read bo
 
 | | Browser reminders | Email reminders |
 |---|---|---|
-| Code | `checkReminders()` in `assets/app.js` | `dueReminders()` in `supabase/functions/send-reminders/reminders.ts` |
+| Code | `checkReminders()` in `assets/js/features/reminders.js` | `dueReminders()` in `supabase/functions/send-reminders/reminders.ts` |
 | When it runs | When the app opens, after tracking or saving, and every 15 minutes while the site is open | Once a day at 08:00 Bangladesh time, even when the site is closed |
 | Turned on by | **Deadline reminders** and **Exam reminders** toggles (on by default), plus browser notification permission | **Email reminders** toggle (off by default) |
 | Deadlines covered | **Government** jobs that are saved (starred) or tracked as applications | **All** tracked applications except those marked `Failed`, `Withdrawn` or `Selected` |

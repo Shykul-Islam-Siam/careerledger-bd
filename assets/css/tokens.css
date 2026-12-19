@@ -1,0 +1,89 @@
+/* Design tokens and themes.
+   Every colour in the other stylesheets comes from these variables, so a theme
+   only has to redefine them. The theme is set as <html data-theme="light|dark">
+   by assets/js/core/theme.js (and an inline script in index.html, so the page
+   never flashes the wrong theme). The sidebar and the exam banner are dark in
+   both themes and keep their own colours. */
+:root{
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali","Nirmala UI","Hind Siliguri","Vrinda",sans-serif;
+  --font-display:var(--font-sans);
+  --radius:16px;
+  --shadow:0 8px 28px rgba(25,42,58,.055);
+  color-scheme:light;
+
+  /* surfaces */
+  --bg:#f6f8f8;            /* page background */
+  --surface:#ffffff;       /* cards, panels, inputs */
+  --surface-2:#f8faf9;     /* subtle fill inside a card */
+  --surface-3:#f2f6f5;     /* tracks, chips, quiet buttons */
+  --topbar-bg:rgba(255,255,255,.88);
+  --nav-bg:#0b1728;        /* sidebar */
+
+  /* borders */
+  --line:#e7edf0;
+  --line-soft:#eff2f3;     /* row separators */
+  --line-strong:#cddfda;   /* hover */
+  --focus:#83b9ad;
+
+  /* text, strongest to faintest */
+  --text:#192a3a;
+  --text-2:#607181;
+  --text-3:#82918e;
+  --text-4:#9aa6ac;
+
+  /* brand accent */
+  --accent:#2d766b;
+  --accent-dark:#225d55;
+  --accent-2:#62a895;      /* bars, dots, avatar */
+  --accent-text:#377b6a;   /* accent-coloured text on soft backgrounds */
+  --accent-soft:#eaf5f2;
+
+  /* status */
+  --danger:#b74e4b;  --danger-2:#d5867e;  --danger-soft:#fff0ef;  --danger-line:#f5dcda;
+  --success:#2f8866; --success-2:#3f9a72; --success-soft:#eaf5ef;
+  --warning:#b28345; --warning-2:#e0a638; --warning-soft:#fff5e9;
+  --purple:#8163a5;  --purple-2:#9d83be;  --purple-soft:#f2edfa;
+
+  /* older names, still used by inline styles in the JS */
+  --ink:var(--text); --muted:var(--text-3); --paper:var(--bg); --white:var(--surface);
+  --teal:var(--accent); --teal-dark:var(--accent-dark); --teal-soft:var(--accent-soft);
+  --navy:var(--nav-bg); --gold:var(--warning-2); --red:var(--danger); --green:var(--success);
+}
+
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --shadow:0 8px 28px rgba(0,0,0,.35);
+
+  --bg:#0d1520;
+  --surface:#142030;
+  --surface-2:#18263a;
+  --surface-3:#1d2d42;
+  --topbar-bg:rgba(15,24,36,.88);
+  --nav-bg:#08101a;
+
+  --line:#253649;
+  --line-soft:#1d2c3e;
+  --line-strong:#38536a;
+  --focus:#4fa893;
+
+  --text:#e4ecf2;
+  --text-2:#b0bfcb;
+  --text-3:#8c9dab;
+  --text-4:#6f8192;
+
+  --accent:#2f8a7b;
+  --accent-dark:#3a9b8a;
+  --accent-2:#4fa893;
+  --accent-text:#7fd0bc;
+  --accent-soft:rgba(79,168,147,.15);
+
+  --danger:#f19a93;  --danger-2:#c96b63;  --danger-soft:rgba(220,100,92,.15);  --danger-line:rgba(220,100,92,.35);
+  --success:#79d3aa; --success-2:#3f9a72; --success-soft:rgba(80,190,140,.15);
+  --warning:#e8b971; --warning-2:#d9a03a; --warning-soft:rgba(225,165,60,.14);
+  --purple:#c0abe6;  --purple-2:#9d83be;  --purple-soft:rgba(150,120,210,.17);
+}
+
+/* Bengali script: negative letter-spacing breaks joined letters, and very
+   small text is hard to read. */
+html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] strong,html[lang="bn"] .stat-value,html[lang="bn"] .eyebrow{letter-spacing:0}
+html[lang="bn"] .eyebrow{font-size:11px}

@@ -8,7 +8,7 @@ CareerLedger BD is a job-application tracker for Bangladesh job seekers. It is a
 
 | Part | Files | Runs where |
 |---|---|---|
-| Frontend (single-page app) | `index.html`, `assets/app.js`, `assets/styles.css`, `assets/config.js` | Browser |
+| Frontend (single-page app) | `index.html`, `assets/js/**`, `assets/css/*.css`, `assets/js/config.js` | Browser |
 | Public job feed | `data/jobs.json`, written by `scripts/update_feeds.py` | GitHub Actions, daily |
 | Accounts and personal data | `supabase/setup.sql` (tables, RLS, storage, RPC) | Supabase |
 | Email reminders (optional) | `supabase/functions/send-reminders/*`, `supabase/reminders.sql` | Supabase Edge Function + pg_cron |
@@ -30,11 +30,17 @@ There are no tests, linters, or build tools. To check a change, run the site loc
 - `.github/workflows/deploy.yml`: every push to `main` uploads the whole repo root as the Pages artifact. Anything committed is public.
 - `.github/workflows/refresh-circulars.yml`: runs daily at 00:15 UTC (06:15 Dhaka), on manual dispatch, and on pushes to `main` that touch the script or the workflow. It runs the script, commits `data/jobs.json` as `github-actions[bot]` with the message `chore: refresh job circular feeds`, and redeploys. Expect these bot commits on `main`, and pull before you push.
 
-## Frontend (`assets/app.js`)
+## Frontend (`assets/js/`, `assets/css/`)
 
-Plain ES2020+ JavaScript in one file, with no framework or modules. It loads in this order (see the bottom of `index.html`): Supabase UMD from jsDelivr (pinned `@supabase/supabase-js@2.120.1`), then `config.js` (sets `window.CAREERLEDGER_CONFIG`), then `app.js`.
+Plain ES2020+ JavaScript with no framework, split into classic (non-module) scripts that share one global scope. Order matters (see the bottom of `index.html`): Supabase UMD from jsDelivr (pinned `@supabase/supabase-js@2.120.1`), `js/config.js` (sets `window.CAREERLEDGER_CONFIG`), `js/i18n/{en,bn}.js`, `js/core/{utils,i18n,theme,motion}.js`, `js/data/{workspace,auth,legacy-import}.js`, `js/features/*.js`, then `js/main.js` (shell, `bindEvents`, `init`). Files before `main.js` only define state and functions. The file map is in [docs/architecture/overview.md](docs/architecture/overview.md#frontend-structure).
 
-**Rendering.** Every view is built from template strings and assigned with `innerHTML`. Any user or feed value in a template **must** go through `escapeHTML()`. Helpers `$` and `$$` wrap `querySelector` and `querySelectorAll`. Pages are `<section class="page" id="page-<name>">` elements, and `navigateTo(name)` switches between them. The page names are `overview`, `government`, `private`, `applications`, `exams`, `cv`, `analytics` and `settings`. `renderAll()` re-renders everything.
+**Localisation.** English and Bengali. Never hard-code visible text: add a key to **both** `js/i18n/en.js` and `bn.js`, then use `data-i18n` / `data-i18n-attr` in HTML or `t('key', {param})` in JS (`tn()` for plurals, `tv('status', value)` for labels of stored values). Stored values (statuses, sectors, categories) stay in English; selects use `value=` with translated labels. Dates and numbers go through `fmtDate()` / `num()` (`en-GB` / `bn-BD`). Anything rendered from JS must re-render in `onLanguageChange()` (`main.js`); keep status messages as keys, not translated strings, if they persist on screen.
+
+**Themes.** `tokens.css` defines every colour as a variable for `:root` (light) and `[data-theme="dark"]`. Use the variables (`--surface`, `--text`, `--accent`, `--danger` and so on), never fixed hex, except in the sidebar and exam banner (dark in both themes). The preference (`system`/`light`/`dark`) is in `localStorage` (`careerledger-theme`), applied by an inline `<head>` script before paint and by `js/core/theme.js`.
+
+**Motion.** `js/core/motion.js` adds optional Web Animations (page reveal, count-up, bar growth, pop-ins). Every function is a no-op under `prefers-reduced-motion`; never put logic there that the app depends on.
+
+**Rendering.** Every view is built from template strings and assigned with `innerHTML`. Any user or feed value in a template **must** go through `escapeHTML()`. Helpers `$` and `$$` wrap `querySelector` and `querySelectorAll`. Pages are `<section class="page" id="page-<name>">` elements, and `navigateTo(name)` switches between them (and calls `revealPage`). The page names are `overview`, `government`, `private`, `applications`, `exams`, `cv`, `analytics` and `settings`. `renderAll()` re-renders everything.
 
 **Events.** `bindEvents()` wires up fixed elements by id. Dynamic buttons use one delegated `document` click handler keyed on `data-*` attributes: `data-save-job`, `data-apply-job`, `data-view-app`, `data-edit-app`, `data-edit-exam`, `data-show-more`, `data-download-cv`, `data-delete-cv` and `data-copy-suggestion`. A new dynamic action needs a branch in that handler.
 
@@ -83,19 +89,19 @@ Standard library only (Python 3.10+ syntax). For each source category in `CATEGO
 
 ## Things that must stay in sync
 
-- **Status values.** Application statuses (`Pending`, `Applied`, `Admit card`, `Exam completed`, `Interview`, `Selected`, `Failed`, `Withdrawn`, `Draft`) are listed in `applicationModal`, `statusPill`, `renderAnalytics` and `CLOSED_APPLICATION` in `reminders.ts`. Exam statuses are listed in `examModal` and `FINISHED_EXAM`.
-- **Two reminder systems that behave differently.** Browser reminders (`checkReminders` in `app.js`) cover government jobs that are saved or tracked, with deadlines 0–3 days away, and exams 0–1 days away. They are deduplicated with `vault.reminderSent` keys (`gov-deadline:…` and `exam:…`). Email reminders (`dueReminders`) cover all tracked applications that aren't closed (3-day window) and exams that aren't finished (1-day window). They are deduplicated in `reminder_log` with `email-deadline:…` and `email-exam:…` keys.
+- **Status values.** Application statuses (`Pending`, `Applied`, `Admit card`, `Exam completed`, `Interview`, `Selected`, `Failed`, `Withdrawn`, `Draft`) are listed in `APPLICATION_STATUSES` (`js/features/applications.js`), `statusPill`, `renderAnalytics` and `CLOSED_APPLICATION` in `reminders.ts`. Exam statuses are listed in `EXAM_STATUSES` (`js/features/exams.js`) and `FINISHED_EXAM`. Each status also needs a `status.<value>` label in both dictionaries.
+- **Two reminder systems that behave differently.** Browser reminders (`checkReminders` in `js/features/reminders.js`) cover government jobs that are saved or tracked, with deadlines 0–3 days away, and exams 0–1 days away. They are deduplicated with `vault.reminderSent` keys (`gov-deadline:…` and `exam:…`). Email reminders (`dueReminders`) cover all tracked applications that aren't closed (3-day window) and exams that aren't finished (1-day window). They are deduplicated in `reminder_log` with `email-deadline:…` and `email-exam:…` keys.
 - **Vault field names.** The edge function reads `vault.applications[].{id,title,company,deadline,status}`, `vault.exams[].{id,title,date,time,centre,room,seat,roll,status}` and `vault.profile.name`. Renaming any of these breaks emails.
-- **CV limits.** `MAX_CV_BYTES` and the accepted extensions in `app.js` must match the bucket's `file_size_limit` and `allowed_mime_types` in `setup.sql`.
+- **CV limits.** `MAX_CV_BYTES` and the accepted extensions in `js/features/cv.js` must match the bucket's `file_size_limit` and `allowed_mime_types` in `setup.sql`.
 
 ## Security and privacy rules
 
-- `assets/config.js` holds only the Supabase URL and the **anon/publishable** key, which is safe to publish. Never commit the `service_role` key, the Resend key, the cron secret, CVs, backups or personal records. The whole repo is deployed publicly.
+- `assets/js/config.js` holds only the Supabase URL and the **anon/publishable** key, which is safe to publish. Never commit the `service_role` key, the Resend key, the cron secret, CVs, backups or personal records. The whole repo is deployed publicly.
 - Data is not end-to-end encrypted. Access control relies entirely on the RLS policies in `setup.sql`, so be careful when changing them.
 - The app has no analytics. It talks only to Supabase, jsDelivr and the GitHub API. Don't add third-party services without good reason.
 
 ## Style
 
-- Match the existing compact style. `app.js` has many dense one-line handlers, and `styles.css` is minified-style with CSS custom properties in `:root` (`--teal`, `--ink` and so on).
-- User-facing text uses British spelling ("organisation", "centre") and `en-GB` date formatting.
+- Match the existing compact style: dense one-line handlers in the JS, and minified-style CSS (one rule per line) using the variables from `tokens.css`. The old names (`--teal`, `--ink` and so on) remain as aliases.
+- English text uses British spelling ("organisation", "centre"). Bengali text goes in `bn.js`; keep both dictionaries complete.
 - Commit messages follow conventional prefixes (`feat:`, `chore:` and so on).

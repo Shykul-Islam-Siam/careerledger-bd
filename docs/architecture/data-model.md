@@ -10,7 +10,7 @@ There are three kinds of data, each stored in a different place:
 
 ## The workspace ("vault")
 
-All of a user's data is a single JSON document. In the browser it is the `vault` variable in `app.js`; in the database it is `workspaces.data`.
+All of a user's data is a single JSON document. In the browser it is the `vault` variable in `assets/js/data/workspace.js`; in the database it is `workspaces.data`.
 
 ```jsonc
 {

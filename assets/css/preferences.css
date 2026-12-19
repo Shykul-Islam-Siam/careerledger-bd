@@ -1,0 +1,26 @@
+/* Theme and language switches, plus small layout fixes that came with them. */
+.pref-switches{display:flex;gap:8px}
+.pref-btn{min-width:34px;height:34px;padding:0 9px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--text-2);font:700 12px var(--font-sans);display:inline-grid;place-items:center;cursor:pointer;transition:border-color .15s,color .15s}
+.pref-btn:hover{border-color:var(--line-strong);color:var(--accent-text)}
+.pref-btn:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pref-icon{font-size:16px;padding:0}
+.auth-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.feed-more{grid-column:1/-1;text-align:center;padding:14px 0}
+.sidebar{overflow-y:auto}
+.sidebar-scrim{display:none}
+html[data-theme="dark"] .auth-screen{background:radial-gradient(circle at 12% 20%,rgba(79,168,147,.12),transparent 34%),linear-gradient(135deg,var(--bg) 0%,var(--surface) 100%)}
+html[data-theme="dark"] img,html[data-theme="dark"] .cv-file-icon{filter:none}
+@media(max-width:850px){
+  .sidebar-scrim{display:block;position:fixed;inset:0;background:rgba(5,12,20,.45);z-index:25;opacity:0;pointer-events:none;transition:opacity .25s}
+  .sidebar.open+.sidebar-scrim{opacity:1;pointer-events:auto}
+  .pref-btn{min-width:30px;height:30px;padding:0 7px;font-size:11px}
+  .pref-icon{font-size:14px;padding:0}
+}
+@media(max-width:600px){
+  .auth-screen{padding:18px 5vw 18px}
+  .auth-brand small{display:none}
+  .quick-add-text{display:none}
+  .top-actions{gap:6px}
+  .mobile-brand strong{font-size:13px}
+}
+@media(max-width:340px){.mobile-brand strong{display:none}}
