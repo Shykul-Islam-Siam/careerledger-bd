@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-Vercel can host the site instead of GitHub Pages, or alongside it. There is nothing to build: Vercel serves the repository files as they are, exactly like Pages does. Once the repository is connected, **every merge or push to `main` goes live automatically**, and every other branch (such as `dev`) gets its own preview address.
+Vercel can host the site instead of GitHub Pages, or alongside it. There is nothing to build: Vercel serves the repository files as they are, exactly like Pages does. Once the repository is connected, **every merge or push to `main` (the live branch) goes live automatically**. Pushes to other branches, such as `dev`, are skipped, so nothing is deployed until it reaches `main`.
 
 ## One-time setup
 
@@ -13,20 +13,25 @@ Vercel can host the site instead of GitHub Pages, or alongside it. There is noth
    - **Environment Variables**: none. The Supabase URL and anon key are already in `assets/js/config.js`.
 4. Click **Deploy**. After about a minute you get an address such as `https://careerledger-bd.vercel.app`.
 5. In the Vercel project, open **Settings → Git** and check that **Production Branch** is `main`.
+6. On the same page, under **Ignored Build Step**, choose **Custom** and enter:
+   ```sh
+   [ "$VERCEL_GIT_COMMIT_REF" != "main" ]
+   ```
+   Click **Save**. Vercel runs this before every deploy: on `main` the test fails, so it builds; on any other branch it succeeds, so the deploy is skipped (it shows as **Canceled** on the Deployments page). If your live branch has another name, put that name in place of `main` here and in step 5.
 
 ## Tell Supabase about the new address
 
 Login confirmation and password-reset emails only redirect to addresses Supabase knows. In Supabase, open **Authentication → URL Configuration**:
 
 - **Site URL**: your main address, for example `https://careerledger-bd.vercel.app/`. Only change this if Vercel becomes the main site.
-- **Redirect URLs**: add `https://careerledger-bd.vercel.app/**`. To make sign-in links work on branch previews too, also add `https://careerledger-bd-*-<your-vercel-username>.vercel.app/**` (copy the pattern from a preview address on the **Deployments** page).
+- **Redirect URLs**: add `https://careerledger-bd.vercel.app/**`.
 
 ## How deploys work
 
 | You do | What happens |
 |---|---|
 | Merge `dev` into `main` and push | Production deploy; the live site updates within a minute or two |
-| Push to `dev` or any other branch | A preview deploy at its own address; production is untouched |
+| Push to `dev` or any other branch | Nothing: the Ignored Build Step skips it |
 | The daily feed workflow commits `data/jobs.json` to `main` | Vercel redeploys, so the live feed stays current |
 
 Each deploy shows on the project's **Deployments** page. To undo a bad release, open an earlier deployment and choose **Promote to Production** (instant rollback).
