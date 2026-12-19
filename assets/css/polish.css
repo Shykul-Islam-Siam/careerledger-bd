@@ -71,3 +71,5 @@ html[lang="bn"] .nav-section-label,html[lang="bn"] .workspace-label{letter-spaci
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;scroll-behavior:auto!important}
   .stat-card:hover,.job-card:hover,.exam-card:hover{transform:none}
 }
+/* Next-exam countdown (the banner is dark in both themes) */
+.exam-countdown{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-top:12px;padding:6px 12px;border-radius:30px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);color:#cfe3df;font-size:11px;font-weight:600}.exam-countdown:empty{display:none}.cd-part{white-space:nowrap}.cd-num{font:800 15px var(--font-display);color:#fff;font-variant-numeric:tabular-nums}#page-exams .exam-countdown{font-size:12px}#page-exams .cd-num{font-size:17px}

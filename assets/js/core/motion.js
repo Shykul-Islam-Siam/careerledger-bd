@@ -22,7 +22,7 @@ const BN_DIGITS = '০১২৩৪৫৬৭৮৯';
 const toLatin = (s) => s.replace(/[০-৯]/g, d => BN_DIGITS.indexOf(d));
 function countUp(root) {
   if (motionOff()) return;
-  $$('.stat-value,.reminder-big,.strip-item strong', root).forEach(el => {
+  $$('.stat-value,.reminder-big,.strip-item strong,.cd-num', root).forEach(el => {
     const text = el.textContent.trim();
     const match = /^([\d০-৯,]+)(%?)$/.exec(text);
     if (!match) return;

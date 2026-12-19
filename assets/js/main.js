@@ -191,6 +191,7 @@ async function init() {
   });
   window.setInterval(() => { if (vault) checkReminders().catch(console.error); }, 15 * 60 * 1000);
   window.setInterval(syncFromCloud, SYNC_INTERVAL_MS);
+  window.setInterval(updateCountdown, 30 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncFromCloud(); });
   window.addEventListener('online', () => { if (unsavedChanges) queueSave().catch(reportSaveError); else syncFromCloud(); });
   window.addEventListener('beforeunload', e => { if (unsavedChanges || saveTimer) { e.preventDefault(); e.returnValue = ''; } });
