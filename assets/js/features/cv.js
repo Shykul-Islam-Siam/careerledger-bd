@@ -24,7 +24,7 @@ async function uploadCVBlob(blob, name) {
 function renderCVs() {
   $('#cv-list').innerHTML = vault.cvs.length
     ? [...vault.cvs].sort((a,b) => (b.addedAt || '').localeCompare(a.addedAt || '')).map(cv => `<div class="cv-item"><div class="cv-file-icon">${cv.name.toLowerCase().endsWith('.pdf') ? 'PDF' : 'DOC'}</div><div class="cv-item-info"><strong>${escapeHTML(cv.label)}</strong><small>${escapeHTML(cv.name)} · ${escapeHTML(fmtDate((cv.addedAt || '').slice(0, 10)))}</small></div><div class="cv-item-actions"><button data-download-cv="${escapeHTML(cv.id)}">${escapeHTML(t('cv.download'))}</button><button data-delete-cv="${escapeHTML(cv.id)}" aria-label="${escapeHTML(t('cv.delete'))}" title="${escapeHTML(t('cv.delete'))}">×</button></div></div>`).join('')
-    : `<div class="soft-empty">${escapeHTML(t('cv.empty'))}</div>`;
+    : `<div class="soft-empty with-art">${emptyArt('document', 'small')}${escapeHTML(t('cv.empty'))}</div>`;
 }
 async function uploadCV(event) {
   event.preventDefault();

@@ -50,7 +50,7 @@ function renderCalendar() {
   const prefix = `${year}-${String(month + 1).padStart(2, '0')}-`;
   const inMonth = events.filter(e => e.date.startsWith(prefix));
   $('#cal-agenda').innerHTML = inMonth.length ? inMonth.map(e => `<button class="agenda-item cal-${e.kind}" data-cal-event="${e.kind}:${escapeHTML(e.id)}"><span class="agenda-date"><strong>${escapeHTML(fmtDate(e.date, {day:'numeric'}))}</strong><small>${escapeHTML(fmtDate(e.date, {weekday:'short'}))}</small></span><span class="agenda-main"><span class="agenda-kind">${escapeHTML(t(`calendar.kind.${e.kind}`))}${e.time ? ` · ${escapeHTML(e.time)}` : ''}</span><strong>${escapeHTML(e.title)}</strong>${e.sub ? `<small>${escapeHTML(e.sub)}</small>` : ''}</span><span class="agenda-when">${escapeHTML(e.kind === 'exam' ? (daysUntil(e.date) < 0 ? t('deadline.passed') : daysUntil(e.date) === 0 ? t('exams.cdToday') : tn('deadline.left', daysUntil(e.date))) : deadlineLabel(e.date))}</span></button>`).join('')
-    : `<div class="soft-empty">${escapeHTML(t('calendar.empty'))}</div>`;
+    : `<div class="soft-empty with-art">${emptyArt('calendar', 'small')}${escapeHTML(t('calendar.empty'))}</div>`;
 }
 function shiftMonth(delta) { calMonth = new Date(calMonth.getFullYear(), calMonth.getMonth() + delta, 1); renderCalendar(); popIn($('#cal-grid'), {from:`translateX(${delta * 14}px)`, duration:220}); }
 function calendarToday() { const d = new Date(); calMonth = new Date(d.getFullYear(), d.getMonth(), 1); renderCalendar(); }

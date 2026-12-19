@@ -187,7 +187,7 @@ async function init() {
   applyTranslations(); applyTheme();
   renderStatusFilter(); renderCategoryFilter(); renderGitHubResults();
   $('#page-title').textContent = t('page.overview');
-  bindEvents(); registerServiceWorker(); renderInstallButton();
+  renderStaticEmptyArt(); bindEvents(); registerServiceWorker(); renderInstallButton();
   try { sb = createSupabaseClient(); }
   catch (error) {
     console.error(error); setAuthMessage(null, 'error', {}, error.message);

@@ -109,3 +109,11 @@ html[lang="bn"] .nav-section-label,html[lang="bn"] .workspace-label{letter-spaci
 /* Logout confirmation */
 .logout-confirm{text-align:center;padding:6px 4px 2px}.logout-icon{width:48px;height:48px;margin:0 auto 12px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);font-size:1.375rem}.logout-confirm h2{margin:0 0 8px;font:700 1.125rem var(--font-display)}.logout-confirm p{margin:0 auto;max-width:34ch;color:var(--text-3);font-size:0.8125rem;line-height:1.55}
 .modal:has(.logout-confirm){max-width:420px}
+/* Empty-state illustrations (assets/js/core/empty-art.js) */
+.empty-art{width:132px;margin:0 auto 14px}.empty-art.small{width:86px;margin-bottom:8px}.empty-art svg{display:block;width:100%;height:auto;overflow:visible}.soft-empty.with-art{padding-top:16px}
+.ea-bg{fill:var(--accent-soft)}.ea-card{fill:var(--surface);stroke:var(--line);stroke-width:1.5}.ea-line{fill:var(--text-4)}.ea-line.soft{fill:var(--line)}.ea-accent{fill:var(--accent)}.ea-pin{fill:var(--accent-dark)}.ea-dot{fill:var(--line)}.ea-ring{fill:none;stroke:var(--warning-2);stroke-width:2.5}
+.ea-box{fill:var(--surface-2);stroke:var(--line);stroke-width:1.3}.ea-box.on{fill:var(--accent);stroke:var(--accent)}.ea-check{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.ea-seat{fill:var(--warning-soft);stroke:var(--warning-2);stroke-width:1.3}
+.ea-lens{fill:var(--surface);fill-opacity:.7;stroke:var(--accent);stroke-width:4}.ea-stroke{fill:none;stroke:var(--accent);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.ea-stroke.thin{stroke-width:1.6;stroke:var(--surface)}.ea-stroke.white{stroke:#fff;stroke-width:2.4}
+.ea-pencil{fill:var(--warning-2);stroke:var(--warning);stroke-width:1.2;stroke-linejoin:round}.ea-fold{fill:var(--surface-2);stroke:var(--line);stroke-width:1.5}.ea-badge{fill:var(--accent)}.ea-spark{fill:var(--warning-2)}.ea-spark.soft{fill:var(--purple-2);opacity:.7}
+.ea-float{animation:ea-float 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes ea-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.ea-float{animation:none}}

@@ -151,7 +151,7 @@
           <div class="page-heading"><div><div class="eyebrow" data-i18n="apps.eyebrow">YOUR APPLICATION PIPELINE</div><h1 data-i18n="page.applications">My applications</h1><p data-i18n="apps.sub">Track circulars you’re considering, mark them Pending or Applied, and follow each outcome.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-application">＋ <span data-i18n="apps.add">Add application</span></button></div></div>
           <div class="stats-strip" id="application-summary"></div>
           <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="application-search" type="search" data-i18n-attr="placeholder:jobs.searchOrg" placeholder="Search organisation or post…"></div><select id="application-filter" data-i18n-attr="aria-label:jobs.filterLabel" aria-label="Filter"><option value="all" data-i18n="apps.filterAll">All statuses</option></select></div>
-          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th data-i18n="apps.colPost">Organisation / post</th><th data-i18n="apps.colSector">Sector</th><th data-i18n="apps.colStatus">Status</th><th data-i18n="apps.colDeadline">Deadline</th><th></th></tr></thead><tbody id="applications-table"></tbody></table></div><div id="applications-empty" class="empty-state hidden"><div class="empty-icon">▤</div><h3 data-i18n="apps.emptyTitle">No applications yet</h3><p data-i18n="apps.emptyText">Save a circular or add an application manually to start tracking.</p><button class="btn btn-primary" id="empty-add-application" data-i18n="apps.emptyBtn">Add your first application</button></div></div>
+          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th data-i18n="apps.colPost">Organisation / post</th><th data-i18n="apps.colSector">Sector</th><th data-i18n="apps.colStatus">Status</th><th data-i18n="apps.colDeadline">Deadline</th><th></th></tr></thead><tbody id="applications-table"></tbody></table></div><div id="applications-empty" class="empty-state hidden"><div data-empty-art="clipboard"></div><h3 data-i18n="apps.emptyTitle">No applications yet</h3><p data-i18n="apps.emptyText">Save a circular or add an application manually to start tracking.</p><button class="btn btn-primary" id="empty-add-application" data-i18n="apps.emptyBtn">Add your first application</button></div></div>
         </section>
 
         <section class="page" id="page-exams">
@@ -215,6 +215,7 @@
   <script src="assets/js/core/theme.js" defer></script>
   <script src="assets/js/core/motion.js" defer></script>
   <script src="assets/js/core/pwa.js" defer></script>
+  <script src="assets/js/core/empty-art.js" defer></script>
   <script src="assets/js/data/workspace.js" defer></script>
   <script src="assets/js/data/auth.js" defer></script>
   <script src="assets/js/data/legacy-import.js" defer></script>

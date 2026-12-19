@@ -1,0 +1,18 @@
+'use strict';
+// Small inline SVG illustrations for empty states. Colours come from CSS classes
+// (.ea-*) in polish.css, so they follow the light and dark themes. Decorative only.
+
+const EMPTY_ART = {
+  search: `<rect class="ea-card" x="24" y="22" width="54" height="62" rx="7"/><rect class="ea-line" x="33" y="34" width="30" height="5" rx="2.5"/><rect class="ea-line soft" x="33" y="45" width="36" height="4" rx="2"/><rect class="ea-line soft" x="33" y="54" width="24" height="4" rx="2"/><g class="ea-float"><circle class="ea-lens" cx="78" cy="58" r="15"/><path class="ea-stroke" d="M89 69l11 11"/></g><circle class="ea-spark" cx="100" cy="28" r="3"/><circle class="ea-spark soft" cx="18" cy="70" r="2.5"/>`,
+  clipboard: `<rect class="ea-card" x="32" y="20" width="56" height="68" rx="8"/><rect class="ea-accent" x="48" y="14" width="24" height="12" rx="4"/><rect class="ea-box on" x="41" y="38" width="9" height="9" rx="2.5"/><path class="ea-check" d="M43 42.5l2 2 3.5-4"/><rect class="ea-line" x="55" y="40" width="24" height="5" rx="2.5"/><rect class="ea-box" x="41" y="53" width="9" height="9" rx="2.5"/><rect class="ea-line soft" x="55" y="55" width="20" height="5" rx="2.5"/><rect class="ea-box" x="41" y="68" width="9" height="9" rx="2.5"/><rect class="ea-line soft" x="55" y="70" width="16" height="5" rx="2.5"/><circle class="ea-spark ea-float" cx="100" cy="30" r="3.5"/><circle class="ea-spark soft" cx="20" cy="40" r="2.5"/>`,
+  exam: `<rect class="ea-card" x="22" y="28" width="66" height="50" rx="7"/><rect class="ea-accent" x="22" y="28" width="66" height="13" rx="7"/><rect class="ea-accent" x="22" y="34" width="66" height="7"/><rect class="ea-line" x="31" y="50" width="22" height="5" rx="2.5"/><rect class="ea-line soft" x="31" y="61" width="30" height="4" rx="2"/><rect class="ea-seat" x="66" y="49" width="14" height="17" rx="3"/><g class="ea-float"><path class="ea-pencil" d="M86 24l9 9-24 24-11 2 2-11z"/><path class="ea-stroke thin" d="M82 28l9 9"/></g><circle class="ea-spark soft" cx="16" cy="76" r="2.5"/>`,
+  calendar: `<rect class="ea-card" x="26" y="22" width="68" height="62" rx="8"/><rect class="ea-accent" x="26" y="22" width="68" height="15" rx="8"/><rect class="ea-accent" x="26" y="30" width="68" height="7"/><rect class="ea-pin" x="40" y="16" width="5" height="12" rx="2.5"/><rect class="ea-pin" x="75" y="16" width="5" height="12" rx="2.5"/>${[0, 1, 2, 3].map(c => [0, 1, 2].map(r => `<circle class="ea-dot" cx="${39 + c * 14}" cy="${48 + r * 11}" r="2.6"/>`).join('')).join('')}<circle class="ea-ring ea-float" cx="67" cy="59" r="6"/><circle class="ea-spark" cx="104" cy="34" r="3"/>`,
+  document: `<path class="ea-card" d="M34 18h34l16 16v50a6 6 0 0 1-6 6H34a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z"/><path class="ea-fold" d="M68 18v12a4 4 0 0 0 4 4h12"/><rect class="ea-line" x="38" y="44" width="28" height="5" rx="2.5"/><rect class="ea-line soft" x="38" y="55" width="34" height="4" rx="2"/><rect class="ea-line soft" x="38" y="64" width="22" height="4" rx="2"/><g class="ea-float"><circle class="ea-badge" cx="84" cy="78" r="12"/><path class="ea-stroke white" d="M84 84V72m-5 5l5-5 5 5"/></g><circle class="ea-spark soft" cx="18" cy="36" r="2.5"/>`,
+};
+
+function emptyArt(name, size = '') {
+  const art = EMPTY_ART[name] || EMPTY_ART.search;
+  return `<div class="empty-art ${size}" aria-hidden="true"><svg viewBox="0 0 120 100" focusable="false"><ellipse class="ea-bg" cx="60" cy="54" rx="50" ry="42"/>${art}</svg></div>`;
+}
+// Static empty states in index.html carry data-empty-art="<name>".
+function renderStaticEmptyArt() { $$('[data-empty-art]').forEach(el => { el.outerHTML = emptyArt(el.dataset.emptyArt, el.dataset.size || ''); }); }

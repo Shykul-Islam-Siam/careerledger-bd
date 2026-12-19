@@ -149,7 +149,7 @@ function renderJobFeed(kind) {
   const more = remaining > 0 ? `<div class="feed-more"><button class="btn btn-outline" data-show-more="${kind}">${escapeHTML(t('jobs.showMore', {n:num(Math.min(remaining, FEED_PAGE_SIZE))}))} <span class="muted">${escapeHTML(t('jobs.left', {n:num(remaining)}))}</span></button></div>` : '';
   container.innerHTML = jobs.length
     ? (isGov ? shown.map(governmentJobRow).join('') : shown.map(jobCard).join('')) + more
-    : `<div class="panel empty-state" style="grid-column:1/-1"><div class="empty-icon">⌕</div><h3>${escapeHTML(t('jobs.noneTitle'))}</h3><p>${escapeHTML(t('jobs.noneText'))}</p></div>`;
+    : `<div class="panel empty-state" style="grid-column:1/-1">${emptyArt('search')}<h3>${escapeHTML(t('jobs.noneTitle'))}</h3><p>${escapeHTML(t('jobs.noneText'))}</p></div>`;
 }
 function renderCategoryFilter() {
   const select = $('#private-category'); const value = select.value || 'all';
