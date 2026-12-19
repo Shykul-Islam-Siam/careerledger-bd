@@ -82,6 +82,10 @@ Styles are in `assets/css/`. `tokens.css` defines every colour as a CSS variable
 
 Visible text comes from the dictionaries. In `index.html`, `data-i18n="key"` sets an element's text, `data-i18n-html` sets markup (dictionary text only), and `data-i18n-attr="placeholder:key"` sets attributes. In JavaScript, `t('key', {name})` fills `{name}` placeholders, `tn()` picks the singular or plural form, and `tv('status', value)` gives the label for a stored value. Stored data (statuses, sectors, categories, the CV bullet text) stays in English, so the data and the email function don't depend on the language. Dates and numbers use `en-GB` or `bn-BD`. Switching language re-renders the pages (`onLanguageChange` in `main.js`). The choice is saved in `localStorage` as `careerledger-lang`. To add a key, add it to `en.js` and `bn.js`.
 
+### Text size
+
+Every font size in `assets/css/` is in `rem`. The root size in `base.css` is `clamp(100%, 80% + .25vw, 120%)`: the browser default (16px) on phones, tablets and laptops up to 1280px wide, then growing with the window to 120% (19.2px) at 2560px. It also follows the browser's own text-size setting. Spacing and widths stay in `px`, so only text grows.
+
 ### Themes
 
 `<html data-theme="light|dark">` selects the colours in `tokens.css`. The preference (`system`, `light` or `dark`) is saved in `localStorage` as `careerledger-theme`; `system` follows the device. Use the variables (`--surface`, `--text`, `--accent` and so on) for any new colour, never a fixed hex value, except in the sidebar and exam banner, which are dark in both themes.

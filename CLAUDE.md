@@ -105,6 +105,6 @@ Standard library only (Python 3.10+ syntax). For each source category in `CATEGO
 
 ## Style
 
-- Match the existing compact style: dense one-line handlers in the JS, and minified-style CSS (one rule per line) using the variables from `tokens.css`. The old names (`--teal`, `--ink` and so on) remain as aliases.
+- Match the existing compact style: dense one-line handlers in the JS, and minified-style CSS (one rule per line) using the variables from `tokens.css`. The old names (`--teal`, `--ink` and so on) remain as aliases. Give font sizes in `rem` (16px = 1rem), never `px`: `html` in `base.css` sets the root size to 100% up to 1280px wide, growing to 120% at 2560px, so text scales with the screen.
 - English text uses British spelling ("organisation", "centre"). Bengali text goes in `bn.js`; keep both dictionaries complete.
 - Commit messages follow conventional prefixes (`feat:`, `chore:` and so on).

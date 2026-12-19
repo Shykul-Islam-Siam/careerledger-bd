@@ -86,4 +86,4 @@
 /* Bengali script: negative letter-spacing breaks joined letters, and very
    small text is hard to read. */
 html[lang="bn"] h1,html[lang="bn"] h2,html[lang="bn"] h3,html[lang="bn"] strong,html[lang="bn"] .stat-value,html[lang="bn"] .eyebrow{letter-spacing:0}
-html[lang="bn"] .eyebrow{font-size:11px}
+html[lang="bn"] .eyebrow{font-size:0.6875rem}
