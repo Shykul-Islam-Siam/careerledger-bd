@@ -106,3 +106,6 @@ html[lang="bn"] .nav-section-label,html[lang="bn"] .workspace-label{letter-spaci
 /* Fee panel on analytics */
 .fee-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.fee-totals>div{background:var(--surface-2);border-radius:11px;padding:14px 16px}.fee-totals span{display:block;color:var(--text-3);font-size:0.6875rem;font-weight:600}.fee-totals .fee-amount{display:block;font:800 1.5rem var(--font-display);margin:4px 0 2px}.fee-totals small{color:var(--text-4);font-size:0.6875rem}.fee-totals .due .fee-amount{color:var(--danger)}.fee-methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px 20px;margin-top:16px}.fee-methods .sector-row strong{margin-left:auto}
 @media(max-width:600px){.check-grid,.fee-grid,.fee-totals{grid-template-columns:1fr}.modal-form .fee-paid{margin-bottom:12px}}
+/* Logout confirmation */
+.logout-confirm{text-align:center;padding:6px 4px 2px}.logout-icon{width:48px;height:48px;margin:0 auto 12px;border-radius:14px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent-text);font-size:1.375rem}.logout-confirm h2{margin:0 0 8px;font:700 1.125rem var(--font-display)}.logout-confirm p{margin:0 auto;max-width:34ch;color:var(--text-3);font-size:0.8125rem;line-height:1.55}
+.modal:has(.logout-confirm){max-width:420px}

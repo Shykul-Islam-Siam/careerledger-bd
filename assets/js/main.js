@@ -117,7 +117,7 @@ function bindEvents() {
   $$('[data-page-link]').forEach(button => button.addEventListener('click', () => navigateTo(button.dataset.pageLink)));
   $('#menu-toggle').addEventListener('click', () => setSidebarOpen(!$('#sidebar').classList.contains('open')));
   $('#sidebar-scrim').addEventListener('click', () => setSidebarOpen(false));
-  $('#logout-btn').addEventListener('click', logout);
+  $('#logout-btn').addEventListener('click', confirmLogout);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#modal-root').innerHTML) closeModal(); else setSidebarOpen(false); } });
 
   // Jobs and applications
