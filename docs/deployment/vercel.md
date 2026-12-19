@@ -1,6 +1,6 @@
 # Deploying to Vercel
 
-Vercel can host the site instead of GitHub Pages, or alongside it. There is nothing to build: Vercel serves the repository files as they are, exactly like Pages does. Once the repository is connected, **every merge or push to `main` (the live branch) goes live automatically**. Pushes to other branches, such as `dev`, are skipped, so nothing is deployed until it reaches `main`.
+Vercel can host the site instead of GitHub Pages, or alongside it. There is nothing to build: Vercel serves the repository files as they are, exactly like Pages does. Once the repository is connected, **every merge or push to `live` goes live automatically**. Pushes to other branches, such as `dev`, are skipped, so nothing is deployed until it reaches `live`.
 
 ## One-time setup
 
@@ -12,12 +12,12 @@ Vercel can host the site instead of GitHub Pages, or alongside it. There is noth
    - **Build and Output Settings**: leave **Build Command** empty and set **Output Directory** to `.` (turn on the override switch next to it if it shows a default). No install command is needed.
    - **Environment Variables**: none. The Supabase URL and anon key are already in `assets/js/config.js`.
 4. Click **Deploy**. After about a minute you get an address such as `https://careerledger-bd.vercel.app`.
-5. In the Vercel project, open **Settings → Git** and check that **Production Branch** is `main`.
+5. In the Vercel project, open **Settings → Git** and set **Production Branch** to `live`.
 6. On the same page, under **Ignored Build Step**, choose **Custom** and enter:
    ```sh
-   [ "$VERCEL_GIT_COMMIT_REF" != "main" ]
+   [ "$VERCEL_GIT_COMMIT_REF" != "live" ]
    ```
-   Click **Save**. Vercel runs this before every deploy: on `main` the test fails, so it builds; on any other branch it succeeds, so the deploy is skipped (it shows as **Canceled** on the Deployments page). If your live branch has another name, put that name in place of `main` here and in step 5.
+   Click **Save**. Vercel runs this before every deploy: on `live` the test fails, so it builds; on any other branch it succeeds, so the deploy is skipped (it shows as **Canceled** on the Deployments page). If your live branch has another name, put that name in place of `live` here and in step 5.
 
 ## Tell Supabase about the new address
 
@@ -30,9 +30,9 @@ Login confirmation and password-reset emails only redirect to addresses Supabase
 
 | You do | What happens |
 |---|---|
-| Merge `dev` into `main` and push | Production deploy; the live site updates within a minute or two |
+| Merge `dev` into `live` and push | Production deploy; the live site updates within a minute or two |
 | Push to `dev` or any other branch | Nothing: the Ignored Build Step skips it |
-| The daily feed workflow commits `data/jobs.json` to `main` | Vercel redeploys, so the live feed stays current |
+| The daily feed workflow commits `data/jobs.json` | It commits to `main`, so Vercel does **not** redeploy: point `refresh-circulars.yml` at `live` (its `ref` and push target) to keep the live feed current |
 
 Each deploy shows on the project's **Deployments** page. To undo a bad release, open an earlier deployment and choose **Promote to Production** (instant rollback).
 
