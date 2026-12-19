@@ -40,7 +40,7 @@ Under **Project Settings → API** (or the **Connect** button), copy:
 - the **Project URL** into `supabaseUrl`, and
 - the **anon** or **publishable** key into `supabaseKey`
 
-in [assets/config.js](../../assets/config.js). Commit and push; the site redeploys automatically.
+in [assets/js/config.js](../../assets/js/config.js). Commit and push; the site redeploys automatically.
 
 > **Never** put the `service_role` / secret key in `config.js` or anywhere else in the repository. It bypasses every access rule.
 

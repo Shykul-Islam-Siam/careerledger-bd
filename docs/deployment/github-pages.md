@@ -40,11 +40,11 @@ The empty `.nojekyll` file at the root tells GitHub not to run Jekyll on the fil
 The **entire repository** is uploaded as the site (`path: .`). That means:
 
 - Everything committed can be downloaded by anyone, including this `docs/` folder and the `supabase/` SQL.
-- Never commit secrets, CVs, backups or personal records. The anon/publishable key in `assets/config.js` is the only key that belongs in the repository.
+- Never commit secrets, CVs, backups or personal records. The anon/publishable key in `assets/js/config.js` is the only key that belongs in the repository.
 
 ## Checking a deployment
 
 1. Open the site and do a hard refresh (Ctrl+F5).
 2. The header should show "Feed updated <date>".
 3. Log in and check that your data loads.
-4. If you changed `app.js`, open the browser console (F12) and look for errors.
+4. If you changed anything under `assets/js/`, open the browser console (F12) and look for errors.

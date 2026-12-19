@@ -11,7 +11,7 @@ Each item has a rough size: **S** takes an hour or two, **M** a day or so, **L**
 | **Tests for the feed parser.** Add a `tests/` folder with sample English and Bengali post text and expected deadlines. Run it in the refresh workflow before writing `jobs.json`. | Deadline parsing is the part most likely to break silently when the source site changes its wording. | M |
 | **Tests for `reminders.ts`.** Run with `deno test`. | The file is already pure functions, so it's easy to test, and a bug here sends wrong emails. | S |
 | **Feed health alert.** Fail the workflow, or open an issue, if the job count drops sharply from the previous run. | Today a partial failure just produces a smaller feed. | S |
-| **One list of statuses.** Define the application and exam statuses once in `app.js` instead of in four places, and note the matching lists in `reminders.ts`. | A status added in one place but not another causes wrong reminders and analytics. | S |
+| **One list of statuses.** The app now defines them once (`APPLICATION_STATUSES` in `features/applications.js`, `EXAM_STATUSES` in `features/exams.js`), but `renderAnalytics` and `statusPill` still keep their own lists, and note the matching lists in `reminders.ts`. | A status added in one place but not another causes wrong reminders and analytics. | S |
 | **Same rules for both reminder systems.** Decide whether browser reminders should also cover private jobs, and skip closed applications, as email does. | The two systems behave differently today (see [Reminders](../architecture/reminders.md)). | S |
 
 ## Priority 2: user experience
@@ -43,5 +43,6 @@ Each item has a rough size: **S** takes an hour or two, **M** a day or so, **L**
 | Rewrite `data/jobs.json` once in the one-job-per-line format by running the refresh. The committed file still uses the older pretty-printed layout. | S |
 | Merge `PUBLISH-WINDOWS.md` into [deployment/github-pages.md](../deployment/github-pages.md). It refers to a specific GitHub account and a zip file, which no longer match how the project is shared. | S |
 | Add a `LICENSE` file. | S |
-| Split `assets/app.js` (about 900 lines) into native ES modules by area: auth, sync, feed, pages, CVs, reminders, backup. No build step needed. | M |
+| Move the split scripts in `assets/js/` to native ES modules (`type="module"`) so names stop sharing one global scope. | M |
+| Delete the old, unused `assets/app.js` and `assets/styles.css` if they are still in the repository. | S |
 | Add a lint check (for example ESLint and Ruff) to a GitHub Action. | S |

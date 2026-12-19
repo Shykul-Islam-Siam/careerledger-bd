@@ -2,6 +2,8 @@
 
 A GitHub Pages website for tracking Bangladesh government and private job circulars, personal applications, exam seat plans, CV versions, and career statistics.
 
+The interface is available in **English and Bengali (বাংলা)**, with **light, dark or automatic** themes. Both choices are made from the top bar or **Settings → Appearance & language** and are remembered on each device.
+
 Full documentation (running locally, architecture, deployment, project and future plans) is in [`docs/`](docs/README.md).
 
 ## How accounts and sync work
@@ -24,7 +26,7 @@ The website is static (GitHub Pages). Accounts and personal data are handled by 
    - **Site URL**: your GitHub Pages address, for example `https://<user>.github.io/careerledger-bd/`.
    - **Redirect URLs**: add the same address and `http://localhost:8000/` for local testing.
    These are where confirmation and password-reset links send people.
-4. Open **Project Settings → API** (or the **Connect** button) and copy the **Project URL** and the **anon / publishable key** into [`assets/config.js`](assets/config.js). This key is designed to be public. Never put the `service_role` / secret key in the website.
+4. Open **Project Settings → API** (or the **Connect** button) and copy the **Project URL** and the **anon / publishable key** into [`assets/js/config.js`](assets/js/config.js). This key is designed to be public. Never put the `service_role` / secret key in the website.
 5. Commit and push. The site redeploys automatically.
 
 Supabase's built-in email sender is rate-limited to a few emails per hour, which is fine for personal use. For many users, set up custom SMTP under **Authentication → Emails**.
@@ -111,6 +113,6 @@ The website is an aggregator, not the employer. Verify the final deadline, eligi
 ## Privacy reminders
 
 - The repository is intended to contain only public website code and public circular data.
-- Never add CVs, passwords, private application records, an exported backup, or the Supabase `service_role` key to the Git repository. The anon/publishable key in `assets/config.js` is safe to commit.
+- Never add CVs, passwords, private application records, an exported backup, or the Supabase `service_role` key to the Git repository. The anon/publishable key in `assets/js/config.js` is safe to commit.
 - Your data lives in your Supabase project. Export a backup now and then and store it somewhere private.
 - This app does not contain analytics. The only services it talks to are your Supabase project, the GitHub API (for the optional repository review) and the jsDelivr CDN that serves the Supabase library.

@@ -11,7 +11,7 @@ CareerLedger BD has no build step and no dependencies to install. You serve the 
 
 ## 1. Configure Supabase
 
-Open [assets/config.js](../../assets/config.js) and put in your project's URL and anon (publishable) key:
+Open [assets/js/config.js](../../assets/js/config.js) and put in your project's URL and anon (publishable) key:
 
 ```js
 window.CAREERLEDGER_CONFIG = {
@@ -61,8 +61,9 @@ $env:CAREERLEDGER_FEED_OUTPUT = "$env:TEMP\jobs.json"; py scripts/update_feeds.p
 | To change… | Edit |
 |---|---|
 | Page layout and markup | [index.html](../../index.html) |
-| Behaviour, rendering, saving | [assets/app.js](../../assets/app.js) |
-| Look and feel | [assets/styles.css](../../assets/styles.css) |
+| Behaviour, rendering, saving | [assets/js/](../../assets/js/) (see [Frontend structure](../architecture/overview.md#frontend-structure)) |
+| Text and translations | [assets/js/i18n/en.js](../../assets/js/i18n/en.js), [bn.js](../../assets/js/i18n/bn.js) |
+| Look and feel, theme colours | [assets/css/](../../assets/css/), colours in [tokens.css](../../assets/css/tokens.css) |
 | Feed fetching and parsing | [scripts/update_feeds.py](../../scripts/update_feeds.py) |
 | Database tables and access rules | [supabase/setup.sql](../../supabase/setup.sql) |
 | Email reminder content and rules | [supabase/functions/send-reminders/reminders.ts](../../supabase/functions/send-reminders/reminders.ts) |
@@ -75,7 +76,7 @@ There are no automated tests or linters yet, so check your change by clicking th
 
 | Symptom | Cause |
 |---|---|
-| "Supabase is not configured yet" | `assets/config.js` still has the placeholder values. |
+| "Supabase is not configured yet" | `assets/js/config.js` still has the placeholder values. |
 | "The Supabase library did not load" | No internet connection, or jsDelivr is blocked. The library loads from a CDN. |
 | "Feed unavailable" | The page was opened through `file://`, or `data/jobs.json` is missing. |
 | A confirmation link opens the live site, not localhost | `http://localhost:8000/` is missing from Supabase's redirect URLs. |
