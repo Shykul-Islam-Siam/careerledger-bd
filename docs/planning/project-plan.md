@@ -40,14 +40,15 @@ The aim is to make it free to run and simple to maintain, with no paid servers, 
 | Area | Feature |
 |---|---|
 | Feed | Separate Government and Private pages; search, sort, filter by category; save (star); 30 per page with "Show more"; refreshed daily |
-| Applications | Post, organisation, sector, applied date, deadline, status (9 stages), link, notes; search and filter; CSV export |
-| Exams | Date, time, centre, room, seat, roll, admit-card link, status; next exam highlighted on top |
+| Applications | Post, organisation, sector, applied date, deadline, status (9 stages), link, notes; search and filter; one-tap move to the next status; CSV export with English or Bengali headings |
+| Exams | Date, time, centre, room, seat, roll, admit-card link, status; next exam highlighted on top with a countdown |
 | CVs | Upload PDF, DOC or DOCX up to 6 MB, in labelled versions, stored privately |
 | GitHub | Reviews recent public repositories and drafts CV bullet points from them |
 | Statistics | Totals, outcomes by status, government vs private, success rate, recent history |
 | Reminders | Browser notifications while the site is open; daily email (optional) |
 | Account | Register, confirm email, log in, reset password, edit name, delete account |
 | Backup | JSON export and import; import from the v1 browser-only version |
+| App | Installs on phones and computers; opens offline with the last synced data; English and Bengali; light and dark themes |
 
 ## Operating costs
 
@@ -62,7 +63,7 @@ The aim is to make it free to run and simple to maintain, with no paid servers, 
 - No automated tests.
 - Feed deadlines come from free text and can be wrong.
 - Two devices editing different records still conflict, because the whole workspace is saved as one document.
-- Browser reminders only fire while a tab is open.
+- Browser reminders only fire while a tab is open (the installed app has no push notifications yet).
 - The GitHub review uses the public API without a login and hits rate limits easily.
 
 [Future plan](future-plan.md) has ideas for addressing these.

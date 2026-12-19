@@ -48,6 +48,15 @@ Saves are paused while the dialog is open.
 
 The whole vault is one JSON document, so conflicts are all-or-nothing. Edits to different records on two devices still count as a conflict. See the [future plan](../planning/future-plan.md) for per-record merging.
 
+## Offline copy
+
+Each load and save also writes the workspace to `localStorage` as `careerledger-offline` (`{userId, version, pending, data}`). `pending` is `true` from the moment a save starts until it succeeds. At start-up:
+
+- If the account can't be reached, the app opens this copy (only if it belongs to the same user) and shows "Offline — showing this device's copy". When the browser comes back online, pending changes are saved, or newer cloud changes are pulled in.
+- If the account loads but the copy is still `pending` (the tab was closed before a save got through), the copy is opened instead and saved straight away. The save carries the copy's old `version`, so if another device saved in the meantime the usual conflict dialog appears.
+
+Signing out (and deleting the account) removes the copy.
+
 ## First login
 
 `startSession()` loads the user's row. If there is none, it inserts a fresh default vault. If two devices do this at the same moment, the second insert fails with a unique-key violation (`23505`), and that device then loads the row the first one created.

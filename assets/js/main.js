@@ -96,6 +96,7 @@ function bindEvents() {
     else if (e.target.closest('[data-lang-toggle]')) setLanguage(currentLang === 'bn' ? 'en' : 'bn');
   });
   $('#theme-select').addEventListener('change', e => setTheme(e.target.value));
+  $('#install-app').addEventListener('click', () => installApp().catch(console.error));
   $('#language-select').addEventListener('change', e => setLanguage(e.target.value));
   document.addEventListener('languagechange', onLanguageChange);
 
@@ -146,7 +147,7 @@ function bindEvents() {
   $('#email-reminder-toggle').addEventListener('change', e => setReminderSetting('emailReminders', e.target.checked));
   $('#export-backup').addEventListener('click', exportBackup);
   $('#import-backup').addEventListener('change', e => importBackup(e.target));
-  $('#export-stats').addEventListener('click', exportStats);
+  $('#export-stats').addEventListener('click', exportModal);
   $('#profile-form').addEventListener('submit', saveProfile);
   $('#delete-account').addEventListener('click', deleteAccount);
   $('#modal-root').addEventListener('click', e => { if (e.target.closest('[data-close-modal]')) closeModal(); });
@@ -157,6 +158,7 @@ function bindEvents() {
     const save = e.target.closest('[data-save-job]'); if (save) { const jobId = save.dataset.saveJob; toggleSaved(jobId); $$(`[data-save-job="${CSS.escape(jobId)}"]`).forEach(pulse); return; }
     const apply = e.target.closest('[data-apply-job]'); if (apply) { handleJobAction(apply); return; }
     const view = e.target.closest('[data-view-app]'); if (view) { const app = vault.applications.find(a => a.jobId === view.dataset.viewApp); if (app) applicationModal(null, app); return; }
+    const advanceApp = e.target.closest('[data-advance-app]'); if (advanceApp) { advanceApplication(advanceApp.dataset.advanceApp); return; }
     const editApp = e.target.closest('[data-edit-app]'); if (editApp) { const app = vault.applications.find(a => a.id === editApp.dataset.editApp); if (app) applicationModal(null, app); return; }
     const editExam = e.target.closest('[data-edit-exam]'); if (editExam) { const exam = vault.exams.find(x => x.id === editExam.dataset.editExam); if (exam) examModal(exam); return; }
     const more = e.target.closest('[data-show-more]'); if (more) { feedLimit[more.dataset.showMore] += FEED_PAGE_SIZE; renderJobFeed(more.dataset.showMore); return; }
@@ -176,7 +178,7 @@ async function init() {
   applyTranslations(); applyTheme();
   renderStatusFilter(); renderCategoryFilter(); renderGitHubResults();
   $('#page-title').textContent = t('page.overview');
-  bindEvents();
+  bindEvents(); registerServiceWorker(); renderInstallButton();
   try { sb = createSupabaseClient(); }
   catch (error) {
     console.error(error); setAuthMessage(null, 'error', {}, error.message);
@@ -190,6 +192,7 @@ async function init() {
   });
   window.setInterval(() => { if (vault) checkReminders().catch(console.error); }, 15 * 60 * 1000);
   window.setInterval(syncFromCloud, SYNC_INTERVAL_MS);
+  window.setInterval(updateCountdown, 30 * 1000);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') syncFromCloud(); });
   window.addEventListener('online', () => { if (unsavedChanges) queueSave().catch(reportSaveError); else syncFromCloud(); });
   window.addEventListener('beforeunload', e => { if (unsavedChanges || saveTimer) { e.preventDefault(); e.returnValue = ''; } });

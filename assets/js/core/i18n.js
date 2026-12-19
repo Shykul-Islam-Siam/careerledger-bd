@@ -24,8 +24,9 @@ let currentLang = detectLanguage();
 
 const locale = () => LANGUAGES[currentLang].locale;
 
-function t(key, params = {}) {
-  const dict = (window.I18N || {})[currentLang] || {};
+// `lang` is for output in a language other than the screen's (the CSV export).
+function t(key, params = {}, lang = currentLang) {
+  const dict = (window.I18N || {})[lang] || {};
   const fallback = (window.I18N || {}).en || {};
   const text = dict[key] ?? fallback[key] ?? key;
   return String(text).replace(/\{(\w+)\}/g, (match, name) => (name in params ? params[name] : match));
@@ -35,9 +36,9 @@ function tn(key, n, params = {}) {
   return t(`${key}.${n === 1 ? 'one' : 'other'}`, {...params, n: num(n)});
 }
 // Translate a stored English value (e.g. a status) through a key prefix, keeping it if unknown.
-function tv(prefix, value) {
+function tv(prefix, value, lang = currentLang) {
   const key = `${prefix}.${value}`;
-  const dict = (window.I18N || {})[currentLang] || {};
+  const dict = (window.I18N || {})[lang] || {};
   const fallback = (window.I18N || {}).en || {};
   return dict[key] ?? fallback[key] ?? String(value ?? '');
 }

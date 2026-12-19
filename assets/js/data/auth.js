@@ -138,19 +138,37 @@ async function startSession(user) {
       if (error && error.code !== '23505') throw error; // 23505: another device created it first
       row = data || await fetchWorkspace();
     }
+    const copy = readOffline(user.id);
+    if (copy?.pending) {
+      // Changes made here last time that never reached the account: send them now.
+      // If another device saved since, the save finds a newer version and the user chooses.
+      vault = normalizeVault(copy.data, user); workspaceVersion = copy.version;
+      clearAuthMessage(); launchApp();
+      unsavedChanges = true; queueSave().catch(reportSaveError);
+      return;
+    }
     vault = normalizeVault(row.data, user);
     workspaceVersion = row.version;
+    rememberOffline(false);
     clearAuthMessage();
     launchApp();
   } catch (error) {
     console.error(error);
+    const copy = readOffline(user.id);
+    if (copy) {
+      // Offline (or the account is unreachable): open the copy kept on this device.
+      vault = normalizeVault(copy.data, user); workspaceVersion = copy.version; unsavedChanges = !!copy.pending;
+      clearAuthMessage(); launchApp();
+      setSyncStatus('sync.offlineCopy'); showAppAlert(t('sync.offlineOpened'), 'info');
+      return;
+    }
     currentUser = null; vault = null;
     showAuthScreen();
     setAuthMessage('auth.loadFailed', 'error', {error: error.message || String(error)});
   }
 }
 function endSession() {
-  clearTimeout(saveTimer); saveTimer = null;
+  clearTimeout(saveTimer); saveTimer = null; forgetOffline();
   currentUser = null; vault = null; workspaceVersion = null; unsavedChanges = false;
   closeModal(); closeConflict();
   showAuthScreen();

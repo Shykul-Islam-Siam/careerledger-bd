@@ -42,6 +42,21 @@ function normalizeVault(data, user) {
   return result;
 }
 
+// A copy of the workspace on this device, so the installed app opens offline.
+// `pending` marks changes not yet saved to the account; they are sent on the next
+// start (through the normal version check). Cleared when the user signs out.
+const OFFLINE_KEY = 'careerledger-offline';
+function rememberOffline(pending = unsavedChanges) {
+  if (!currentUser || !vault) return;
+  try { localStorage.setItem(OFFLINE_KEY, JSON.stringify({userId:currentUser.id, version:workspaceVersion, pending, data:vault})); }
+  catch (error) { console.warn('Offline copy not kept:', error); }
+}
+function readOffline(userId) {
+  try { const copy = JSON.parse(localStorage.getItem(OFFLINE_KEY) || 'null'); return copy?.userId === userId && copy.data ? copy : null; }
+  catch { return null; }
+}
+function forgetOffline() { try { localStorage.removeItem(OFFLINE_KEY); } catch {} }
+
 async function fetchWorkspace(columns = 'data,version') {
   const {data, error} = await sb.from('workspaces').select(columns).eq('user_id', currentUser.id).maybeSingle();
   if (error) throw error;
@@ -57,13 +72,13 @@ function setSyncStatus(key, params = {}) {
 async function persistVault() {
   if (!currentUser || !vault) return;
   if (conflictOpen) { unsavedChanges = true; return; }
-  unsavedChanges = true;
+  unsavedChanges = true; rememberOffline(true);
   setSyncStatus('sync.saving');
   const {data, error} = await sb.from('workspaces').update({data:vault}).eq('user_id', currentUser.id).eq('version', workspaceVersion).select('version');
   if (error) { setSyncStatus('sync.notSaved'); throw error; }
   if (!data.length) { await handleConflict(); return; }
   workspaceVersion = data[0].version;
-  unsavedChanges = false;
+  unsavedChanges = false; rememberOffline(false);
   setSyncStatus('sync.savedAt', {time: fmtTime(new Date())});
 }
 function queueSave() {
@@ -96,7 +111,7 @@ async function syncFromCloud() {
     const row = await fetchWorkspace();
     if (!row || unsavedChanges || saveTimer) return;
     vault = normalizeVault(row.data, currentUser);
-    workspaceVersion = row.version;
+    workspaceVersion = row.version; rememberOffline(false);
     refreshProfileUI(); renderAll();
     setSyncStatus('sync.updatedRemote');
   } catch (error) {
@@ -122,7 +137,7 @@ async function resolveConflict(choice) {
     if (choice === 'remote' && row) {
       vault = normalizeVault(row.data, currentUser);
       workspaceVersion = row.version;
-      unsavedChanges = false;
+      unsavedChanges = false; rememberOffline(false);
       closeConflict(); refreshProfileUI(); renderAll();
       setSyncStatus('sync.loadedRemote');
     } else {
