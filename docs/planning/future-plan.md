@@ -44,5 +44,4 @@ Each item has a rough size: **S** takes an hour or two, **M** a day or so, **L**
 | Merge `PUBLISH-WINDOWS.md` into [deployment/github-pages.md](../deployment/github-pages.md). It refers to a specific GitHub account and a zip file, which no longer match how the project is shared. | S |
 | Add a `LICENSE` file. | S |
 | Move the split scripts in `assets/js/` to native ES modules (`type="module"`) so names stop sharing one global scope. | M |
-| Delete the old, unused `assets/app.js` and `assets/styles.css` if they are still in the repository. | S |
 | Add a lint check (for example ESLint and Ruff) to a GitHub Action. | S |
