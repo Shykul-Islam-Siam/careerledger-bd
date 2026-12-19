@@ -45,6 +45,8 @@ async function mergeIntoWorkspace(old) {
     for (const item of (Array.isArray(old[key]) ? old[key] : [])) if (item?.id && !have.has(item.id)) { vault[key].push(item); counts[key]++; }
   }
   vault.savedJobs = [...new Set([...vault.savedJobs, ...(old.savedJobs || [])])];
+  const haveQueries = new Set(vault.savedSearches.map(s => s.query.toLowerCase()));
+  for (const s of (Array.isArray(old.savedSearches) ? old.savedSearches : [])) if (s?.query && !haveQueries.has(s.query.toLowerCase())) { vault.savedSearches.push(s); haveQueries.add(s.query.toLowerCase()); }
   vault.reminderSent = [...new Set([...vault.reminderSent, ...(old.reminderSent || [])])];
   if (!vault.profile.githubUsername && old.profile?.githubUsername) vault.profile.githubUsername = old.profile.githubUsername;
   const haveCvs = new Set(vault.cvs.map(x => x.importedFrom || x.id));

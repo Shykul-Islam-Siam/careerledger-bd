@@ -29,7 +29,7 @@ function createSupabaseClient() {
 function defaultVault(name, email) {
   return {
     profile:{name, email, githubUsername:''},
-    privateJobs:[], savedJobs:[], applications:[], exams:[], cvs:[],
+    privateJobs:[], savedJobs:[], savedSearches:[], applications:[], exams:[], cvs:[],
     settings:{deadlineReminders:true, examReminders:true, emailReminders:false}, reminderSent:[]
   };
 }
@@ -38,7 +38,7 @@ function normalizeVault(data, user) {
   const result = {...base, ...(data || {})};
   result.profile = {...base.profile, ...(data?.profile || {}), email:user.email};
   result.settings = {...base.settings, ...(data?.settings || {})};
-  for (const key of ['privateJobs','savedJobs','applications','exams','cvs','reminderSent']) if (!Array.isArray(result[key])) result[key] = [];
+  for (const key of ['privateJobs','savedJobs','savedSearches','applications','exams','cvs','reminderSent']) if (!Array.isArray(result[key])) result[key] = [];
   return result;
 }
 

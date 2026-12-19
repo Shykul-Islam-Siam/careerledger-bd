@@ -14,6 +14,7 @@
       document.documentElement.dataset.theme = dark ? 'dark' : 'light';
       var l = localStorage.getItem('careerledger-lang') || ((navigator.language || '').toLowerCase().indexOf('bn') === 0 ? 'bn' : 'en');
       document.documentElement.lang = l === 'bn' ? 'bn' : 'en';
+      if (l === 'bn') { var f = document.createElement('link'); f.rel = 'preload'; f.as = 'font'; f.type = 'font/woff2'; f.crossOrigin = 'anonymous'; f.href = 'assets/fonts/noto-sans-bengali.woff2'; document.head.appendChild(f); }
     } catch (e) {}
   </script>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -101,6 +102,7 @@
         <div class="nav-section-label" data-i18n="nav.career">MY CAREER</div>
         <button class="nav-link" data-page="applications"><span class="nav-icon">✓</span><span data-i18n="page.applications">My applications</span></button>
         <button class="nav-link" data-page="exams"><span class="nav-icon">▦</span><span data-i18n="page.exams">Exams & seat plan</span></button>
+        <button class="nav-link" data-page="calendar"><span class="nav-icon">▥</span><span data-i18n="page.calendar">Calendar</span></button>
         <button class="nav-link" data-page="cv"><span class="nav-icon">▧</span><span data-i18n="page.cv">CV & GitHub</span></button>
         <button class="nav-link" data-page="analytics"><span class="nav-icon">◔</span><span data-i18n="page.analytics">Career analytics</span></button>
       </nav>
@@ -133,6 +135,7 @@
         <section class="page" id="page-government">
           <div class="page-heading"><div><div class="eyebrow" data-i18n="gov.eyebrow">PUBLIC SECTOR OPPORTUNITIES</div><h1 data-i18n="page.government">Government jobs</h1><p data-i18n="gov.sub">Browse recent government circulars and save the posts you want to apply for.</p></div><div class="heading-actions"><span class="feed-status" id="feed-updated"></span></div></div>
           <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="gov-search" type="search" data-i18n-attr="placeholder:jobs.searchOrg" placeholder="Search organisation or post…"></div><select id="gov-sort" data-i18n-attr="aria-label:jobs.sortLabel" aria-label="Sort"><option value="newest" data-i18n="jobs.sortNewest">Newest first</option><option value="deadline" data-i18n="jobs.sortDeadline">Deadline first</option><option value="oldest" data-i18n="jobs.sortOldest">Oldest first</option></select><select id="gov-status" data-i18n-attr="aria-label:jobs.filterLabel" aria-label="Filter"><option value="all" data-i18n="gov.filterAll">All circulars</option><option value="open" data-i18n="gov.filterOpen">Deadline not passed</option><option value="saved" data-i18n="gov.filterSaved">Saved by me</option></select></div>
+          <div class="saved-searches" id="gov-saved-searches"></div>
           <div class="feed-disclaimer"><span>ⓘ</span><span data-i18n="gov.disclaimer">Shared circular feed sourced from BD Govt Jobs. Always verify eligibility, deadline and application instructions against the official circular before applying.</span><a href="https://bdgovtjobs.com/category/govt-jobs/" target="_blank" rel="noopener" data-i18n="jobs.sourcePage">Source page ↗</a></div>
           <div id="gov-jobs-grid" class="jobs-grid"></div>
         </section>
@@ -140,6 +143,7 @@
         <section class="page" id="page-private">
           <div class="page-heading"><div><div class="eyebrow" data-i18n="private.eyebrow">PRIVATE SECTOR OPPORTUNITIES</div><h1 data-i18n="page.private">Private jobs</h1><p data-i18n="private.sub">A separate space for company, bank, NGO, pharmaceutical and other private-sector roles.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-private-job">＋ <span data-i18n="private.add">Add private job</span></button></div></div>
           <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="private-search" type="search" data-i18n-attr="placeholder:private.search" placeholder="Search company or position…"></div><select id="private-sort" data-i18n-attr="aria-label:jobs.sortLabel" aria-label="Sort"><option value="newest" data-i18n="jobs.sortNewest">Newest first</option><option value="deadline" data-i18n="jobs.sortDeadline">Deadline first</option><option value="oldest" data-i18n="jobs.sortOldest">Oldest first</option></select><select id="private-category" data-i18n-attr="aria-label:jobs.filterLabel" aria-label="Filter"><option value="all" data-i18n="private.filterAll">All private categories</option></select></div>
+          <div class="saved-searches" id="private-saved-searches"></div>
           <div class="feed-disclaimer"><span>ⓘ</span><span data-i18n="private.disclaimer">Public circulars are shared; privately added opportunities are saved only in your personal workspace.</span><a href="https://bdgovtjobs.com/category/private-job/" target="_blank" rel="noopener" data-i18n="jobs.sourcePage">Source page ↗</a></div>
           <div id="private-jobs-grid" class="jobs-grid"></div>
         </section>
@@ -148,13 +152,23 @@
           <div class="page-heading"><div><div class="eyebrow" data-i18n="apps.eyebrow">YOUR APPLICATION PIPELINE</div><h1 data-i18n="page.applications">My applications</h1><p data-i18n="apps.sub">Track circulars you’re considering, mark them Pending or Applied, and follow each outcome.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-application">＋ <span data-i18n="apps.add">Add application</span></button></div></div>
           <div class="stats-strip" id="application-summary"></div>
           <div class="filter-bar"><div class="search-box"><span>⌕</span><input id="application-search" type="search" data-i18n-attr="placeholder:jobs.searchOrg" placeholder="Search organisation or post…"></div><select id="application-filter" data-i18n-attr="aria-label:jobs.filterLabel" aria-label="Filter"><option value="all" data-i18n="apps.filterAll">All statuses</option></select></div>
-          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th data-i18n="apps.colPost">Organisation / post</th><th data-i18n="apps.colSector">Sector</th><th data-i18n="apps.colStatus">Status</th><th data-i18n="apps.colDeadline">Deadline</th><th></th></tr></thead><tbody id="applications-table"></tbody></table></div><div id="applications-empty" class="empty-state hidden"><div class="empty-icon">▤</div><h3 data-i18n="apps.emptyTitle">No applications yet</h3><p data-i18n="apps.emptyText">Save a circular or add an application manually to start tracking.</p><button class="btn btn-primary" id="empty-add-application" data-i18n="apps.emptyBtn">Add your first application</button></div></div>
+          <div class="panel table-panel"><div class="table-wrap"><table><thead><tr><th data-i18n="apps.colPost">Organisation / post</th><th data-i18n="apps.colSector">Sector</th><th data-i18n="apps.colStatus">Status</th><th data-i18n="apps.colDeadline">Deadline</th><th></th></tr></thead><tbody id="applications-table"></tbody></table></div><div id="applications-empty" class="empty-state hidden"><div data-empty-art="clipboard"></div><h3 data-i18n="apps.emptyTitle">No applications yet</h3><p data-i18n="apps.emptyText">Save a circular or add an application manually to start tracking.</p><button class="btn btn-primary" id="empty-add-application" data-i18n="apps.emptyBtn">Add your first application</button></div></div>
         </section>
 
         <section class="page" id="page-exams">
           <div class="page-heading"><div><div class="eyebrow" data-i18n="exams.eyebrow">BE READY FOR TEST DAY</div><h1 data-i18n="page.exams">Exams & seat plan</h1><p data-i18n="exams.sub">Store exam date, time, centre, room, seat number and admit-card details.</p></div><div class="heading-actions"><button class="btn btn-primary" id="add-exam">＋ <span data-i18n="exams.add">Add exam</span></button></div></div>
           <div class="exam-highlight" id="next-exam-highlight"></div>
           <div id="exams-list" class="exam-list"></div>
+        </section>
+
+        <section class="page" id="page-calendar">
+          <div class="page-heading"><div><div class="eyebrow" data-i18n="calendar.eyebrow">DEADLINES AND EXAMS TOGETHER</div><h1 data-i18n="page.calendar">Calendar</h1><p data-i18n="calendar.sub">Every application deadline, saved circular and exam in one month view.</p></div><div class="heading-actions"><button class="btn btn-outline" id="export-ics" data-i18n="calendar.export">Add to my calendar (.ics) ↓</button></div></div>
+          <div class="panel cal-panel">
+            <div class="cal-toolbar"><div class="cal-nav"><button class="icon-btn" id="cal-prev" type="button" data-i18n-attr="aria-label:calendar.prev,title:calendar.prev">‹</button><h2 id="cal-title"></h2><button class="icon-btn" id="cal-next" type="button" data-i18n-attr="aria-label:calendar.next,title:calendar.next">›</button><button class="btn btn-outline cal-today-btn" id="cal-today" type="button" data-i18n="calendar.today">Today</button></div><div class="cal-legend"><span><i class="cal-dot cal-deadline"></i><span data-i18n="calendar.kind.deadline">Application deadline</span></span><span><i class="cal-dot cal-saved"></i><span data-i18n="calendar.kind.saved">Saved circular</span></span><span><i class="cal-dot cal-exam"></i><span data-i18n="calendar.kind.exam">Exam</span></span></div></div>
+            <div class="cal-weekdays" id="cal-weekdays"></div>
+            <div class="cal-grid" id="cal-grid"></div>
+          </div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="calendar.agenda">This month</h2><p data-i18n="calendar.agendaSub">Tap an item to open it.</p></div></div><div id="cal-agenda" class="cal-agenda"></div></div>
         </section>
 
         <section class="page" id="page-cv">
@@ -169,6 +183,7 @@
           <div class="page-heading"><div><div class="eyebrow" data-i18n="analytics.eyebrow">MEASURE YOUR PROGRESS</div><h1 data-i18n="page.analytics">Career analytics</h1><p data-i18n="analytics.sub">Understand how many jobs you applied for and how each process ended.</p></div><div class="heading-actions"><button class="btn btn-outline" id="export-stats" data-i18n="analytics.export">Export summary ↓</button></div></div>
           <div class="stats-grid" id="analytics-stats"></div>
           <div class="analytics-grid"><div class="panel"><div class="panel-head"><div><h2 data-i18n="analytics.outcomes">Application outcomes</h2><p data-i18n="analytics.outcomesSub">Current status of your tracked applications</p></div></div><div id="outcome-bars" class="outcome-bars"></div></div><div class="panel"><div class="panel-head"><div><h2 data-i18n="analytics.sectors">Sector breakdown</h2><p data-i18n="analytics.sectorsSub">Where you have applied</p></div></div><div id="sector-breakdown" class="sector-breakdown"></div></div></div>
+          <div class="panel"><div class="panel-head"><div><h2 data-i18n="fee.panelTitle">Application fees</h2><p data-i18n="fee.panelSub">What you have paid and what is still due</p></div><span class="panel-icon">৳</span></div><div id="fee-summary" class="fee-summary"></div></div>
           <div class="panel"><div class="panel-head"><div><h2 data-i18n="analytics.history">Application history</h2><p data-i18n="analytics.historySub">Your outcomes over time</p></div></div><div id="application-history" class="history-list"></div></div>
         </section>
 
@@ -201,6 +216,7 @@
   <script src="assets/js/core/theme.js" defer></script>
   <script src="assets/js/core/motion.js" defer></script>
   <script src="assets/js/core/pwa.js" defer></script>
+  <script src="assets/js/core/empty-art.js" defer></script>
   <script src="assets/js/data/workspace.js" defer></script>
   <script src="assets/js/data/auth.js" defer></script>
   <script src="assets/js/data/legacy-import.js" defer></script>
@@ -208,6 +224,7 @@
   <script src="assets/js/features/dashboard.js" defer></script>
   <script src="assets/js/features/applications.js" defer></script>
   <script src="assets/js/features/exams.js" defer></script>
+  <script src="assets/js/features/calendar.js" defer></script>
   <script src="assets/js/features/cv.js" defer></script>
   <script src="assets/js/features/reminders.js" defer></script>
   <script src="assets/js/features/settings.js" defer></script>

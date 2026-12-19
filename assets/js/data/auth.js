@@ -175,6 +175,13 @@ function endSession() {
   $('#login-form').reset(); switchAuthTab('login');
   resetGitHubResults();
 }
+// Ask first: logging out also removes this device's offline copy.
+function confirmLogout() {
+  const pending = unsavedChanges || saveTimer;
+  modal(`<div class="logout-confirm"><div class="logout-icon" aria-hidden="true">⇥</div><h2>${escapeHTML(t('logout.title'))}</h2><p>${escapeHTML(t(pending ? 'logout.textPending' : 'logout.text'))}</p><div class="confirm-actions"><button class="btn btn-outline" type="button" data-close-modal>${escapeHTML(t('logout.cancel'))}</button><button class="btn btn-primary" type="button" id="confirm-logout">${escapeHTML(t('logout.confirm'))}</button></div></div>`);
+  const button = $('#confirm-logout'); button.focus();
+  button.addEventListener('click', async () => { button.disabled = true; closeModal(); await logout(); });
+}
 async function logout() {
   if (unsavedChanges || saveTimer) await forceSave();
   const {error} = await sb.auth.signOut();

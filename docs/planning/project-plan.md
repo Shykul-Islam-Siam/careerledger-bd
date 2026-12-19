@@ -39,12 +39,13 @@ The aim is to make it free to run and simple to maintain, with no paid servers, 
 
 | Area | Feature |
 |---|---|
-| Feed | Separate Government and Private pages; search, sort, filter by category; save (star); 30 per page with "Show more"; refreshed daily |
-| Applications | Post, organisation, sector, applied date, deadline, status (9 stages), link, notes; search and filter; one-tap move to the next status; CSV export with English or Bengali headings |
+| Feed | Separate Government and Private pages; search, sort, filter by category; save (star); saved searches with a count of new matches; 30 per page with "Show more"; refreshed daily |
+| Calendar | Month view of deadlines, saved circulars and exams; export to Google Calendar, Outlook or a phone as an `.ics` file |
+| Applications | Post, organisation, sector, applied date, deadline, status (9 stages), link, notes; document checklist; application fee and payment method; search and filter; one-tap move to the next status; CSV export with English or Bengali headings |
 | Exams | Date, time, centre, room, seat, roll, admit-card link, status; next exam highlighted on top with a countdown |
 | CVs | Upload PDF, DOC or DOCX up to 6 MB, in labelled versions, stored privately |
 | GitHub | Reviews recent public repositories and drafts CV bullet points from them |
-| Statistics | Totals, outcomes by status, government vs private, success rate, recent history |
+| Statistics | Totals, outcomes by status, government vs private, success rate, fees paid and due, recent history |
 | Reminders | Browser notifications while the site is open; daily email (optional) |
 | Account | Register, confirm email, log in, reset password, edit name, delete account |
 | Backup | JSON export and import; import from the v1 browser-only version |

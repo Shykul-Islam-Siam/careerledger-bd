@@ -19,6 +19,7 @@ All of a user's data is a single JSON document. In the browser it is the `vault`
   "exams":        [ /* Exam */ ],
   "privateJobs":  [ /* Job, added by the user */ ],
   "savedJobs":    [ "feed-govt-jobs-1910", "local-…" ],   // starred job ids
+  "savedSearches": [ { "id": "…", "query": "LGED", "createdAt": "YYYY-MM-DD", "lastSeen": "YYYY-MM-DD" } ],
   "cvs":          [ /* CV */ ],
   "settings": { "deadlineReminders": true, "examReminders": true, "emailReminders": false },
   "reminderSent": [ "gov-deadline:…", "exam:…" ]           // browser reminders already shown
@@ -39,6 +40,12 @@ All of a user's data is a single JSON document. In the browser it is the `vault`
 | `appliedOn`, `deadline` | `YYYY-MM-DD`. `deadline` may be `null`. |
 | `status` | One of `Pending`, `Applied`, `Admit card`, `Exam completed`, `Interview`, `Selected`, `Failed`, `Withdrawn`, `Draft` |
 | `sourceUrl`, `notes` | Free text |
+| `documents` | Optional checklist: `{photo, signature, certificates, nid}`, each `true` or `false` |
+| `fee` | Optional: `{amount, method, paid, paidOn}`. `amount` is whole taka or `null` (unknown); `0` means no fee. `method` is `Teletalk`, `bKash`, `Nagad`, `Rocket`, `Bank`, `Card`, `Other` or empty. `paidOn` is `YYYY-MM-DD` or `null`. Never store payment PINs or passwords. |
+
+### Saved search
+
+`query` is matched word by word (every word must appear) against a circular's title, organisation and category, on both feeds. A circular counts as new for a search when its `publishedAt` is after `lastSeen`, which is set to today when the search is opened. Backup import adds searches whose query isn't already saved.
 
 ### Exam
 
