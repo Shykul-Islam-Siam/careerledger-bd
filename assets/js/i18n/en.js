@@ -269,6 +269,8 @@ window.I18N.en = {
   'apps.fieldNotesPh': 'Applicant ID, fee payment, follow-up or result notes',
   'apps.save': 'Save application',
   'apps.added': 'Application added to your tracker.',
+  'apps.advanceTitle': 'Move to “{status}”',
+  'apps.advanced': '“{title}” moved to {status}.',
   'apps.updated': 'Application updated.',
 
   // Exams

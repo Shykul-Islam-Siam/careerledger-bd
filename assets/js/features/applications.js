@@ -4,6 +4,20 @@
 // Stored in English (the email function reads them); labels come from "status.<value>".
 const APPLICATION_STATUSES = ['Pending','Applied','Admit card','Exam completed','Interview','Selected','Failed','Withdrawn','Draft'];
 const SECTORS = ['Government','Private'];
+// The usual next step for the one-tap "→ <status>" button. Outcomes (Selected,
+// Failed, Withdrawn) and Interview have none: those go through the edit form.
+// Private jobs rarely have an admit card, so Applied leads to Interview there.
+function nextStatus(app) {
+  if (app.status === 'Applied') return app.sector === 'Private' ? 'Interview' : 'Admit card';
+  return {'Draft':'Applied', 'Pending':'Applied', 'Admit card':'Exam completed', 'Exam completed':'Interview'}[app.status] || null;
+}
+function advanceApplication(appId) {
+  const app = vault.applications.find(a => a.id === appId); const next = app && nextStatus(app);
+  if (!next) return;
+  app.status = next; scheduleSave(); renderAll();
+  pulse($(`[data-app-row="${CSS.escape(appId)}"] .status-pill`));
+  showAppAlert(t('apps.advanced', {title: app.title, status: tv('status', next)}), 'info');
+}
 
 function statusPill(status) {
   const classes = {'Applied':'pill-applied','Pending':'pill-pending','Failed':'pill-failed','Selected':'pill-selected','Interview':'pill-interview','Draft':'pill-draft','Withdrawn':'pill-withdrawn','Admit card':'pill-exam','Exam completed':'pill-exam','Passed':'pill-selected','Completed':'pill-applied','Result pending':'pill-pending','Scheduled':'pill-draft'};
@@ -30,7 +44,9 @@ function renderApplications() {
   $('#applications-table').innerHTML = apps.map(app => {
     const circularUrl = app.sourceUrl || findJob(app.jobId)?.sourceUrl;
     const title = circularUrl ? `<a class="application-circular-link" href="${escapeHTML(circularUrl)}" target="_blank" rel="noopener"><strong>${escapeHTML(app.title)}</strong></a>` : `<strong>${escapeHTML(app.title)}</strong>`;
-    return `<tr><td>${title}<small>${escapeHTML(app.company)}</small></td><td>${escapeHTML(tv('sector', app.sector))}</td><td>${statusPill(app.status)}</td><td>${escapeHTML(fmtDate(app.deadline))}</td><td><button class="table-action" data-edit-app="${escapeHTML(app.id)}">${escapeHTML(t('common.edit'))}</button></td></tr>`;
+    const next = nextStatus(app);
+    const advance = next ? `<button class="table-action next-status" data-advance-app="${escapeHTML(app.id)}" title="${escapeHTML(t('apps.advanceTitle', {status: tv('status', next)}))}">→ ${escapeHTML(tv('status', next))}</button>` : '';
+    return `<tr data-app-row="${escapeHTML(app.id)}"><td>${title}<small>${escapeHTML(app.company)}</small></td><td>${escapeHTML(tv('sector', app.sector))}</td><td>${statusPill(app.status)}</td><td>${escapeHTML(fmtDate(app.deadline))}</td><td class="row-actions">${advance}<button class="table-action" data-edit-app="${escapeHTML(app.id)}">${escapeHTML(t('common.edit'))}</button></td></tr>`;
   }).join('');
   $('#applications-empty').classList.toggle('hidden', apps.length > 0);
   $('.table-wrap').classList.toggle('hidden', apps.length === 0);

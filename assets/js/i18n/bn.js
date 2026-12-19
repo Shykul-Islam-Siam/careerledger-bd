@@ -261,6 +261,8 @@ window.I18N.bn = {
   'apps.fieldNotesPh': 'আবেদনকারী আইডি, ফি পরিশোধ, ফলো-আপ বা ফলাফলের নোট',
   'apps.save': 'আবেদন সংরক্ষণ করুন',
   'apps.added': 'আবেদনটি আপনার ট্র্যাকারে যোগ হয়েছে।',
+  'apps.advanceTitle': '“{status}” ধাপে নিন',
+  'apps.advanced': '“{title}” এখন {status} ধাপে।',
   'apps.updated': 'আবেদন হালনাগাদ হয়েছে।',
 
   'exams.eyebrow': 'পরীক্ষার দিনের জন্য প্রস্তুত থাকুন',

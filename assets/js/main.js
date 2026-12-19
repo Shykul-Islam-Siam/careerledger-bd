@@ -158,6 +158,7 @@ function bindEvents() {
     const save = e.target.closest('[data-save-job]'); if (save) { const jobId = save.dataset.saveJob; toggleSaved(jobId); $$(`[data-save-job="${CSS.escape(jobId)}"]`).forEach(pulse); return; }
     const apply = e.target.closest('[data-apply-job]'); if (apply) { handleJobAction(apply); return; }
     const view = e.target.closest('[data-view-app]'); if (view) { const app = vault.applications.find(a => a.jobId === view.dataset.viewApp); if (app) applicationModal(null, app); return; }
+    const advanceApp = e.target.closest('[data-advance-app]'); if (advanceApp) { advanceApplication(advanceApp.dataset.advanceApp); return; }
     const editApp = e.target.closest('[data-edit-app]'); if (editApp) { const app = vault.applications.find(a => a.id === editApp.dataset.editApp); if (app) applicationModal(null, app); return; }
     const editExam = e.target.closest('[data-edit-exam]'); if (editExam) { const exam = vault.exams.find(x => x.id === editExam.dataset.editExam); if (exam) examModal(exam); return; }
     const more = e.target.closest('[data-show-more]'); if (more) { feedLimit[more.dataset.showMore] += FEED_PAGE_SIZE; renderJobFeed(more.dataset.showMore); return; }
