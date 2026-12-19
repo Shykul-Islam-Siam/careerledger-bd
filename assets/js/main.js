@@ -96,6 +96,7 @@ function bindEvents() {
     else if (e.target.closest('[data-lang-toggle]')) setLanguage(currentLang === 'bn' ? 'en' : 'bn');
   });
   $('#theme-select').addEventListener('change', e => setTheme(e.target.value));
+  $('#install-app').addEventListener('click', () => installApp().catch(console.error));
   $('#language-select').addEventListener('change', e => setLanguage(e.target.value));
   document.addEventListener('languagechange', onLanguageChange);
 
@@ -176,7 +177,7 @@ async function init() {
   applyTranslations(); applyTheme();
   renderStatusFilter(); renderCategoryFilter(); renderGitHubResults();
   $('#page-title').textContent = t('page.overview');
-  bindEvents();
+  bindEvents(); registerServiceWorker(); renderInstallButton();
   try { sb = createSupabaseClient(); }
   catch (error) {
     console.error(error); setAuthMessage(null, 'error', {}, error.message);
