@@ -1,7 +1,7 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-19T05:00:51Z",
+  "lastUpdated": "2026-12-20T04:52:31Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1282,
   "jobs": [
@@ -11,10 +11,49 @@
       "category": "Government",
       "title": "১০৮ পদে কাস্টমস গোয়েন্দা ও তদন্ত অধিদপ্তর (CIID) নিয়োগ বিজ্ঞপ্তি ২০২৬",
       "company": "",
-      "publishedAt": "2026-12-18",
+      "publishedAt": "2026-12-19",
       "deadline": "2027-01-19",
       "positions": "108 posts",
       "sourceUrl": "https://bdgovtjobs.com/ciid-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-7595",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৩৫ পদে বাংলাদেশ ভূতাত্ত্বিক জরিপ অধিদপ্তর (GSB) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-19",
+      "deadline": "2027-01-06",
+      "positions": "35 posts",
+      "sourceUrl": "https://bdgovtjobs.com/geological-survey-of-bangladesh-gsb-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-1708",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১০ পদে ধর্ম বিষয়ক মন্ত্রণালয় (MORA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-19",
+      "deadline": "2027-01-10",
+      "positions": "10 posts",
+      "sourceUrl": "https://bdgovtjobs.com/ministry-of-religious-affairs-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-562",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৩৬ পদে স্বাস্থ্য অধিদপ্তর (DGHS) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-19",
+      "deadline": null,
+      "positions": "36 posts",
+      "sourceUrl": "https://bdgovtjobs.com/dghs-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
@@ -58,32 +97,6 @@
       "sourceCategory": "private-job"
     },
     {
-      "id": "feed-govt-jobs-7595",
-      "sector": "Government",
-      "category": "Government",
-      "title": "৩৫ পদে বাংলাদেশ ভূতাত্ত্বিক জরিপ অধিদপ্তর (GSB) নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "company": "",
-      "publishedAt": "2026-12-17",
-      "deadline": "2027-01-06",
-      "positions": "35 posts",
-      "sourceUrl": "https://bdgovtjobs.com/geological-survey-of-bangladesh-gsb-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-1708",
-      "sector": "Government",
-      "category": "Government",
-      "title": "১০ পদে ধর্ম বিষয়ক মন্ত্রণালয় (MORA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "company": "",
-      "publishedAt": "2026-12-17",
-      "deadline": "2027-01-10",
-      "positions": "10 posts",
-      "sourceUrl": "https://bdgovtjobs.com/ministry-of-religious-affairs-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
       "id": "feed-govt-jobs-41934",
       "sector": "Government",
       "category": "Government",
@@ -93,19 +106,6 @@
       "deadline": "2027-01-20",
       "positions": "14 posts",
       "sourceUrl": "https://bdgovtjobs.com/djmu-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-562",
-      "sector": "Government",
-      "category": "Government",
-      "title": "৩৬ পদে স্বাস্থ্য অধিদপ্তর (DGHS) নিয়োগ বিজ্ঞপ্তি ২০২৬",
-      "company": "",
-      "publishedAt": "2026-12-16",
-      "deadline": null,
-      "positions": "36 posts",
-      "sourceUrl": "https://bdgovtjobs.com/dghs-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
