@@ -1,10 +1,23 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-20T04:52:31Z",
+  "lastUpdated": "2026-12-21T05:27:18Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1282,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-4271",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৪০৪ পদে ঢাকা উত্তর সিটি কর্পোরেশন (DNCC) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-21",
+      "deadline": "2027-01-07",
+      "positions": "1404 posts",
+      "sourceUrl": "https://bdgovtjobs.com/dhaka-north-city-corporation-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-41944",
       "sector": "Government",
@@ -4214,19 +4227,6 @@
       "deadline": "2026-06-16",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/minimum-wages-board-mwb-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-4271",
-      "sector": "Government",
-      "category": "Government",
-      "title": "DNCC Job Circular 2026 – dncc.teletalk.com.bd Apply online",
-      "company": "",
-      "publishedAt": "2026-06-16",
-      "deadline": "2026-07-27",
-      "positions": "10 posts",
-      "sourceUrl": "https://bdgovtjobs.com/dhaka-north-city-corporation-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
