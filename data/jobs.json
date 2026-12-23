@@ -1,10 +1,23 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-22T06:39:06Z",
+  "lastUpdated": "2026-12-23T05:53:25Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1282,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-1610",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৩৪৫ পদে বন অধিদপ্তর (BOF) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-23",
+      "deadline": "2027-01-14",
+      "positions": "345 posts",
+      "sourceUrl": "https://bdgovtjobs.com/forest-department-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-2246",
       "sector": "Government",
@@ -4723,19 +4736,6 @@
       "sourceUrl": "https://bdgovtjobs.com/mercantile-bank-limited-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "private-job"
-    },
-    {
-      "id": "feed-govt-jobs-1610",
-      "sector": "Government",
-      "category": "Government",
-      "title": "Forest Department Job Circular 2026 (382 Post) bforest.gov.bd Apply",
-      "company": "",
-      "publishedAt": "2026-05-09",
-      "deadline": "2026-06-10",
-      "positions": "382 posts",
-      "sourceUrl": "https://bdgovtjobs.com/forest-department-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
     },
     {
       "id": "feed-private-job-3740",
