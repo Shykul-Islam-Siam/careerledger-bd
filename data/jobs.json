@@ -1,10 +1,23 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-23T05:53:25Z",
+  "lastUpdated": "2026-12-24T05:57:33Z",
   "feedMode": "github-actions-auto-refresh",
-  "jobCount": 1282,
+  "jobCount": 1283,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-41961",
+      "sector": "Government",
+      "category": "Government",
+      "title": "৬৬ পদে সরকারি আবাসন পরিদপ্তর (DGA) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-23",
+      "deadline": "2027-01-31",
+      "positions": "66 posts",
+      "sourceUrl": "https://bdgovtjobs.com/dga-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-1610",
       "sector": "Government",
