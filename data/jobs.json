@@ -1,10 +1,49 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-26T05:45:32Z",
+  "lastUpdated": "2026-12-27T05:36:12Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1283,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-25689",
+      "sector": "Government",
+      "category": "Government",
+      "title": "০২ পদে বাংলাদেশ কর্মচারী কল্যাণ বোর্ড (BKKB) নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-27",
+      "deadline": "2027-01-31",
+      "positions": "02 posts",
+      "sourceUrl": "https://bdgovtjobs.com/bkkb-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-4847",
+      "sector": "Government",
+      "category": "Government",
+      "title": "রাজশাহী বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬ Rajshahi University Job Circular 2026",
+      "company": "",
+      "publishedAt": "2026-12-27",
+      "deadline": "2027-01-14",
+      "positions": "2026 posts",
+      "sourceUrl": "https://bdgovtjobs.com/rajshahi-university-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-607",
+      "sector": "Government",
+      "category": "Government",
+      "title": "সাপ্তাহিক চাকরির খবর পত্রিকা ২৫ ডিসেম্বর ২০২৬ ও PDF সহ দেখুন",
+      "company": "",
+      "publishedAt": "2026-12-26",
+      "deadline": null,
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/saptahik-chakrir-khobor/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-2506",
       "sector": "Government",
@@ -929,19 +968,6 @@
       "sourceCategory": "govt-jobs"
     },
     {
-      "id": "feed-govt-jobs-607",
-      "sector": "Government",
-      "category": "Government",
-      "title": "সাপ্তাহিক চাকরির খবর পত্রিকা ০৬ নভেম্বর ২০২৬ ও PDF সহ দেখুন",
-      "company": "",
-      "publishedAt": "2026-11-08",
-      "deadline": null,
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/saptahik-chakrir-khobor/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
       "id": "feed-govt-jobs-16537",
       "sector": "Government",
       "category": "Government",
@@ -1822,19 +1848,6 @@
       "deadline": "2026-11-08",
       "positions": "18 posts",
       "sourceUrl": "https://bdgovtjobs.com/criminal-investigation-department-cid-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-4847",
-      "sector": "Government",
-      "category": "Government",
-      "title": "Rajshahi University Job Circular 2026 – ru.ac.bd online Apply",
-      "company": "",
-      "publishedAt": "2026-10-09",
-      "deadline": "2026-10-26",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/rajshahi-university-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
@@ -4162,19 +4175,6 @@
       "deadline": "2026-07-12",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/biam-foundation-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-25689",
-      "sector": "Government",
-      "category": "Government",
-      "title": "BKKB Job Circular 2026 – bkkb.teletalk.com.bd Apply online",
-      "company": "",
-      "publishedAt": "2026-06-20",
-      "deadline": "2026-07-20",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/bkkb-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
