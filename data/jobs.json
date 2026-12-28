@@ -1,7 +1,7 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-27T05:36:12Z",
+  "lastUpdated": "2026-12-28T06:12:29Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1283,
   "jobs": [
@@ -30,6 +30,45 @@
       "sourceUrl": "https://bdgovtjobs.com/rajshahi-university-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-5535",
+      "sector": "Government",
+      "category": "Government",
+      "title": "নিপ্রো জেএমআই ফার্মা নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-27",
+      "deadline": null,
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/nipro-jmi-pharma-ltd-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-private-job-7740",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "Clinic Manager পদে মেরী স্টোপস বাংলাদেশ নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-27",
+      "deadline": "2027-01-09",
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/marie-stopes-bangladesh-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
+    },
+    {
+      "id": "feed-private-job-5510",
+      "sector": "Private",
+      "category": "Pharmaceutical",
+      "title": "ম্যানেজার পদে বিকন ফার্মাসিউটিক্যালস নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-27",
+      "deadline": "2027-01-02",
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/beacon-pharmaceuticals-limited-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "private-job"
     },
     {
       "id": "feed-govt-jobs-607",
@@ -1475,19 +1514,6 @@
       "sourceCategory": "govt-jobs"
     },
     {
-      "id": "feed-private-job-5510",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "বিকন ফার্মাসিউটিক্যালস পিএলসি নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
-      "company": "",
-      "publishedAt": "2026-10-26",
-      "deadline": "2026-11-02",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/beacon-pharmaceuticals-limited-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
-    },
-    {
       "id": "feed-private-job-5474",
       "sector": "Private",
       "category": "Pharmaceutical",
@@ -2799,19 +2825,6 @@
       "sourceUrl": "https://bdgovtjobs.com/municipality-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-private-job-7740",
-      "sector": "Private",
-      "category": "Pharmaceutical",
-      "title": "Marie Stopes Bangladesh Job Circular 2026 – All Upazila",
-      "company": "",
-      "publishedAt": "2026-09-02",
-      "deadline": "2026-09-09",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/marie-stopes-bangladesh-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "private-job"
     },
     {
       "id": "feed-govt-jobs-30607",
@@ -4526,19 +4539,6 @@
       "deadline": "2026-06-28",
       "positions": "03 posts",
       "sourceUrl": "https://bdgovtjobs.com/national-telecommunication-monitoring-center-ntmc-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-5535",
-      "sector": "Government",
-      "category": "Government",
-      "title": "NIPRO JMI Pharma Ltd Job Circular 2026",
-      "company": "",
-      "publishedAt": "2026-06-03",
-      "deadline": "2026-06-10",
-      "positions": "Not specified",
-      "sourceUrl": "https://bdgovtjobs.com/nipro-jmi-pharma-ltd-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
