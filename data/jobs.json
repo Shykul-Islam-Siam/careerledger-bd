@@ -1,10 +1,62 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-28T06:12:29Z",
+  "lastUpdated": "2026-12-29T06:59:24Z",
   "feedMode": "github-actions-auto-refresh",
-  "jobCount": 1283,
+  "jobCount": 1284,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-41995",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৩১ পদে কাস্টমস হাউস আইসিডি চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-29",
+      "deadline": "2027-01-20",
+      "positions": "131 posts",
+      "sourceUrl": "https://bdgovtjobs.com/customs-house-icd-chattogram-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-1153",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৮১০ পদে ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
+      "company": "",
+      "publishedAt": "2026-12-28",
+      "deadline": "2027-01-17",
+      "positions": "1810 posts",
+      "sourceUrl": "https://bdgovtjobs.com/dhaka-south-city-corporation-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-21100",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৪ পদে চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-28",
+      "deadline": "2027-01-14",
+      "positions": "14 posts",
+      "sourceUrl": "https://bdgovtjobs.com/cstu-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-10067",
+      "sector": "Government",
+      "category": "Government",
+      "title": "২১ পদে রাজশাহী প্রকৌশল ও প্রযুক্তি বিশ্ববিদ্যালয় নিয়োগ ২০২৬",
+      "company": "",
+      "publishedAt": "2026-12-28",
+      "deadline": "2027-01-05",
+      "positions": "21 posts",
+      "sourceUrl": "https://bdgovtjobs.com/ruet-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-25689",
       "sector": "Government",
@@ -760,19 +812,6 @@
       "sourceCategory": "govt-jobs"
     },
     {
-      "id": "feed-govt-jobs-21100",
-      "sector": "Government",
-      "category": "Government",
-      "title": "চাঁদপুর বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয় নিয়োগ বিজ্ঞপ্তি ২০২৬ (১০ পদ)",
-      "company": "",
-      "publishedAt": "2026-11-18",
-      "deadline": "2026-12-08",
-      "positions": "10 posts",
-      "sourceUrl": "https://bdgovtjobs.com/cstu-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
       "id": "feed-govt-jobs-4617",
       "sector": "Government",
       "category": "Government",
@@ -1107,19 +1146,6 @@
       "deadline": "2026-12-02",
       "positions": "33 posts",
       "sourceUrl": "https://bdgovtjobs.com/bangladesh-high-tech-park-job-circular-2019/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-1153",
-      "sector": "Government",
-      "category": "Government",
-      "title": "৩৮ পদে ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
-      "company": "",
-      "publishedAt": "2026-11-03",
-      "deadline": "2026-11-23",
-      "positions": "38 posts",
-      "sourceUrl": "https://bdgovtjobs.com/dhaka-south-city-corporation-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
@@ -4487,19 +4513,6 @@
       "deadline": "2026-06-30",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/pgcb-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-10067",
-      "sector": "Government",
-      "category": "Government",
-      "title": "RUET Job Circular 2026 – Rajshahi University of Engineering & Technology",
-      "company": "",
-      "publishedAt": "2026-06-10",
-      "deadline": "2026-07-01",
-      "positions": "10 posts",
-      "sourceUrl": "https://bdgovtjobs.com/ruet-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
