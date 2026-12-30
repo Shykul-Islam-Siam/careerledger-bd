@@ -1,10 +1,49 @@
 {
   "source": "BD Govt Jobs",
   "sourceWebsite": "https://bdgovtjobs.com",
-  "lastUpdated": "2026-12-29T06:59:24Z",
+  "lastUpdated": "2026-12-30T06:09:50Z",
   "feedMode": "github-actions-auto-refresh",
   "jobCount": 1284,
   "jobs": [
+    {
+      "id": "feed-govt-jobs-590",
+      "sector": "Government",
+      "category": "Government",
+      "title": "বাংলাদেশ সেনাবাহিনী নিয়োগ বিজ্ঞপ্তি ২০২৬ Bangladesh Army Job Circular 2026",
+      "company": "",
+      "publishedAt": "2026-12-30",
+      "deadline": "2027-01-26",
+      "positions": "Not specified",
+      "sourceUrl": "https://bdgovtjobs.com/bangladesh-army-jobs-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-1153",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১,৯৮২ পদে ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
+      "company": "",
+      "publishedAt": "2026-12-30",
+      "deadline": "2027-01-20",
+      "positions": "1,982 posts",
+      "sourceUrl": "https://bdgovtjobs.com/dhaka-south-city-corporation-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
+    {
+      "id": "feed-govt-jobs-17912",
+      "sector": "Government",
+      "category": "Government",
+      "title": "১৯ পদে বিভাগীয় কমিশনারের কার্যালয় চট্টগ্রাম নিয়োগ বিজ্ঞপ্তি ২০২৬ DIVCTG Job Circular 2026",
+      "company": "",
+      "publishedAt": "2026-12-30",
+      "deadline": "2027-01-18",
+      "positions": "19 posts",
+      "sourceUrl": "https://bdgovtjobs.com/chittagong-division-divctg-job-circular/",
+      "source": "BD Govt Jobs",
+      "sourceCategory": "govt-jobs"
+    },
     {
       "id": "feed-govt-jobs-41995",
       "sector": "Government",
@@ -15,19 +54,6 @@
       "deadline": "2027-01-20",
       "positions": "131 posts",
       "sourceUrl": "https://bdgovtjobs.com/customs-house-icd-chattogram-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-1153",
-      "sector": "Government",
-      "category": "Government",
-      "title": "১৮১০ পদে ঢাকা দক্ষিণ সিটি কর্পোরেশন (DSCC) নিয়োগ বিজ্ঞপ্তি ২০২৬ প্রকাশিত",
-      "company": "",
-      "publishedAt": "2026-12-28",
-      "deadline": "2027-01-17",
-      "positions": "1810 posts",
-      "sourceUrl": "https://bdgovtjobs.com/dhaka-south-city-corporation-job-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
@@ -1904,19 +1930,6 @@
       "sourceCategory": "govt-jobs"
     },
     {
-      "id": "feed-govt-jobs-17912",
-      "sector": "Government",
-      "category": "Government",
-      "title": "Chittagong Division DIVCTG Job Circular 2026 – divctg.teletalk.com.bd",
-      "company": "",
-      "publishedAt": "2026-10-09",
-      "deadline": "2026-10-26",
-      "positions": "03 posts",
-      "sourceUrl": "https://bdgovtjobs.com/chittagong-division-divctg-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
       "id": "feed-govt-jobs-41183",
       "sector": "Government",
       "category": "Government",
@@ -2693,19 +2706,6 @@
       "deadline": "2026-09-27",
       "positions": "Not specified",
       "sourceUrl": "https://bdgovtjobs.com/rpcl-job-circular/",
-      "source": "BD Govt Jobs",
-      "sourceCategory": "govt-jobs"
-    },
-    {
-      "id": "feed-govt-jobs-590",
-      "sector": "Government",
-      "category": "Government",
-      "title": "Bangladesh ARMY Job Circular 2026 – joinbangladesharmy.army.mil.bd Apply",
-      "company": "",
-      "publishedAt": "2026-09-06",
-      "deadline": "2026-10-17",
-      "positions": ", posts",
-      "sourceUrl": "https://bdgovtjobs.com/bangladesh-army-jobs-circular/",
       "source": "BD Govt Jobs",
       "sourceCategory": "govt-jobs"
     },
